@@ -47,9 +47,9 @@ const Builder = () => {
       <div className="container mx-auto p-6">
         <div className="grid lg:grid-cols-2 gap-8">
           {/* Editor Panel */}
-          <div className="bg-form-section rounded-lg p-6 shadow-card">
-            <h2 className="text-xl font-semibold text-foreground mb-4">Resume Editor</h2>
-            <p className="text-muted-foreground">Editor form coming next...</p>
+          <div className="bg-form-section rounded-lg p-6 shadow-card h-[calc(100vh-120px)] overflow-y-auto">
+            <h2 className="text-xl font-semibold text-foreground mb-6">Resume Editor</h2>
+            <ResumeEditor data={resumeData} onChange={setResumeData} />
           </div>
 
           {/* Preview Panel */}
