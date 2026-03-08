@@ -48,8 +48,8 @@ const Index = () => {
           {templates.map((templateId) => (
             <Card key={templateId} className="group hover:shadow-glow transition-all duration-300 bg-card border-border">
               <CardContent className="p-6">
-                <div className="aspect-[3/4] mb-4 bg-white rounded-lg overflow-hidden shadow-sm">
-                  <div className="transform scale-[0.12] origin-top-left w-[794px] h-[1123px]">
+                <div className="mb-4 rounded-lg overflow-hidden shadow-sm" style={{ height: "280px", position: "relative", background: "white" }}>
+                  <div style={{ transform: "scale(0.25)", transformOrigin: "top left", width: "794px", height: "1123px", pointerEvents: "none" }}>
                     <ResumeRenderer
                       data={defaultResumeData}
                       templateId={templateId}
