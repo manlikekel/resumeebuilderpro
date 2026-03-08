@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ResumeData, TemplateId, defaultResumeData } from "@/types/resume";
 import { ResumeRenderer } from "@/components/resume/ResumeRenderer";
+import { ResumeEditor } from "@/components/resume/ResumeEditor";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Download } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
