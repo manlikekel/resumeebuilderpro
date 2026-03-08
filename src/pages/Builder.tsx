@@ -1,0 +1,70 @@
+import { useState } from "react";
+import { ResumeData, TemplateId, defaultResumeData } from "@/types/resume";
+import { ResumeRenderer } from "@/components/resume/ResumeRenderer";
+import { Button } from "@/components/ui/button";
+import { ArrowLeft, Download } from "lucide-react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import html2canvas from "html2canvas";
+import jsPDF from "jspdf";
+
+const Builder = () => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const template = (searchParams.get("template") as TemplateId) || "classic";
+  const [resumeData] = useState<ResumeData>(defaultResumeData);
+
+  const exportToPDF = async () => {
+    const element = document.getElementById("resume-preview");
+    if (!element) return;
+
+    const canvas = await html2canvas(element, { scale: 2 });
+    const imgData = canvas.toDataURL("image/png");
+    
+    const pdf = new jsPDF("portrait", "mm", "a4");
+    const pdfWidth = pdf.internal.pageSize.getWidth();
+    const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+    
+    pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
+    pdf.save(`${resumeData.personal.name || "Resume"}.pdf`);
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      <div className="border-b border-border bg-card">
+        <div className="container mx-auto px-6 py-4 flex justify-between items-center">
+          <Button variant="ghost" onClick={() => navigate("/")} className="gap-2">
+            <ArrowLeft className="h-4 w-4" />
+            Back to Templates
+          </Button>
+          <Button onClick={exportToPDF} className="gap-2 bg-gradient-primary">
+            <Download className="h-4 w-4" />
+            Export PDF
+          </Button>
+        </div>
+      </div>
+
+      <div className="container mx-auto p-6">
+        <div className="grid lg:grid-cols-2 gap-8">
+          {/* Editor Panel */}
+          <div className="bg-form-section rounded-lg p-6 shadow-card">
+            <h2 className="text-xl font-semibold text-foreground mb-4">Resume Editor</h2>
+            <p className="text-muted-foreground">Editor form coming next...</p>
+          </div>
+
+          {/* Preview Panel */}
+          <div className="bg-preview-bg rounded-lg p-6 shadow-paper overflow-auto">
+            <div className="flex justify-center">
+              <ResumeRenderer
+                data={resumeData}
+                templateId={template}
+                className="shadow-lg"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Builder;
