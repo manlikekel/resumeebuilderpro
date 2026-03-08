@@ -12,7 +12,7 @@ const Builder = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const template = (searchParams.get("template") as TemplateId) || "classic";
-  const [resumeData] = useState<ResumeData>(defaultResumeData);
+  const [resumeData, setResumeData] = useState<ResumeData>(defaultResumeData);
 
   const exportToPDF = async () => {
     const element = document.getElementById("resume-preview");
