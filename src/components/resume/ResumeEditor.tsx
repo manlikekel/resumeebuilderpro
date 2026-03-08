@@ -1,89 +1,352 @@
-import { ResumeData } from "@/types/resume";
+import { ResumeData, Experience, Education, Skill, Project } from "@/types/resume";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Plus, Trash2, Briefcase, GraduationCap, Zap, FolderOpen, User } from "lucide-react";
+import { Separator } from "@/components/ui/separator";
 
 interface Props {
   data: ResumeData;
   onChange: (data: ResumeData) => void;
 }
 
+const generateId = () => Math.random().toString(36).substring(2, 9);
+
+const inputClass = "bg-form-input border-border";
+
 export const ResumeEditor = ({ data, onChange }: Props) => {
   const updatePersonal = (field: keyof ResumeData["personal"], value: string) => {
+    onChange({ ...data, personal: { ...data.personal, [field]: value } });
+  };
+
+  // Experience helpers
+  const addExperience = () => {
     onChange({
       ...data,
-      personal: { ...data.personal, [field]: value }
+      experience: [...data.experience, { id: generateId(), company: "", position: "", startDate: "", endDate: "", current: false, description: "" }],
     });
+  };
+  const updateExperience = (id: string, field: keyof Experience, value: string | boolean) => {
+    onChange({
+      ...data,
+      experience: data.experience.map((e) => (e.id === id ? { ...e, [field]: value } : e)),
+    });
+  };
+  const removeExperience = (id: string) => {
+    onChange({ ...data, experience: data.experience.filter((e) => e.id !== id) });
+  };
+
+  // Education helpers
+  const addEducation = () => {
+    onChange({
+      ...data,
+      education: [...data.education, { id: generateId(), school: "", degree: "", field: "", startDate: "", endDate: "", gpa: "" }],
+    });
+  };
+  const updateEducation = (id: string, field: keyof Education, value: string) => {
+    onChange({
+      ...data,
+      education: data.education.map((e) => (e.id === id ? { ...e, [field]: value } : e)),
+    });
+  };
+  const removeEducation = (id: string) => {
+    onChange({ ...data, education: data.education.filter((e) => e.id !== id) });
+  };
+
+  // Skills helpers
+  const addSkill = () => {
+    onChange({
+      ...data,
+      skills: [...data.skills, { id: generateId(), name: "", level: 3, category: "" }],
+    });
+  };
+  const updateSkill = (id: string, field: keyof Skill, value: string | number) => {
+    onChange({
+      ...data,
+      skills: data.skills.map((s) => (s.id === id ? { ...s, [field]: value } : s)),
+    });
+  };
+  const removeSkill = (id: string) => {
+    onChange({ ...data, skills: data.skills.filter((s) => s.id !== id) });
+  };
+
+  // Projects helpers
+  const addProject = () => {
+    onChange({
+      ...data,
+      projects: [...data.projects, { id: generateId(), name: "", description: "", url: "", technologies: "" }],
+    });
+  };
+  const updateProject = (id: string, field: keyof Project, value: string) => {
+    onChange({
+      ...data,
+      projects: data.projects.map((p) => (p.id === id ? { ...p, [field]: value } : p)),
+    });
+  };
+  const removeProject = (id: string) => {
+    onChange({ ...data, projects: data.projects.filter((p) => p.id !== id) });
   };
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-4">
-        <h3 className="text-lg font-medium">Personal Information</h3>
+    <div className="space-y-8">
+      {/* Personal Information */}
+      <section>
+        <div className="flex items-center gap-2 mb-4">
+          <User className="h-5 w-5 text-primary" />
+          <h3 className="text-lg font-semibold text-foreground">Personal Information</h3>
+        </div>
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-2">
             <Label>Full Name</Label>
-            <Input 
-              value={data.personal.name}
-              onChange={(e) => updatePersonal("name", e.target.value)}
-              className="bg-form-input border-border"
-            />
+            <Input value={data.personal.name} onChange={(e) => updatePersonal("name", e.target.value)} className={inputClass} />
           </div>
           <div className="space-y-2">
             <Label>Professional Title</Label>
-            <Input 
-              value={data.personal.title}
-              onChange={(e) => updatePersonal("title", e.target.value)}
-              className="bg-form-input border-border"
-            />
+            <Input value={data.personal.title} onChange={(e) => updatePersonal("title", e.target.value)} className={inputClass} />
           </div>
           <div className="space-y-2">
             <Label>Email</Label>
-            <Input 
-              type="email"
-              value={data.personal.email}
-              onChange={(e) => updatePersonal("email", e.target.value)}
-              className="bg-form-input border-border"
-            />
+            <Input type="email" value={data.personal.email} onChange={(e) => updatePersonal("email", e.target.value)} className={inputClass} />
           </div>
           <div className="space-y-2">
             <Label>Phone</Label>
-            <Input 
-              value={data.personal.phone}
-              onChange={(e) => updatePersonal("phone", e.target.value)}
-              className="bg-form-input border-border"
-            />
+            <Input value={data.personal.phone} onChange={(e) => updatePersonal("phone", e.target.value)} className={inputClass} />
           </div>
           <div className="space-y-2">
             <Label>Location</Label>
-            <Input 
-              value={data.personal.location}
-              onChange={(e) => updatePersonal("location", e.target.value)}
-              className="bg-form-input border-border"
-            />
+            <Input value={data.personal.location} onChange={(e) => updatePersonal("location", e.target.value)} className={inputClass} />
           </div>
           <div className="space-y-2">
             <Label>LinkedIn</Label>
-            <Input 
-              value={data.personal.linkedin}
-              onChange={(e) => updatePersonal("linkedin", e.target.value)}
-              className="bg-form-input border-border"
-            />
+            <Input value={data.personal.linkedin} onChange={(e) => updatePersonal("linkedin", e.target.value)} className={inputClass} />
+          </div>
+          <div className="space-y-2">
+            <Label>Website</Label>
+            <Input value={data.personal.website} onChange={(e) => updatePersonal("website", e.target.value)} className={inputClass} />
           </div>
         </div>
-        <div className="space-y-2">
+        <div className="space-y-2 mt-4">
           <Label>Professional Summary</Label>
-          <Textarea 
-            value={data.personal.summary}
-            onChange={(e) => updatePersonal("summary", e.target.value)}
-            className="bg-form-input border-border min-h-[100px]"
-          />
+          <Textarea value={data.personal.summary} onChange={(e) => updatePersonal("summary", e.target.value)} className={`${inputClass} min-h-[100px]`} />
         </div>
-      </div>
-      {/* Note: Full editor capabilities would go here (Experience, Education, etc) */}
-      <p className="text-sm text-muted-foreground italic mt-4">
-        More editing sections (Experience, Education, Skills) coming soon...
-      </p>
+      </section>
+
+      <Separator className="bg-border" />
+
+      {/* Experience */}
+      <section>
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-2">
+            <Briefcase className="h-5 w-5 text-primary" />
+            <h3 className="text-lg font-semibold text-foreground">Professional Experience</h3>
+          </div>
+          <Button variant="outline" size="sm" onClick={addExperience} className="gap-1">
+            <Plus className="h-4 w-4" /> Add Experience
+          </Button>
+        </div>
+        <div className="space-y-6">
+          {data.experience.map((exp, index) => (
+            <div key={exp.id} className="relative rounded-lg border border-border bg-card p-4 space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-medium text-muted-foreground">Experience #{index + 1}</span>
+                <Button variant="ghost" size="icon" onClick={() => removeExperience(exp.id)} className="h-8 w-8 text-destructive hover:text-destructive">
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label>Position / Job Title</Label>
+                  <Input value={exp.position} onChange={(e) => updateExperience(exp.id, "position", e.target.value)} className={inputClass} />
+                </div>
+                <div className="space-y-2">
+                  <Label>Company</Label>
+                  <Input value={exp.company} onChange={(e) => updateExperience(exp.id, "company", e.target.value)} className={inputClass} />
+                </div>
+                <div className="space-y-2">
+                  <Label>Start Date</Label>
+                  <Input value={exp.startDate} onChange={(e) => updateExperience(exp.id, "startDate", e.target.value)} placeholder="e.g. Jan 2021" className={inputClass} />
+                </div>
+                <div className="space-y-2">
+                  <Label>End Date</Label>
+                  <Input value={exp.endDate} onChange={(e) => updateExperience(exp.id, "endDate", e.target.value)} placeholder="e.g. Dec 2023" disabled={exp.current} className={inputClass} />
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <Checkbox
+                  checked={exp.current}
+                  onCheckedChange={(checked) => updateExperience(exp.id, "current", !!checked)}
+                />
+                <Label className="text-sm cursor-pointer">I currently work here</Label>
+              </div>
+              <div className="space-y-2">
+                <Label>Description (use bullet points with •)</Label>
+                <Textarea
+                  value={exp.description}
+                  onChange={(e) => updateExperience(exp.id, "description", e.target.value)}
+                  className={`${inputClass} min-h-[100px]`}
+                  placeholder="• Describe your achievements and responsibilities"
+                />
+              </div>
+            </div>
+          ))}
+          {data.experience.length === 0 && (
+            <p className="text-sm text-muted-foreground text-center py-4">No experience added yet. Click "Add Experience" to begin.</p>
+          )}
+        </div>
+      </section>
+
+      <Separator className="bg-border" />
+
+      {/* Education */}
+      <section>
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-2">
+            <GraduationCap className="h-5 w-5 text-primary" />
+            <h3 className="text-lg font-semibold text-foreground">Education</h3>
+          </div>
+          <Button variant="outline" size="sm" onClick={addEducation} className="gap-1">
+            <Plus className="h-4 w-4" /> Add Education
+          </Button>
+        </div>
+        <div className="space-y-6">
+          {data.education.map((edu, index) => (
+            <div key={edu.id} className="relative rounded-lg border border-border bg-card p-4 space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-medium text-muted-foreground">Education #{index + 1}</span>
+                <Button variant="ghost" size="icon" onClick={() => removeEducation(edu.id)} className="h-8 w-8 text-destructive hover:text-destructive">
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2 col-span-2">
+                  <Label>School / University</Label>
+                  <Input value={edu.school} onChange={(e) => updateEducation(edu.id, "school", e.target.value)} className={inputClass} />
+                </div>
+                <div className="space-y-2">
+                  <Label>Degree</Label>
+                  <Input value={edu.degree} onChange={(e) => updateEducation(edu.id, "degree", e.target.value)} placeholder="e.g. Bachelor of Science" className={inputClass} />
+                </div>
+                <div className="space-y-2">
+                  <Label>Field of Study</Label>
+                  <Input value={edu.field} onChange={(e) => updateEducation(edu.id, "field", e.target.value)} placeholder="e.g. Computer Science" className={inputClass} />
+                </div>
+                <div className="space-y-2">
+                  <Label>Start Date</Label>
+                  <Input value={edu.startDate} onChange={(e) => updateEducation(edu.id, "startDate", e.target.value)} placeholder="e.g. 2014" className={inputClass} />
+                </div>
+                <div className="space-y-2">
+                  <Label>End Date</Label>
+                  <Input value={edu.endDate} onChange={(e) => updateEducation(edu.id, "endDate", e.target.value)} placeholder="e.g. 2018" className={inputClass} />
+                </div>
+                <div className="space-y-2">
+                  <Label>GPA (optional)</Label>
+                  <Input value={edu.gpa} onChange={(e) => updateEducation(edu.id, "gpa", e.target.value)} placeholder="e.g. 3.8" className={inputClass} />
+                </div>
+              </div>
+            </div>
+          ))}
+          {data.education.length === 0 && (
+            <p className="text-sm text-muted-foreground text-center py-4">No education added yet. Click "Add Education" to begin.</p>
+          )}
+        </div>
+      </section>
+
+      <Separator className="bg-border" />
+
+      {/* Skills */}
+      <section>
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-2">
+            <Zap className="h-5 w-5 text-primary" />
+            <h3 className="text-lg font-semibold text-foreground">Skills</h3>
+          </div>
+          <Button variant="outline" size="sm" onClick={addSkill} className="gap-1">
+            <Plus className="h-4 w-4" /> Add Skill
+          </Button>
+        </div>
+        <div className="space-y-3">
+          {data.skills.map((skill) => (
+            <div key={skill.id} className="flex items-center gap-3">
+              <Input
+                value={skill.name}
+                onChange={(e) => updateSkill(skill.id, "name", e.target.value)}
+                placeholder="Skill name"
+                className={`${inputClass} flex-1`}
+              />
+              <select
+                value={skill.level}
+                onChange={(e) => updateSkill(skill.id, "level", parseInt(e.target.value))}
+                className="h-10 rounded-md border border-border bg-form-input px-3 text-sm text-foreground"
+              >
+                {[1, 2, 3, 4, 5].map((l) => (
+                  <option key={l} value={l}>{"★".repeat(l)}{"☆".repeat(5 - l)}</option>
+                ))}
+              </select>
+              <Button variant="ghost" size="icon" onClick={() => removeSkill(skill.id)} className="h-8 w-8 text-destructive hover:text-destructive shrink-0">
+                <Trash2 className="h-4 w-4" />
+              </Button>
+            </div>
+          ))}
+          {data.skills.length === 0 && (
+            <p className="text-sm text-muted-foreground text-center py-4">No skills added yet. Click "Add Skill" to begin.</p>
+          )}
+        </div>
+      </section>
+
+      <Separator className="bg-border" />
+
+      {/* Projects */}
+      <section>
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-2">
+            <FolderOpen className="h-5 w-5 text-primary" />
+            <h3 className="text-lg font-semibold text-foreground">Projects</h3>
+          </div>
+          <Button variant="outline" size="sm" onClick={addProject} className="gap-1">
+            <Plus className="h-4 w-4" /> Add Project
+          </Button>
+        </div>
+        <div className="space-y-6">
+          {data.projects.map((proj, index) => (
+            <div key={proj.id} className="relative rounded-lg border border-border bg-card p-4 space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-medium text-muted-foreground">Project #{index + 1}</span>
+                <Button variant="ghost" size="icon" onClick={() => removeProject(proj.id)} className="h-8 w-8 text-destructive hover:text-destructive">
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label>Project Name</Label>
+                  <Input value={proj.name} onChange={(e) => updateProject(proj.id, "name", e.target.value)} className={inputClass} />
+                </div>
+                <div className="space-y-2">
+                  <Label>URL (optional)</Label>
+                  <Input value={proj.url} onChange={(e) => updateProject(proj.id, "url", e.target.value)} placeholder="e.g. github.com/..." className={inputClass} />
+                </div>
+                <div className="space-y-2 col-span-2">
+                  <Label>Technologies</Label>
+                  <Input value={proj.technologies} onChange={(e) => updateProject(proj.id, "technologies", e.target.value)} placeholder="e.g. React, Node.js, PostgreSQL" className={inputClass} />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label>Description</Label>
+                <Textarea
+                  value={proj.description}
+                  onChange={(e) => updateProject(proj.id, "description", e.target.value)}
+                  className={`${inputClass} min-h-[80px]`}
+                  placeholder="Describe the project and your role"
+                />
+              </div>
+            </div>
+          ))}
+          {data.projects.length === 0 && (
+            <p className="text-sm text-muted-foreground text-center py-4">No projects added yet. Click "Add Project" to begin.</p>
+          )}
+        </div>
+      </section>
     </div>
   );
 };
