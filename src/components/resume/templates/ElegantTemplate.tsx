@@ -90,7 +90,9 @@ export const ElegantTemplate = ({ data, customization }: Props) => {
         <div>
           {skills.length > 0 && (
             <div>
-              <h2 style={{ fontFamily: hf, fontSize: "12px", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "10px" }}>Skills</h2>
+              <h2 style={{ fontFamily: hf, fontSize: "12px", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+                <Wrench size={12} strokeWidth={2.5} /> Skills
+              </h2>
               <div style={{ height: "1px", backgroundColor: `${pc}40`, marginBottom: "10px" }} />
               {skills.map((s) => (
                 <div key={s.id} style={{ display: "flex", justifyContent: "space-between", marginBottom: "6px" }}>
