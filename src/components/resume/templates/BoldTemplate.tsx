@@ -114,7 +114,9 @@ export const BoldTemplate = ({ data, customization }: Props) => {
         )}
         {references.length > 0 && (
           <div style={{ marginTop: "24px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "16px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px" }}>References</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "16px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "8px" }}>
+              <Users size={16} strokeWidth={3} /> References
+            </h2>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
               {references.map((ref) => (
                 <div key={ref.id}>

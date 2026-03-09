@@ -117,7 +117,9 @@ export const AcademicTemplate = ({ data, customization }: Props) => {
       )}
       {references.length > 0 && (
         <div>
-          <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", marginBottom: "8px" }}>References</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <Users size={14} strokeWidth={2.5} /> References
+          </h2>
           <div style={{ height: "1px", backgroundColor: `${borderColor}60`, marginBottom: "8px" }} />
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "14px" }}>
             {references.map((ref) => (

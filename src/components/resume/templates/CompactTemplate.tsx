@@ -109,7 +109,9 @@ export const CompactTemplate = ({ data, customization }: Props) => {
 
       {references.length > 0 && (
         <div style={{ marginTop: "10px" }}>
-          <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px", color: tc, borderBottom: `1px solid ${pc}40`, paddingBottom: "3px", marginBottom: "8px" }}>References</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px", color: tc, borderBottom: `1px solid ${pc}40`, paddingBottom: "3px", marginBottom: "8px", display: "flex", alignItems: "center", gap: "4px" }}>
+            <Users size={10} strokeWidth={2.5} /> References
+          </h2>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "10px" }}>
             {references.map((ref) => (
               <div key={ref.id}>
