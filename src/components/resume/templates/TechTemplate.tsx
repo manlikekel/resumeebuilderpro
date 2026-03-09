@@ -59,7 +59,9 @@ export const TechTemplate = ({ data, customization }: Props) => {
         )}
         {experience.length > 0 && (
           <div style={{ marginBottom: "20px" }}>
-            <p style={{ fontSize: "10px", color: pc, marginBottom: "10px" }}>## experience</p>
+            <p style={{ fontSize: "10px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Briefcase size={10} strokeWidth={2.5} /> ## experience
+            </p>
             {experience.map((exp) => (
               <div key={exp.id} style={{ marginBottom: "14px", paddingLeft: "12px", borderLeft: `2px solid ${pc}30` }}>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
