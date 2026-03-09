@@ -73,7 +73,9 @@ export const NordicTemplate = ({ data, customization }: Props) => {
           )}
           {projects.length > 0 && (
             <div>
-              <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "12px" }}>Projects</h2>
+              <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
+                <FolderGit size={10} strokeWidth={2.5} /> Projects
+              </h2>
               {projects.map((p) => (
                 <div key={p.id} style={{ marginBottom: "10px" }}>
                   <p style={{ fontSize: "10.5px", fontWeight: "500", color: tc }}>{p.name}</p>
