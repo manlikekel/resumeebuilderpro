@@ -25,7 +25,7 @@ const Index = () => {
           <div className="flex justify-center gap-4 items-center text-sm opacity-80">
             <div className="flex items-center gap-2">
               <FileText className="h-4 w-4" />
-              <span>5 Premium Templates</span>
+              <span>15 Premium Templates</span>
             </div>
             <div className="flex items-center gap-2">
               <Zap className="h-4 w-4" />
