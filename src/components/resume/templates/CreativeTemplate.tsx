@@ -105,7 +105,20 @@ export const CreativeTemplate = ({ data }: Props) => {
               ))}
             </div>
           )}
-        </div>
+
+          {/* Certifications */}
+          {certifications.length > 0 && (
+            <div style={{ marginTop: "28px" }}>
+              <h2 style={{ fontSize: "13px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: "#667eea", marginBottom: "10px" }}>Certifications</h2>
+              <div style={{ width: "40px", height: "3px", backgroundColor: "#667eea", marginBottom: "12px" }} />
+              {certifications.map((cert) => (
+                <div key={cert.id} style={{ marginBottom: "10px" }}>
+                  <p style={{ fontSize: "11px", fontWeight: "600" }}>{cert.name}</p>
+                  <p style={{ fontSize: "10px", color: "#667eea" }}>{cert.issuer} • {cert.date}</p>
+                </div>
+              ))}
+            </div>
+          )}
 
         {/* Right Column */}
         <div>
