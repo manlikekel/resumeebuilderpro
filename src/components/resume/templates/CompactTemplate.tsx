@@ -67,7 +67,9 @@ export const CompactTemplate = ({ data, customization }: Props) => {
         <div>
           {education.length > 0 && (
             <div>
-              <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px", color: tc, borderBottom: `1px solid ${pc}40`, paddingBottom: "3px", marginBottom: "8px" }}>Education</h2>
+              <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px", color: tc, borderBottom: `1px solid ${pc}40`, paddingBottom: "3px", marginBottom: "8px", display: "flex", alignItems: "center", gap: "4px" }}>
+                <GraduationCap size={10} strokeWidth={2.5} /> Education
+              </h2>
               {education.map((edu) => (
                 <div key={edu.id} style={{ marginBottom: "8px" }}>
                   <p style={{ fontSize: "9.5px", fontWeight: "600", color: tc }}>{edu.school}</p>
