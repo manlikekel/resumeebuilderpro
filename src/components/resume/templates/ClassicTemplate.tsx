@@ -88,7 +88,9 @@ export const ClassicTemplate = ({ data, customization }: Props) => {
 
       {projects.length > 0 && (
         <div>
-          <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1.5px", borderBottom: `1px solid ${pc}`, paddingBottom: "4px", marginBottom: "12px" }}>Projects</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1.5px", borderBottom: `1px solid ${pc}`, paddingBottom: "4px", marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <FolderGit size={12} strokeWidth={2.5} /> Projects
+          </h2>
           {projects.map((proj) => (
             <div key={proj.id} style={{ marginBottom: "10px" }}>
               <div style={{ display: "flex", justifyContent: "space-between" }}>
