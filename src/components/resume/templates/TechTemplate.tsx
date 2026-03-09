@@ -94,7 +94,9 @@ export const TechTemplate = ({ data, customization }: Props) => {
           <div>
             {projects.length > 0 && (
               <div>
-                <p style={{ fontSize: "10px", color: pc, marginBottom: "8px" }}>## projects</p>
+                <p style={{ fontSize: "10px", color: pc, marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+                  <FolderGit size={10} strokeWidth={2.5} /> ## projects
+                </p>
                 {projects.map((p) => (
                   <div key={p.id} style={{ marginBottom: "10px" }}>
                     <p style={{ fontSize: "11px", fontWeight: "600", color: customization?.textColor ? tc : "#f0f6fc" }}>📦 {p.name}</p>
