@@ -44,7 +44,9 @@ export const ProfessionalTemplate = ({ data, customization }: Props) => {
         )}
         {experience.length > 0 && (
           <div style={{ marginBottom: "20px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", color: heading, borderBottom: "1px solid #ddd", paddingBottom: "4px", marginBottom: "10px" }}>Experience</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", color: heading, borderBottom: "1px solid #ddd", paddingBottom: "4px", marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Briefcase size={13} strokeWidth={2.5} /> Experience
+            </h2>
             {experience.map((exp) => (
               <div key={exp.id} style={{ marginBottom: "14px" }}>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
