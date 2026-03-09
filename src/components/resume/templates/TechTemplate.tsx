@@ -78,7 +78,9 @@ export const TechTemplate = ({ data, customization }: Props) => {
           <div>
             {education.length > 0 && (
               <div>
-                <p style={{ fontSize: "10px", color: pc, marginBottom: "8px" }}>## education</p>
+                <p style={{ fontSize: "10px", color: pc, marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+                  <GraduationCap size={10} strokeWidth={2.5} /> ## education
+                </p>
                 {education.map((edu) => (
                   <div key={edu.id} style={{ marginBottom: "10px" }}>
                     <p style={{ fontSize: "11px", fontWeight: "600", color: customization?.textColor ? tc : "#f0f6fc" }}>{edu.school}</p>
