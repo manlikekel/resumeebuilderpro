@@ -36,7 +36,9 @@ export const CreativeTemplate = ({ data, customization }: Props) => {
         <div>
           {personal.summary && (
             <div style={{ marginBottom: "28px" }}>
-              <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "10px" }}>About</h2>
+              <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+                <User size={13} strokeWidth={2.5} /> About
+              </h2>
               <div style={{ width: "40px", height: "3px", backgroundColor: pc, marginBottom: "10px" }} />
               <p style={{ fontSize: "11px", lineHeight: "1.8", color: customization?.textColor ? tc : "#444" }}>{personal.summary}</p>
             </div>
