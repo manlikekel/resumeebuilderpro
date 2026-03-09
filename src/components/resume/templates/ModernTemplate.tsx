@@ -62,7 +62,9 @@ export const ModernTemplate = ({ data, customization }: Props) => {
 
         {experience.length > 0 && (
           <div style={{ marginBottom: "24px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "14px" }}>Experience</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "14px", display: "flex", alignItems: "center", gap: "8px" }}>
+              <Briefcase size={14} strokeWidth={2.5} /> Experience
+            </h2>
             {experience.map((exp) => (
               <div key={exp.id} style={{ marginBottom: "16px" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
