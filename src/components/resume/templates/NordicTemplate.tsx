@@ -88,7 +88,9 @@ export const NordicTemplate = ({ data, customization }: Props) => {
         <div>
           {skills.length > 0 && (
             <div>
-              <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "12px" }}>Skills</h2>
+              <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
+                <Wrench size={10} strokeWidth={2.5} /> Skills
+              </h2>
               {skills.map((s) => (
                 <div key={s.id} style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px" }}>
                   <span style={{ fontSize: "10px", color: tc, fontWeight: "300", minWidth: "100px" }}>{s.name}</span>
