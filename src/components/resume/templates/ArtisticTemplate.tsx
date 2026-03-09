@@ -58,7 +58,9 @@ export const ArtisticTemplate = ({ data, customization }: Props) => {
         )}
         {certifications.length > 0 && (
           <div style={{ marginTop: "20px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "10px", textTransform: "uppercase", letterSpacing: "2px", marginBottom: "10px", color: "rgba(255,255,255,0.7)" }}>Certifications</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "10px", textTransform: "uppercase", letterSpacing: "2px", marginBottom: "10px", color: "rgba(255,255,255,0.7)", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Award size={10} strokeWidth={2.5} /> Certifications
+            </h2>
             {certifications.map((cert) => (
               <div key={cert.id} style={{ marginBottom: "8px" }}>
                 <p style={{ fontSize: "9.5px", fontWeight: "600" }}>{cert.name}</p>
