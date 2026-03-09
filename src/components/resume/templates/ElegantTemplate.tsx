@@ -107,7 +107,9 @@ export const ElegantTemplate = ({ data, customization }: Props) => {
 
       {certifications.length > 0 && (
         <div style={{ marginTop: "20px" }}>
-          <h2 style={{ fontFamily: hf, fontSize: "12px", textTransform: "uppercase", letterSpacing: "3px", color: pc, textAlign: "center", marginBottom: "10px" }}>Certifications</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "12px", textTransform: "uppercase", letterSpacing: "3px", color: pc, textAlign: "center", marginBottom: "10px", display: "flex", alignItems: "center", justifyContent: "center", gap: "6px" }}>
+            <Award size={12} strokeWidth={2.5} /> Certifications
+          </h2>
           <div style={{ height: "1px", backgroundColor: `${pc}40`, marginBottom: "10px" }} />
           {certifications.map((cert) => (
             <div key={cert.id} style={{ marginBottom: "8px", textAlign: "center" }}>
