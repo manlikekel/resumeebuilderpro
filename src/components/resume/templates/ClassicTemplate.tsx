@@ -79,7 +79,9 @@ export const ClassicTemplate = ({ data, customization }: Props) => {
 
       {skills.length > 0 && (
         <div style={{ marginBottom: "20px" }}>
-          <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1.5px", borderBottom: `1px solid ${pc}`, paddingBottom: "4px", marginBottom: "8px" }}>Skills</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1.5px", borderBottom: `1px solid ${pc}`, paddingBottom: "4px", marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <Wrench size={12} strokeWidth={2.5} /> Skills
+          </h2>
           <p style={{ fontSize: "11px", lineHeight: "1.7", color: customization?.textColor ? tc : "#333" }}>{skills.map(s => s.name).join(" • ")}</p>
         </div>
       )}
