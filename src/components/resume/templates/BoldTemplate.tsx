@@ -86,7 +86,9 @@ export const BoldTemplate = ({ data, customization }: Props) => {
           <div>
             {projects.length > 0 && (
               <div>
-                <h2 style={{ fontFamily: hf, fontSize: "16px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px" }}>Projects</h2>
+                <h2 style={{ fontFamily: hf, fontSize: "16px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "8px" }}>
+                  <FolderGit size={16} strokeWidth={3} /> Projects
+                </h2>
                 {projects.map((p) => (
                   <div key={p.id} style={{ marginBottom: "10px" }}>
                     <p style={{ fontSize: "11px", fontWeight: "700", color: tc }}>{p.name}</p>
