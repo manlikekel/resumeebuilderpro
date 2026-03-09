@@ -75,7 +75,9 @@ export const RetroTemplate = ({ data, customization }: Props) => {
           )}
           {projects.length > 0 && (
             <div>
-              <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", borderBottom: `1px dashed ${pc}`, paddingBottom: "4px", marginBottom: "8px" }}>~ Projects ~</h2>
+              <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", borderBottom: `1px dashed ${pc}`, paddingBottom: "4px", marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+                <FolderGit size={11} strokeWidth={2.5} /> ~ Projects ~
+              </h2>
               {projects.map((p) => (
                 <div key={p.id} style={{ marginBottom: "8px" }}>
                   <p style={{ fontSize: "10.5px", fontWeight: "700" }}>» {p.name}</p>
