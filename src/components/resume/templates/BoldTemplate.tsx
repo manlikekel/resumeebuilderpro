@@ -5,7 +5,7 @@ interface Props {
 }
 
 export const BoldTemplate = ({ data }: Props) => {
-  const { personal, experience, education, skills, projects } = data;
+  const { personal, experience, education, skills, projects, certifications, references } = data;
 
   return (
     <div style={{ fontFamily: "'Impact', 'Arial Black', sans-serif", color: "#111", backgroundColor: "#fff", width: "794px", minHeight: "1123px", boxSizing: "border-box" }}>
