@@ -104,7 +104,9 @@ export const RetroTemplate = ({ data, customization }: Props) => {
       </div>
       {certifications.length > 0 && (
         <div style={{ marginTop: "18px" }}>
-          <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", borderBottom: `1px dashed ${pc}`, paddingBottom: "4px", marginBottom: "10px" }}>~ Certifications ~</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", borderBottom: `1px dashed ${pc}`, paddingBottom: "4px", marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <Award size={11} strokeWidth={2.5} /> ~ Certifications ~
+          </h2>
           {certifications.map((cert) => (
             <div key={cert.id} style={{ marginBottom: "8px" }}>
               <p style={{ fontSize: "10.5px", fontWeight: "700" }}>» {cert.name}</p>
