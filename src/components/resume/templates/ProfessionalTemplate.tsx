@@ -93,7 +93,9 @@ export const ProfessionalTemplate = ({ data, customization }: Props) => {
         </div>
         {projects.length > 0 && (
           <div>
-            <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", color: heading, borderBottom: "1px solid #ddd", paddingBottom: "4px", marginBottom: "10px" }}>Projects</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", color: heading, borderBottom: "1px solid #ddd", paddingBottom: "4px", marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <FolderGit size={13} strokeWidth={2.5} /> Projects
+            </h2>
             {projects.map((p) => (
               <div key={p.id} style={{ marginBottom: "10px" }}>
                 <p style={{ fontSize: "11px", fontWeight: "600", color: heading }}>{p.name}</p>
