@@ -96,7 +96,9 @@ export const ExecutiveTemplate = ({ data, customization }: Props) => {
             )}
             {skills.length > 0 && (
               <div>
-                <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2.5px", color: pc, marginBottom: "10px" }}>Core Competencies</h2>
+                <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+                  <Wrench size={11} strokeWidth={2.5} /> Core Competencies
+                </h2>
                 <div style={{ height: "1px", backgroundColor: "#e2e8f0", marginBottom: "16px" }} />
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
                   {skills.map((skill) => (
