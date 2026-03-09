@@ -110,7 +110,9 @@ export const TechTemplate = ({ data, customization }: Props) => {
         </div>
         {certifications.length > 0 && (
           <div style={{ marginTop: "16px" }}>
-            <p style={{ fontSize: "10px", color: pc, marginBottom: "8px" }}>## certifications</p>
+            <p style={{ fontSize: "10px", color: pc, marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Award size={10} strokeWidth={2.5} /> ## certifications
+            </p>
             {certifications.map((cert) => (
               <div key={cert.id} style={{ marginBottom: "8px", paddingLeft: "12px", borderLeft: `2px solid ${pc}30` }}>
                 <p style={{ fontSize: "11px", fontWeight: "600", color: customization?.textColor ? tc : "#f0f6fc" }}>🏅 {cert.name}</p>
