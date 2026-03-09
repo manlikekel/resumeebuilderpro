@@ -33,6 +33,7 @@ export const ExecutiveTemplate = ({ data }: Props) => {
               {personal.title}
             </p>
           )}
+          </div>
         </div>
         <div style={{ display: "flex", gap: "24px", fontSize: "11px", color: "#94a3b8", flexWrap: "wrap" }}>
           {personal.email && <span>{personal.email}</span>}
