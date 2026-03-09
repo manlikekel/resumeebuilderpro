@@ -5,7 +5,7 @@ interface Props {
 }
 
 export const TechTemplate = ({ data }: Props) => {
-  const { personal, experience, education, skills, projects } = data;
+  const { personal, experience, education, skills, projects, certifications, references } = data;
 
   return (
     <div style={{ fontFamily: "'JetBrains Mono', 'Fira Code', 'Consolas', monospace", color: "#e0e0e0", backgroundColor: "#0d1117", width: "794px", minHeight: "1123px", boxSizing: "border-box" }}>
