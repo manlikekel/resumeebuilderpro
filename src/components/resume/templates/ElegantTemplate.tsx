@@ -38,7 +38,9 @@ export const ElegantTemplate = ({ data, customization }: Props) => {
 
       {experience.length > 0 && (
         <div style={{ marginBottom: "24px" }}>
-          <h2 style={{ fontFamily: hf, fontSize: "12px", textTransform: "uppercase", letterSpacing: "3px", color: pc, textAlign: "center", marginBottom: "14px" }}>Experience</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "12px", textTransform: "uppercase", letterSpacing: "3px", color: pc, textAlign: "center", marginBottom: "14px", display: "flex", alignItems: "center", justifyContent: "center", gap: "6px" }}>
+            <Briefcase size={12} strokeWidth={2.5} /> Experience
+          </h2>
           <div style={{ height: "1px", backgroundColor: `${pc}40`, marginBottom: "14px" }} />
           {experience.map((exp) => (
             <div key={exp.id} style={{ marginBottom: "16px" }}>
