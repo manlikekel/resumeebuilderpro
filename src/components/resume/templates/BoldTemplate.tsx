@@ -101,7 +101,9 @@ export const BoldTemplate = ({ data, customization }: Props) => {
         </div>
         {certifications.length > 0 && (
           <div style={{ marginTop: "24px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "16px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px" }}>Certifications</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "16px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "8px" }}>
+              <Award size={16} strokeWidth={3} /> Certifications
+            </h2>
             {certifications.map((cert) => (
               <div key={cert.id} style={{ marginBottom: "8px" }}>
                 <p style={{ fontSize: "11px", fontWeight: "700", color: tc }}>{cert.name}</p>
