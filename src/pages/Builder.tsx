@@ -1,12 +1,14 @@
 import { useState } from "react";
-import { ResumeData, TemplateId, defaultResumeData, templateNames } from "@/types/resume";
+import { ResumeData, ResumeCustomization, TemplateId, defaultResumeData, defaultCustomization, templateNames } from "@/types/resume";
 import { ResumeRenderer } from "@/components/resume/ResumeRenderer";
 import { ResumeEditor } from "@/components/resume/ResumeEditor";
+import { CustomizationPanel } from "@/components/resume/CustomizationPanel";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Download, ChevronDown, Check } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
+import { Separator } from "@/components/ui/separator";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -22,6 +24,7 @@ const Builder = () => {
   const initialTemplate = (searchParams.get("template") as TemplateId) || "classic";
   const [selectedTemplate, setSelectedTemplate] = useState<TemplateId>(initialTemplate);
   const [resumeData, setResumeData] = useState<ResumeData>(defaultResumeData);
+  const [customization, setCustomization] = useState<ResumeCustomization>(defaultCustomization);
 
   const exportToPDF = async () => {
     const element = document.getElementById("resume-preview");
@@ -48,7 +51,6 @@ const Builder = () => {
           </Button>
           
           <div className="flex items-center gap-4">
-            {/* Template Switcher */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" className="gap-2 min-w-[160px] justify-between">
@@ -80,18 +82,19 @@ const Builder = () => {
 
       <div className="container mx-auto p-6">
         <div className="grid lg:grid-cols-2 gap-8">
-          {/* Editor Panel */}
           <div className="bg-form-section rounded-lg p-6 shadow-card h-[calc(100vh-120px)] overflow-y-auto">
             <h2 className="text-xl font-semibold text-foreground mb-6">Resume Editor</h2>
+            <CustomizationPanel customization={customization} onChange={setCustomization} />
+            <Separator className="bg-border my-6" />
             <ResumeEditor data={resumeData} onChange={setResumeData} />
           </div>
 
-          {/* Preview Panel */}
           <div className="bg-preview-bg rounded-lg p-6 shadow-paper overflow-auto h-[calc(100vh-120px)]">
             <div className="flex justify-center">
               <ResumeRenderer
                 data={resumeData}
                 templateId={selectedTemplate}
+                customization={customization}
                 className="shadow-lg"
               />
             </div>
