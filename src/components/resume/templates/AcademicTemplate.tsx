@@ -57,7 +57,9 @@ export const AcademicTemplate = ({ data, customization }: Props) => {
       )}
       {experience.length > 0 && (
         <div style={{ marginBottom: "18px" }}>
-          <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", marginBottom: "8px" }}>Professional Experience</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <Briefcase size={14} strokeWidth={2.5} /> Professional Experience
+          </h2>
           <div style={{ height: "1px", backgroundColor: `${borderColor}60`, marginBottom: "8px" }} />
           {experience.map((exp) => (
             <div key={exp.id} style={{ marginBottom: "14px" }}>
