@@ -73,7 +73,9 @@ export const CreativeTemplate = ({ data, customization }: Props) => {
           )}
           {certifications.length > 0 && (
             <div style={{ marginTop: "28px" }}>
-              <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "10px" }}>Certifications</h2>
+              <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+                <Award size={13} strokeWidth={2.5} /> Certifications
+              </h2>
               <div style={{ width: "40px", height: "3px", backgroundColor: pc, marginBottom: "12px" }} />
               {certifications.map((cert) => (
                 <div key={cert.id} style={{ marginBottom: "10px" }}>
