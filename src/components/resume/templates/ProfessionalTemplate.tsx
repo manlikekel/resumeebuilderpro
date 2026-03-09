@@ -79,7 +79,9 @@ export const ProfessionalTemplate = ({ data, customization }: Props) => {
           <div>
             {skills.length > 0 && (
               <div style={{ marginBottom: "20px" }}>
-                <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", color: heading, borderBottom: "1px solid #ddd", paddingBottom: "4px", marginBottom: "10px" }}>Skills</h2>
+                <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", color: heading, borderBottom: "1px solid #ddd", paddingBottom: "4px", marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+                  <Wrench size={13} strokeWidth={2.5} /> Skills
+                </h2>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "5px" }}>
                   {skills.map((s) => (
                     <span key={s.id} style={{ backgroundColor: pc + "15", color: pc, fontSize: "9.5px", padding: "3px 8px", borderRadius: "3px" }}>{s.name}</span>
