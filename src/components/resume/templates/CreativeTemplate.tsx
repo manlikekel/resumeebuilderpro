@@ -89,7 +89,9 @@ export const CreativeTemplate = ({ data, customization }: Props) => {
         <div>
           {experience.length > 0 && (
             <div style={{ marginBottom: "28px" }}>
-              <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "10px" }}>Experience</h2>
+              <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+                <Briefcase size={13} strokeWidth={2.5} /> Experience
+              </h2>
               <div style={{ width: "40px", height: "3px", backgroundColor: pc, marginBottom: "12px" }} />
               {experience.map((exp) => (
                 <div key={exp.id} style={{ marginBottom: "16px", borderLeft: `2px solid ${pc}30`, paddingLeft: "12px" }}>
