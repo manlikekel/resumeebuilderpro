@@ -110,7 +110,9 @@ export const MinimalTemplate = ({ data, customization }: Props) => {
       {certifications.length > 0 && (
         <div>
           <div style={{ height: "1px", backgroundColor: customization?.primaryColor || "#f0f0f0", marginBottom: "28px" }} />
-          <h2 style={{ fontFamily: hf, fontSize: "9px", textTransform: "uppercase", letterSpacing: "3px", color: accent, marginBottom: "16px", fontWeight: "500" }}>Certifications</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "9px", textTransform: "uppercase", letterSpacing: "3px", color: accent, marginBottom: "16px", fontWeight: "500", display: "flex", alignItems: "center", gap: "6px" }}>
+            <Award size={9} strokeWidth={2.5} /> Certifications
+          </h2>
           {certifications.map((cert) => (
             <div key={cert.id} style={{ display: "grid", gridTemplateColumns: "130px 1fr", gap: "20px", marginBottom: "12px" }}>
               <p style={{ fontSize: "10px", color: accent }}>{cert.date}</p>
