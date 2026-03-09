@@ -33,7 +33,9 @@ export const ClassicTemplate = ({ data, customization }: Props) => {
 
       {personal.summary && (
         <div style={{ marginBottom: "20px" }}>
-          <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1.5px", borderBottom: `1px solid ${pc}`, paddingBottom: "4px", marginBottom: "8px" }}>Professional Summary</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1.5px", borderBottom: `1px solid ${pc}`, paddingBottom: "4px", marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <User size={12} strokeWidth={2.5} /> Professional Summary
+          </h2>
           <p style={{ fontSize: "11px", lineHeight: "1.6", color: customization?.textColor ? tc : "#333" }}>{personal.summary}</p>
         </div>
       )}
