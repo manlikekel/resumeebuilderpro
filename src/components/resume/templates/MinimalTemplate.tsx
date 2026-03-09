@@ -81,7 +81,9 @@ export const MinimalTemplate = ({ data, customization }: Props) => {
       {skills.length > 0 && (
         <div style={{ marginBottom: "28px" }}>
           <div style={{ height: "1px", backgroundColor: customization?.primaryColor || "#f0f0f0", marginBottom: "28px" }} />
-          <h2 style={{ fontFamily: hf, fontSize: "9px", textTransform: "uppercase", letterSpacing: "3px", color: accent, marginBottom: "16px", fontWeight: "500" }}>Skills</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "9px", textTransform: "uppercase", letterSpacing: "3px", color: accent, marginBottom: "16px", fontWeight: "500", display: "flex", alignItems: "center", gap: "6px" }}>
+            <Wrench size={9} strokeWidth={2.5} /> Skills
+          </h2>
           <p style={{ fontSize: "11px", color: customization?.textColor ? tc : "#666", lineHeight: "1.8" }}>{skills.map(s => s.name).join("  ·  ")}</p>
         </div>
       )}
