@@ -40,7 +40,9 @@ export const NordicTemplate = ({ data, customization }: Props) => {
       )}
       {experience.length > 0 && (
         <div style={{ marginBottom: "28px" }}>
-          <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "14px" }}>Experience</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "14px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <Briefcase size={10} strokeWidth={2.5} /> Experience
+          </h2>
           {experience.map((exp) => (
             <div key={exp.id} style={{ marginBottom: "18px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
