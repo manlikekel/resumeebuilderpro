@@ -80,7 +80,9 @@ export const ExecutiveTemplate = ({ data, customization }: Props) => {
           <div>
             {education.length > 0 && (
               <div style={{ marginBottom: "24px" }}>
-                <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2.5px", color: pc, marginBottom: "10px" }}>Education</h2>
+                <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+                  <GraduationCap size={11} strokeWidth={2.5} /> Education
+                </h2>
                 <div style={{ height: "1px", backgroundColor: "#e2e8f0", marginBottom: "16px" }} />
                 {education.map((edu) => (
                   <div key={edu.id} style={{ marginBottom: "14px" }}>
