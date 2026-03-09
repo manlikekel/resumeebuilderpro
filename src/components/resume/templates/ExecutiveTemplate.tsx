@@ -48,7 +48,9 @@ export const ExecutiveTemplate = ({ data, customization }: Props) => {
 
         <div style={{ display: "grid", gridTemplateColumns: "1.5fr 1fr", gap: "36px" }}>
           <div>
-            <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2.5px", color: pc, marginBottom: "10px" }}>Professional Experience</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Briefcase size={11} strokeWidth={2.5} /> Professional Experience
+            </h2>
             <div style={{ height: "1px", backgroundColor: "#e2e8f0", marginBottom: "16px" }} />
             {experience.map((exp) => (
               <div key={exp.id} style={{ marginBottom: "20px" }}>
