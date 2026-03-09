@@ -38,6 +38,7 @@ export const MinimalTemplate = ({ data }: Props) => {
           {personal.location && <span>{personal.location}</span>}
           {personal.website && <span>{personal.website}</span>}
         </div>
+        </div>
       </div>
 
       {/* Summary */}
