@@ -35,7 +35,9 @@ export const ModernTemplate = ({ data, customization }: Props) => {
         </div>
         {skills.length > 0 && (
           <div>
-            <h2 style={{ fontFamily: hf, fontSize: "10px", textTransform: "uppercase", letterSpacing: "2px", color: sidebarAccent, marginBottom: "12px", borderBottom: "1px solid rgba(255,255,255,0.1)", paddingBottom: "6px" }}>Skills</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "10px", textTransform: "uppercase", letterSpacing: "2px", color: sidebarAccent, marginBottom: "12px", borderBottom: "1px solid rgba(255,255,255,0.1)", paddingBottom: "6px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Wrench size={10} strokeWidth={2.5} /> Skills
+            </h2>
             {skills.map((skill) => (
               <div key={skill.id} style={{ marginBottom: "10px" }}>
                 <span style={{ fontSize: "11px", color: "#e0e7ff" }}>{skill.name}</span>
