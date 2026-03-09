@@ -18,8 +18,25 @@ const generateId = () => Math.random().toString(36).substring(2, 9);
 const inputClass = "bg-form-input border-border";
 
 export const ResumeEditor = ({ data, onChange }: Props) => {
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
   const updatePersonal = (field: keyof ResumeData["personal"], value: string) => {
     onChange({ ...data, personal: { ...data.personal, [field]: value } });
+  };
+
+  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      onChange({ ...data, personal: { ...data.personal, photo: reader.result as string } });
+    };
+    reader.readAsDataURL(file);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
+
+  const removePhoto = () => {
+    onChange({ ...data, personal: { ...data.personal, photo: undefined } });
   };
 
   // Experience helpers
