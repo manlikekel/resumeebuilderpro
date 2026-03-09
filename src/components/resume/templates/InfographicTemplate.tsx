@@ -102,7 +102,9 @@ export const InfographicTemplate = ({ data, customization }: Props) => {
         )}
         {certifications.length > 0 && (
           <div style={{ marginTop: "24px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: tc, marginBottom: "12px" }}>Certifications</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: tc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Award size={11} strokeWidth={2.5} /> Certifications
+            </h2>
             {certifications.map((cert) => (
               <div key={cert.id} style={{ display: "flex", gap: "10px", marginBottom: "10px", alignItems: "center" }}>
                 <div style={{ width: "8px", height: "8px", borderRadius: "2px", backgroundColor: pc, flexShrink: 0 }} />
