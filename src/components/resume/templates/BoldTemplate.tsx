@@ -70,7 +70,9 @@ export const BoldTemplate = ({ data, customization }: Props) => {
           <div>
             {education.length > 0 && (
               <div>
-                <h2 style={{ fontFamily: hf, fontSize: "16px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px" }}>Education</h2>
+                <h2 style={{ fontFamily: hf, fontSize: "16px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "8px" }}>
+                  <GraduationCap size={16} strokeWidth={3} /> Education
+                </h2>
                 {education.map((edu) => (
                   <div key={edu.id} style={{ marginBottom: "10px" }}>
                     <p style={{ fontSize: "11px", fontWeight: "700", color: tc }}>{edu.school}</p>
