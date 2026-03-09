@@ -82,7 +82,9 @@ export const ModernTemplate = ({ data, customization }: Props) => {
 
         {education.length > 0 && (
           <div style={{ marginBottom: "24px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "14px" }}>Education</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "14px", display: "flex", alignItems: "center", gap: "8px" }}>
+              <GraduationCap size={14} strokeWidth={2.5} /> Education
+            </h2>
             {education.map((edu) => (
               <div key={edu.id} style={{ marginBottom: "12px" }}>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
