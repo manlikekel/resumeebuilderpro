@@ -74,7 +74,9 @@ export const ElegantTemplate = ({ data, customization }: Props) => {
           )}
           {projects.length > 0 && (
             <div>
-              <h2 style={{ fontFamily: hf, fontSize: "12px", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "10px" }}>Projects</h2>
+              <h2 style={{ fontFamily: hf, fontSize: "12px", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+                <FolderGit size={12} strokeWidth={2.5} /> Projects
+              </h2>
               <div style={{ height: "1px", backgroundColor: `${pc}40`, marginBottom: "10px" }} />
               {projects.map((p) => (
                 <div key={p.id} style={{ marginBottom: "10px" }}>
