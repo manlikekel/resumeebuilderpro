@@ -109,7 +109,9 @@ export const ExecutiveTemplate = ({ data, customization }: Props) => {
             )}
             {certifications.length > 0 && (
               <div style={{ marginTop: "20px" }}>
-                <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2.5px", color: pc, marginBottom: "10px" }}>Certifications</h2>
+                <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+                  <Award size={11} strokeWidth={2.5} /> Certifications
+                </h2>
                 <div style={{ height: "1px", backgroundColor: "#e2e8f0", marginBottom: "16px" }} />
                 {certifications.map((cert) => (
                   <div key={cert.id} style={{ marginBottom: "10px" }}>
