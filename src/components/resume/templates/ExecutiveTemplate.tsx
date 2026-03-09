@@ -126,7 +126,9 @@ export const ExecutiveTemplate = ({ data, customization }: Props) => {
         </div>
         {references.length > 0 && (
           <div style={{ marginTop: "24px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2.5px", color: pc, marginBottom: "10px" }}>References</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Users size={11} strokeWidth={2.5} /> References
+            </h2>
             <div style={{ height: "1px", backgroundColor: "#e2e8f0", marginBottom: "16px" }} />
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
               {references.map((ref) => (

@@ -124,7 +124,9 @@ export const TechTemplate = ({ data, customization }: Props) => {
         )}
         {references.length > 0 && (
           <div style={{ marginTop: "16px" }}>
-            <p style={{ fontSize: "10px", color: pc, marginBottom: "8px" }}>## references</p>
+            <p style={{ fontSize: "10px", color: pc, marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Users size={10} strokeWidth={2.5} /> ## references
+            </p>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
               {references.map((ref) => (
                 <div key={ref.id} style={{ padding: "8px 12px", backgroundColor: `${bg}ee`, borderRadius: "4px" }}>

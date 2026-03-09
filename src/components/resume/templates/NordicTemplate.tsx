@@ -120,7 +120,9 @@ export const NordicTemplate = ({ data, customization }: Props) => {
       </div>
       {references.length > 0 && (
         <div style={{ marginTop: "28px" }}>
-          <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "12px" }}>References</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <Users size={10} strokeWidth={2.5} /> References
+          </h2>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
             {references.map((ref) => (
               <div key={ref.id}>

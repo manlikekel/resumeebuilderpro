@@ -113,7 +113,9 @@ export const ArtisticTemplate = ({ data, customization }: Props) => {
         )}
         {references.length > 0 && (
           <div style={{ marginTop: "24px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "11px", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "12px" }}>References</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "11px", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Users size={11} strokeWidth={2.5} /> References
+            </h2>
             {references.map((ref) => (
               <div key={ref.id} style={{ marginBottom: "12px", padding: "10px", backgroundColor: `${pc}10`, borderRadius: "6px" }}>
                 <p style={{ fontSize: "10.5px", fontWeight: "600", color: pc }}>{ref.name}</p>

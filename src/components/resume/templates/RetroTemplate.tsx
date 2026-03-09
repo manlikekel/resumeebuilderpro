@@ -117,7 +117,9 @@ export const RetroTemplate = ({ data, customization }: Props) => {
       )}
       {references.length > 0 && (
         <div style={{ marginTop: "18px" }}>
-          <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", borderBottom: `1px dashed ${pc}`, paddingBottom: "4px", marginBottom: "10px" }}>~ References ~</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", borderBottom: `1px dashed ${pc}`, paddingBottom: "4px", marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <Users size={11} strokeWidth={2.5} /> ~ References ~
+          </h2>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
             {references.map((ref) => (
               <div key={ref.id} style={{ border: `1px solid ${pc}`, padding: "8px" }}>

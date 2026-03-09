@@ -122,7 +122,9 @@ export const ElegantTemplate = ({ data, customization }: Props) => {
 
       {references.length > 0 && (
         <div style={{ marginTop: "20px" }}>
-          <h2 style={{ fontFamily: hf, fontSize: "12px", textTransform: "uppercase", letterSpacing: "3px", color: pc, textAlign: "center", marginBottom: "10px" }}>References</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "12px", textTransform: "uppercase", letterSpacing: "3px", color: pc, textAlign: "center", marginBottom: "10px", display: "flex", alignItems: "center", justifyContent: "center", gap: "6px" }}>
+            <Users size={12} strokeWidth={2.5} /> References
+          </h2>
           <div style={{ height: "1px", backgroundColor: `${pc}40`, marginBottom: "10px" }} />
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "14px" }}>
             {references.map((ref) => (
