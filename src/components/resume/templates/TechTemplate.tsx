@@ -101,6 +101,34 @@ export const TechTemplate = ({ data }: Props) => {
             )}
           </div>
         </div>
+
+        {certifications.length > 0 && (
+          <div style={{ marginTop: "16px" }}>
+            <p style={{ fontSize: "10px", color: "#3fb950", marginBottom: "8px" }}>## certifications</p>
+            {certifications.map((cert) => (
+              <div key={cert.id} style={{ marginBottom: "8px", paddingLeft: "12px", borderLeft: "2px solid #21262d" }}>
+                <p style={{ fontSize: "11px", fontWeight: "600", color: "#f0f6fc" }}>🏅 {cert.name}</p>
+                <p style={{ fontSize: "9.5px", color: "#58a6ff" }}>{cert.issuer} • {cert.date}</p>
+                {cert.credentialId && <p style={{ fontSize: "9px", color: "#8b949e" }}>ID: {cert.credentialId}</p>}
+              </div>
+            ))}
+          </div>
+        )}
+
+        {references.length > 0 && (
+          <div style={{ marginTop: "16px" }}>
+            <p style={{ fontSize: "10px", color: "#3fb950", marginBottom: "8px" }}>## references</p>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+              {references.map((ref) => (
+                <div key={ref.id} style={{ padding: "8px 12px", backgroundColor: "#161b22", borderRadius: "4px" }}>
+                  <p style={{ fontSize: "10px", fontWeight: "600", color: "#f0f6fc" }}>{ref.name}</p>
+                  <p style={{ fontSize: "9px", color: "#8b949e" }}>{ref.title}{ref.company ? ` @ ${ref.company}` : ""}</p>
+                  {ref.email && <p style={{ fontSize: "9px", color: "#58a6ff" }}>{ref.email}</p>}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

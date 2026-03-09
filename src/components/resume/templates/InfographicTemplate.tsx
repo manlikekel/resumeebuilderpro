@@ -97,6 +97,36 @@ export const InfographicTemplate = ({ data }: Props) => {
             </div>
           </div>
         )}
+
+        {certifications.length > 0 && (
+          <div style={{ marginTop: "24px" }}>
+            <h2 style={{ fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: "#1a1a2e", marginBottom: "12px" }}>Certifications</h2>
+            {certifications.map((cert) => (
+              <div key={cert.id} style={{ display: "flex", gap: "10px", marginBottom: "10px", alignItems: "center" }}>
+                <div style={{ width: "8px", height: "8px", borderRadius: "2px", backgroundColor: "#e94560", flexShrink: 0 }} />
+                <div>
+                  <p style={{ fontSize: "10.5px", fontWeight: "600", color: "#1a1a2e" }}>{cert.name}</p>
+                  <p style={{ fontSize: "9px", color: "#e94560" }}>{cert.issuer} • {cert.date}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {references.length > 0 && (
+          <div style={{ marginTop: "24px" }}>
+            <h2 style={{ fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: "#1a1a2e", marginBottom: "12px" }}>References</h2>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
+              {references.map((ref) => (
+                <div key={ref.id} style={{ padding: "8px", border: "1px solid #e2e8f0", borderRadius: "6px" }}>
+                  <p style={{ fontSize: "10px", fontWeight: "600", color: "#1a1a2e" }}>{ref.name}</p>
+                  <p style={{ fontSize: "9px", color: "#666" }}>{ref.title}{ref.company ? `, ${ref.company}` : ""}</p>
+                  {ref.email && <p style={{ fontSize: "8.5px", color: "#e94560" }}>{ref.email}</p>}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -90,6 +90,33 @@ export const RetroTemplate = ({ data }: Props) => {
           )}
         </div>
       </div>
+
+      {certifications.length > 0 && (
+        <div style={{ marginTop: "18px" }}>
+          <h2 style={{ fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", borderBottom: "1px dashed #8d6e63", paddingBottom: "4px", marginBottom: "10px" }}>~ Certifications ~</h2>
+          {certifications.map((cert) => (
+            <div key={cert.id} style={{ marginBottom: "8px" }}>
+              <p style={{ fontSize: "10.5px", fontWeight: "700" }}>» {cert.name}</p>
+              <p style={{ fontSize: "9.5px", color: "#8d6e63" }}>{cert.issuer} • {cert.date}</p>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {references.length > 0 && (
+        <div style={{ marginTop: "18px" }}>
+          <h2 style={{ fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", borderBottom: "1px dashed #8d6e63", paddingBottom: "4px", marginBottom: "10px" }}>~ References ~</h2>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+            {references.map((ref) => (
+              <div key={ref.id} style={{ border: "1px solid #8d6e63", padding: "8px" }}>
+                <p style={{ fontSize: "10px", fontWeight: "700" }}>{ref.name}</p>
+                <p style={{ fontSize: "9px", color: "#5d4037" }}>{ref.title}{ref.company ? `, ${ref.company}` : ""}</p>
+                {ref.email && <p style={{ fontSize: "9px", color: "#8d6e63" }}>{ref.email}</p>}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

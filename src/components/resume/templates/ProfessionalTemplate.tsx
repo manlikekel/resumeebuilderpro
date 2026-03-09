@@ -93,6 +93,33 @@ export const ProfessionalTemplate = ({ data }: Props) => {
             ))}
           </div>
         )}
+
+        {certifications.length > 0 && (
+          <div style={{ marginTop: "20px" }}>
+            <h2 style={{ fontSize: "13px", fontWeight: "700", textTransform: "uppercase", color: "#1e3a5f", borderBottom: "1px solid #ddd", paddingBottom: "4px", marginBottom: "10px" }}>Certifications</h2>
+            {certifications.map((cert) => (
+              <div key={cert.id} style={{ marginBottom: "8px" }}>
+                <p style={{ fontSize: "11px", fontWeight: "600", color: "#1e3a5f" }}>{cert.name}</p>
+                <p style={{ fontSize: "10px", color: "#2563eb" }}>{cert.issuer} • {cert.date}</p>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {references.length > 0 && (
+          <div style={{ marginTop: "20px" }}>
+            <h2 style={{ fontSize: "13px", fontWeight: "700", textTransform: "uppercase", color: "#1e3a5f", borderBottom: "1px solid #ddd", paddingBottom: "4px", marginBottom: "10px" }}>References</h2>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+              {references.map((ref) => (
+                <div key={ref.id}>
+                  <p style={{ fontSize: "11px", fontWeight: "600", color: "#1e3a5f" }}>{ref.name}</p>
+                  <p style={{ fontSize: "10px", color: "#555" }}>{ref.title}{ref.company ? `, ${ref.company}` : ""}</p>
+                  {ref.email && <p style={{ fontSize: "10px", color: "#2563eb" }}>{ref.email}</p>}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -50,6 +50,18 @@ export const ArtisticTemplate = ({ data }: Props) => {
             ))}
           </div>
         )}
+        {certifications.length > 0 && (
+          <div style={{ marginTop: "20px" }}>
+            <h2 style={{ fontSize: "10px", textTransform: "uppercase", letterSpacing: "2px", marginBottom: "10px", color: "#f5b7b1" }}>Certifications</h2>
+            {certifications.map((cert) => (
+              <div key={cert.id} style={{ marginBottom: "8px" }}>
+                <p style={{ fontSize: "9.5px", fontWeight: "600" }}>{cert.name}</p>
+                <p style={{ fontSize: "8.5px", color: "#d2b4de" }}>{cert.issuer}</p>
+                <p style={{ fontSize: "8px", color: "#bb8fce" }}>{cert.date}</p>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Main content */}
