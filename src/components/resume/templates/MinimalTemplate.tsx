@@ -91,7 +91,9 @@ export const MinimalTemplate = ({ data, customization }: Props) => {
       {projects.length > 0 && (
         <div>
           <div style={{ height: "1px", backgroundColor: customization?.primaryColor || "#f0f0f0", marginBottom: "28px" }} />
-          <h2 style={{ fontFamily: hf, fontSize: "9px", textTransform: "uppercase", letterSpacing: "3px", color: accent, marginBottom: "16px", fontWeight: "500" }}>Projects</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "9px", textTransform: "uppercase", letterSpacing: "3px", color: accent, marginBottom: "16px", fontWeight: "500", display: "flex", alignItems: "center", gap: "6px" }}>
+            <FolderGit size={9} strokeWidth={2.5} /> Projects
+          </h2>
           {projects.map((proj) => (
             <div key={proj.id} style={{ marginBottom: "16px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "4px" }}>
