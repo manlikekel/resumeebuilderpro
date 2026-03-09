@@ -5,7 +5,7 @@ interface Props {
 }
 
 export const ModernTemplate = ({ data }: Props) => {
-  const { personal, experience, education, skills, projects } = data;
+  const { personal, experience, education, skills, projects, certifications, references } = data;
   
   return (
     <div
