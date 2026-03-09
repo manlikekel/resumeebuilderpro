@@ -58,7 +58,9 @@ export const CreativeTemplate = ({ data, customization }: Props) => {
           )}
           {education.length > 0 && (
             <div>
-              <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "10px" }}>Education</h2>
+              <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+                <GraduationCap size={13} strokeWidth={2.5} /> Education
+              </h2>
               <div style={{ width: "40px", height: "3px", backgroundColor: pc, marginBottom: "12px" }} />
               {education.map((edu) => (
                 <div key={edu.id} style={{ marginBottom: "12px" }}>
