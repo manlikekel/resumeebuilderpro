@@ -87,9 +87,23 @@ export const ArtisticTemplate = ({ data }: Props) => {
                 {p.technologies && <p style={{ fontSize: "9px", color: "#6c3483", marginTop: "2px" }}>{p.technologies}</p>}
               </div>
             ))}
-          </div>
-        )}
+            </div>
+          )}
+
+          {/* References */}
+          {references.length > 0 && (
+            <div style={{ marginTop: "24px" }}>
+              <h2 style={{ fontSize: "11px", textTransform: "uppercase", letterSpacing: "2px", color: "#6c3483", marginBottom: "12px" }}>References</h2>
+              {references.map((ref) => (
+                <div key={ref.id} style={{ marginBottom: "12px", padding: "10px", backgroundColor: "#f8f0fc", borderRadius: "6px" }}>
+                  <p style={{ fontSize: "10.5px", fontWeight: "600", color: "#6c3483" }}>{ref.name}</p>
+                  <p style={{ fontSize: "9.5px", color: "#555" }}>{ref.title}{ref.company ? `, ${ref.company}` : ""}</p>
+                  {ref.email && <p style={{ fontSize: "9px", color: "#6c3483" }}>{ref.email}</p>}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
-    </div>
-  );
-};
+    );
+  };
