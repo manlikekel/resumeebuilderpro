@@ -47,7 +47,9 @@ export const TechTemplate = ({ data, customization }: Props) => {
         )}
         {skills.length > 0 && (
           <div style={{ marginBottom: "20px" }}>
-            <p style={{ fontSize: "10px", color: pc, marginBottom: "8px" }}>## tech_stack</p>
+            <p style={{ fontSize: "10px", color: pc, marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Wrench size={10} strokeWidth={2.5} /> ## tech_stack
+            </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
               {skills.map((s) => (
                 <span key={s.id} style={{ backgroundColor: `${pc}20`, color: accent2, fontSize: "9px", padding: "3px 10px", borderRadius: "12px", border: `1px solid ${pc}40` }}>{s.name}</span>
