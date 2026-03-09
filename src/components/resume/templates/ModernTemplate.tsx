@@ -53,7 +53,9 @@ export const ModernTemplate = ({ data, customization }: Props) => {
       <div style={{ flex: 1, padding: "40px 36px" }}>
         {personal.summary && (
           <div style={{ marginBottom: "24px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "10px" }}>Profile</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "10px", display: "flex", alignItems: "center", gap: "8px" }}>
+              <User size={14} strokeWidth={2.5} /> Profile
+            </h2>
             <p style={{ fontSize: "11px", lineHeight: "1.7", color: customization?.textColor ? tc : "#555" }}>{personal.summary}</p>
           </div>
         )}
