@@ -38,7 +38,9 @@ export const CompactTemplate = ({ data, customization }: Props) => {
         <div>
           {experience.length > 0 && (
             <div>
-              <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px", color: tc, borderBottom: `1px solid ${pc}40`, paddingBottom: "3px", marginBottom: "8px" }}>Experience</h2>
+              <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px", color: tc, borderBottom: `1px solid ${pc}40`, paddingBottom: "3px", marginBottom: "8px", display: "flex", alignItems: "center", gap: "4px" }}>
+                <Briefcase size={10} strokeWidth={2.5} /> Experience
+              </h2>
               {experience.map((exp) => (
                 <div key={exp.id} style={{ marginBottom: "10px" }}>
                   <p style={{ fontSize: "10px", fontWeight: "700", color: tc }}>{exp.position}</p>
