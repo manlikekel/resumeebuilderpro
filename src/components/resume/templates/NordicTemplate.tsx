@@ -5,7 +5,7 @@ interface Props {
 }
 
 export const NordicTemplate = ({ data }: Props) => {
-  const { personal, experience, education, skills, projects } = data;
+  const { personal, experience, education, skills, projects, certifications, references } = data;
 
   return (
     <div style={{ fontFamily: "'Helvetica Neue', 'Arial', sans-serif", color: "#2c3e50", backgroundColor: "#f9fafb", width: "794px", minHeight: "1123px", boxSizing: "border-box", padding: "50px 56px" }}>
