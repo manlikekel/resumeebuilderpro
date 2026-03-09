@@ -22,6 +22,9 @@ export const ClassicTemplate = ({ data }: Props) => {
     >
       {/* Header */}
       <div style={{ textAlign: "center", marginBottom: "24px", borderBottom: "2px solid #1a1a1a", paddingBottom: "16px" }}>
+        {personal.photo && (
+          <img src={personal.photo} alt="" style={{ width: "72px", height: "72px", borderRadius: "50%", objectFit: "cover", margin: "0 auto 12px", display: "block" }} />
+        )}
         <h1 style={{ fontSize: "28px", fontWeight: "bold", letterSpacing: "2px", textTransform: "uppercase", margin: "0 0 4px 0" }}>
           {personal.name || "Your Name"}
         </h1>

@@ -20,7 +20,11 @@ export const MinimalTemplate = ({ data }: Props) => {
       }}
     >
       {/* Name - very large, light weight */}
-      <div style={{ marginBottom: "32px" }}>
+      <div style={{ marginBottom: "32px", display: "flex", alignItems: "center", gap: "20px" }}>
+        {personal.photo && (
+          <img src={personal.photo} alt="" style={{ width: "72px", height: "72px", borderRadius: "50%", objectFit: "cover", flexShrink: 0 }} />
+        )}
+        <div>
         <h1 style={{ fontSize: "42px", fontWeight: "200", letterSpacing: "-1px", margin: "0 0 4px 0", color: "#000" }}>
           {personal.name || "Your Name"}
         </h1>
@@ -33,6 +37,7 @@ export const MinimalTemplate = ({ data }: Props) => {
           {personal.phone && <span>{personal.phone}</span>}
           {personal.location && <span>{personal.location}</span>}
           {personal.website && <span>{personal.website}</span>}
+        </div>
         </div>
       </div>
 

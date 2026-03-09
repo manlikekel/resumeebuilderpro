@@ -31,6 +31,9 @@ export const ModernTemplate = ({ data }: Props) => {
       >
         {/* Name */}
         <div style={{ marginBottom: "32px" }}>
+          {personal.photo && (
+            <img src={personal.photo} alt="" style={{ width: "80px", height: "80px", borderRadius: "50%", objectFit: "cover", marginBottom: "14px", border: "3px solid #5b9bd5" }} />
+          )}
           <h1 style={{ fontSize: "22px", fontWeight: "700", color: "#ffffff", lineHeight: "1.2", marginBottom: "6px" }}>
             {personal.name || "Your Name"}
           </h1>

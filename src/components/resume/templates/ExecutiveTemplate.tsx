@@ -20,7 +20,11 @@ export const ExecutiveTemplate = ({ data }: Props) => {
     >
       {/* Header */}
       <div style={{ backgroundColor: "#1c2536", padding: "40px 56px", color: "white" }}>
-        <div style={{ borderBottom: "1px solid rgba(212, 175, 55, 0.3)", paddingBottom: "16px", marginBottom: "16px" }}>
+        <div style={{ borderBottom: "1px solid rgba(212, 175, 55, 0.3)", paddingBottom: "16px", marginBottom: "16px", display: "flex", alignItems: "center", gap: "20px" }}>
+          {personal.photo && (
+            <img src={personal.photo} alt="" style={{ width: "76px", height: "76px", borderRadius: "50%", objectFit: "cover", border: "2px solid #d4af37", flexShrink: 0 }} />
+          )}
+          <div>
           <h1 style={{ fontSize: "32px", fontWeight: "700", color: "#ffffff", letterSpacing: "1px", margin: "0 0 6px" }}>
             {personal.name || "Your Name"}
           </h1>
@@ -29,6 +33,7 @@ export const ExecutiveTemplate = ({ data }: Props) => {
               {personal.title}
             </p>
           )}
+          </div>
         </div>
         <div style={{ display: "flex", gap: "24px", fontSize: "11px", color: "#94a3b8", flexWrap: "wrap" }}>
           {personal.email && <span>{personal.email}</span>}

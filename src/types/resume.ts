@@ -1,6 +1,7 @@
 export interface PersonalInfo {
   name: string;
   title: string;
+  photo?: string;
   email: string;
   phone: string;
   location: string;

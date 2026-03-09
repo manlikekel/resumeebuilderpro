@@ -1,10 +1,11 @@
+import { useRef } from "react";
 import { ResumeData, Experience, Education, Skill, Project } from "@/types/resume";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Plus, Trash2, Briefcase, GraduationCap, Zap, FolderOpen, User } from "lucide-react";
+import { Plus, Trash2, Briefcase, GraduationCap, Zap, FolderOpen, User, Camera, X } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 
 interface Props {
@@ -17,8 +18,25 @@ const generateId = () => Math.random().toString(36).substring(2, 9);
 const inputClass = "bg-form-input border-border";
 
 export const ResumeEditor = ({ data, onChange }: Props) => {
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
   const updatePersonal = (field: keyof ResumeData["personal"], value: string) => {
     onChange({ ...data, personal: { ...data.personal, [field]: value } });
+  };
+
+  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      onChange({ ...data, personal: { ...data.personal, photo: reader.result as string } });
+    };
+    reader.readAsDataURL(file);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
+
+  const removePhoto = () => {
+    onChange({ ...data, personal: { ...data.personal, photo: undefined } });
   };
 
   // Experience helpers
@@ -97,6 +115,48 @@ export const ResumeEditor = ({ data, onChange }: Props) => {
           <User className="h-5 w-5 text-primary" />
           <h3 className="text-lg font-semibold text-foreground">Personal Information</h3>
         </div>
+
+        {/* Photo Upload */}
+        <div className="flex items-center gap-4 mb-4">
+          <div className="relative">
+            {data.personal.photo ? (
+              <div className="relative">
+                <img
+                  src={data.personal.photo}
+                  alt="Profile"
+                  className="w-20 h-20 rounded-full object-cover border-2 border-border"
+                />
+                <button
+                  onClick={removePhoto}
+                  className="absolute -top-1 -right-1 bg-destructive text-destructive-foreground rounded-full p-0.5 hover:opacity-80"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            ) : (
+              <div
+                onClick={() => fileInputRef.current?.click()}
+                className="w-20 h-20 rounded-full border-2 border-dashed border-border bg-muted flex flex-col items-center justify-center cursor-pointer hover:border-primary transition-colors"
+              >
+                <Camera className="h-5 w-5 text-muted-foreground" />
+                <span className="text-[10px] text-muted-foreground mt-1">Add Photo</span>
+              </div>
+            )}
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              onChange={handlePhotoUpload}
+              className="hidden"
+            />
+          </div>
+          {data.personal.photo && (
+            <Button variant="outline" size="sm" onClick={() => fileInputRef.current?.click()} className="gap-1">
+              <Camera className="h-3.5 w-3.5" /> Change Photo
+            </Button>
+          )}
+        </div>
+
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-2">
             <Label>Full Name</Label>
