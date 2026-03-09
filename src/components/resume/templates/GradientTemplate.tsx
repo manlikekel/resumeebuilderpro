@@ -40,7 +40,9 @@ export const GradientTemplate = ({ data, customization }: Props) => {
         )}
         {experience.length > 0 && (
           <div style={{ marginBottom: "22px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: pc, marginBottom: "10px" }}>Experience</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Briefcase size={12} strokeWidth={2.5} /> Experience
+            </h2>
             {experience.map((exp) => (
               <div key={exp.id} style={{ marginBottom: "14px", position: "relative", paddingLeft: "16px" }}>
                 <div style={{ position: "absolute", left: 0, top: "4px", width: "6px", height: "6px", borderRadius: "50%", background: gradient }} />
