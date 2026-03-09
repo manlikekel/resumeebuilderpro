@@ -45,6 +45,7 @@ export const CreativeTemplate = ({ data }: Props) => {
             </div>
           </div>
         </div>
+      </div>
 
       {/* Content */}
       <div style={{ padding: "36px 56px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px" }}>
