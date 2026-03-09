@@ -45,7 +45,9 @@ export const CreativeTemplate = ({ data, customization }: Props) => {
           )}
           {skills.length > 0 && (
             <div style={{ marginBottom: "28px" }}>
-              <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "10px" }}>Skills</h2>
+              <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+                <Wrench size={13} strokeWidth={2.5} /> Skills
+              </h2>
               <div style={{ width: "40px", height: "3px", backgroundColor: pc, marginBottom: "12px" }} />
               <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
                 {skills.map((skill) => (
