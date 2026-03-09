@@ -59,7 +59,9 @@ export const NordicTemplate = ({ data, customization }: Props) => {
         <div>
           {education.length > 0 && (
             <div style={{ marginBottom: "24px" }}>
-              <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "12px" }}>Education</h2>
+              <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
+                <GraduationCap size={10} strokeWidth={2.5} /> Education
+              </h2>
               {education.map((edu) => (
                 <div key={edu.id} style={{ marginBottom: "12px" }}>
                   <p style={{ fontSize: "11px", fontWeight: "500", color: tc }}>{edu.school}</p>
