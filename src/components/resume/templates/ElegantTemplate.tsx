@@ -59,7 +59,9 @@ export const ElegantTemplate = ({ data, customization }: Props) => {
         <div>
           {education.length > 0 && (
             <div style={{ marginBottom: "20px" }}>
-              <h2 style={{ fontFamily: hf, fontSize: "12px", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "10px" }}>Education</h2>
+              <h2 style={{ fontFamily: hf, fontSize: "12px", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+                <GraduationCap size={12} strokeWidth={2.5} /> Education
+              </h2>
               <div style={{ height: "1px", backgroundColor: `${pc}40`, marginBottom: "10px" }} />
               {education.map((edu) => (
                 <div key={edu.id} style={{ marginBottom: "10px" }}>
