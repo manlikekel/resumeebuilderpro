@@ -8,7 +8,7 @@ import heroImage from "@/assets/hero-resume.jpg";
 
 const Index = () => {
   const navigate = useNavigate();
-  const templates: TemplateId[] = ["classic", "modern", "creative", "minimal", "executive"];
+  const templates: TemplateId[] = ["classic", "modern", "creative", "minimal", "executive", "professional", "elegant", "tech", "bold", "compact", "artistic", "academic", "gradient", "retro", "nordic", "infographic"];
 
   return (
     <div className="min-h-screen bg-background">
