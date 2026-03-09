@@ -64,7 +64,9 @@ export const ExecutiveTemplate = ({ data, customization }: Props) => {
             ))}
             {projects.length > 0 && (
               <div style={{ marginTop: "20px" }}>
-                <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2.5px", color: pc, marginBottom: "10px" }}>Key Projects</h2>
+                <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+                  <FolderGit size={11} strokeWidth={2.5} /> Key Projects
+                </h2>
                 <div style={{ height: "1px", backgroundColor: "#e2e8f0", marginBottom: "16px" }} />
                 {projects.map((proj) => (
                   <div key={proj.id} style={{ marginBottom: "14px" }}>
