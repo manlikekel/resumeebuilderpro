@@ -34,16 +34,17 @@ export const CreativeTemplate = ({ data }: Props) => {
             <h1 style={{ fontSize: "36px", fontWeight: "800", margin: "0 0 6px 0", letterSpacing: "-0.5px" }}>
               {personal.name || "Your Name"}
             </h1>
-        {personal.title && (
-          <p style={{ fontSize: "15px", opacity: 0.9, margin: "0 0 16px 0" }}>{personal.title}</p>
-        )}
-        <div style={{ display: "flex", gap: "20px", flexWrap: "wrap", fontSize: "12px", opacity: 0.85 }}>
-          {personal.email && <span>✉ {personal.email}</span>}
-          {personal.phone && <span>✆ {personal.phone}</span>}
-          {personal.location && <span>⌖ {personal.location}</span>}
-          {personal.linkedin && <span>🔗 {personal.linkedin}</span>}
+            {personal.title && (
+              <p style={{ fontSize: "15px", opacity: 0.9, margin: "0 0 16px 0" }}>{personal.title}</p>
+            )}
+            <div style={{ display: "flex", gap: "20px", flexWrap: "wrap", fontSize: "12px", opacity: 0.85 }}>
+              {personal.email && <span>✉ {personal.email}</span>}
+              {personal.phone && <span>✆ {personal.phone}</span>}
+              {personal.location && <span>⌖ {personal.location}</span>}
+              {personal.linkedin && <span>🔗 {personal.linkedin}</span>}
+            </div>
+          </div>
         </div>
-      </div>
 
       {/* Content */}
       <div style={{ padding: "36px 56px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px" }}>
