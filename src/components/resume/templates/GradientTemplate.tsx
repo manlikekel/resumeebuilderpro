@@ -60,7 +60,9 @@ export const GradientTemplate = ({ data, customization }: Props) => {
           <div>
             {education.length > 0 && (
               <div style={{ marginBottom: "18px" }}>
-                <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: pc, marginBottom: "10px" }}>Education</h2>
+                <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+                  <GraduationCap size={12} strokeWidth={2.5} /> Education
+                </h2>
                 {education.map((edu) => (
                   <div key={edu.id} style={{ marginBottom: "10px" }}>
                     <p style={{ fontSize: "11px", fontWeight: "600", color: tc }}>{edu.school}</p>
