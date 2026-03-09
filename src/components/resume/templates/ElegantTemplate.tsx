@@ -1,23 +1,27 @@
-import { ResumeData } from "@/types/resume";
+import { ResumeData, ResumeCustomization } from "@/types/resume";
 
 interface Props {
   data: ResumeData;
+  customization?: ResumeCustomization;
 }
 
-export const ElegantTemplate = ({ data }: Props) => {
+export const ElegantTemplate = ({ data, customization }: Props) => {
   const { personal, experience, education, skills, projects, certifications, references } = data;
+  const pc = customization?.primaryColor || "#8b6f47";
+  const tc = customization?.textColor || "#333";
+  const bg = customization?.backgroundColor || "#fff";
+  const hf = customization?.headingFont || "'Garamond', 'Georgia', serif";
+  const bf = customization?.bodyFont || "'Garamond', 'Georgia', serif";
+  const heading = customization?.primaryColor ? pc : "#2c1810";
 
   return (
-    <div style={{ fontFamily: "'Garamond', 'Georgia', serif", color: "#333", backgroundColor: "#fff", width: "794px", minHeight: "1123px", boxSizing: "border-box", padding: "50px 60px" }}>
-      {/* Header */}
+    <div style={{ fontFamily: bf, color: tc, backgroundColor: bg, width: "794px", minHeight: "1123px", boxSizing: "border-box", padding: "50px 60px" }}>
       <div style={{ textAlign: "center", marginBottom: "24px" }}>
-        {personal.photo && (
-          <img src={personal.photo} alt="" style={{ width: "80px", height: "80px", borderRadius: "50%", objectFit: "cover", margin: "0 auto 12px", display: "block", border: "2px solid #8b6f47" }} />
-        )}
-        <h1 style={{ fontSize: "34px", fontWeight: "400", color: "#2c1810", letterSpacing: "3px", textTransform: "uppercase", margin: "0 0 4px" }}>{personal.name || "Your Name"}</h1>
-        {personal.title && <p style={{ fontSize: "13px", color: "#8b6f47", letterSpacing: "2px", textTransform: "uppercase", fontWeight: "400" }}>{personal.title}</p>}
-        <div style={{ width: "60px", height: "1px", backgroundColor: "#8b6f47", margin: "14px auto" }} />
-        <div style={{ display: "flex", justifyContent: "center", gap: "20px", fontSize: "10.5px", color: "#777", flexWrap: "wrap" }}>
+        {personal.photo && <img src={personal.photo} alt="" style={{ width: "80px", height: "80px", borderRadius: "50%", objectFit: "cover", margin: "0 auto 12px", display: "block", border: `2px solid ${pc}` }} />}
+        <h1 style={{ fontFamily: hf, fontSize: "34px", fontWeight: "400", color: heading, letterSpacing: "3px", textTransform: "uppercase", margin: "0 0 4px" }}>{personal.name || "Your Name"}</h1>
+        {personal.title && <p style={{ fontSize: "13px", color: pc, letterSpacing: "2px", textTransform: "uppercase", fontWeight: "400" }}>{personal.title}</p>}
+        <div style={{ width: "60px", height: "1px", backgroundColor: pc, margin: "14px auto" }} />
+        <div style={{ display: "flex", justifyContent: "center", gap: "20px", fontSize: "10.5px", color: customization?.textColor ? tc : "#777", flexWrap: "wrap" }}>
           {personal.email && <span>{personal.email}</span>}
           {personal.phone && <span>{personal.phone}</span>}
           {personal.location && <span>{personal.location}</span>}
@@ -27,22 +31,22 @@ export const ElegantTemplate = ({ data }: Props) => {
 
       {personal.summary && (
         <div style={{ marginBottom: "24px", textAlign: "center" }}>
-          <p style={{ fontSize: "11.5px", lineHeight: "1.8", color: "#555", fontStyle: "italic", maxWidth: "560px", margin: "0 auto" }}>{personal.summary}</p>
+          <p style={{ fontSize: "11.5px", lineHeight: "1.8", color: customization?.textColor ? tc : "#555", fontStyle: "italic", maxWidth: "560px", margin: "0 auto" }}>{personal.summary}</p>
         </div>
       )}
 
       {experience.length > 0 && (
         <div style={{ marginBottom: "24px" }}>
-          <h2 style={{ fontSize: "12px", textTransform: "uppercase", letterSpacing: "3px", color: "#8b6f47", textAlign: "center", marginBottom: "14px" }}>Experience</h2>
-          <div style={{ height: "1px", backgroundColor: "#e0d5c7", marginBottom: "14px" }} />
+          <h2 style={{ fontFamily: hf, fontSize: "12px", textTransform: "uppercase", letterSpacing: "3px", color: pc, textAlign: "center", marginBottom: "14px" }}>Experience</h2>
+          <div style={{ height: "1px", backgroundColor: `${pc}40`, marginBottom: "14px" }} />
           {experience.map((exp) => (
             <div key={exp.id} style={{ marginBottom: "16px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-                <p style={{ fontSize: "13px", fontWeight: "600", color: "#2c1810" }}>{exp.position}</p>
-                <span style={{ fontSize: "10px", color: "#999", fontStyle: "italic" }}>{exp.startDate} — {exp.current ? "Present" : exp.endDate}</span>
+                <p style={{ fontSize: "13px", fontWeight: "600", color: heading }}>{exp.position}</p>
+                <span style={{ fontSize: "10px", color: customization?.textColor ? tc : "#999", fontStyle: "italic" }}>{exp.startDate} — {exp.current ? "Present" : exp.endDate}</span>
               </div>
-              <p style={{ fontSize: "11px", color: "#8b6f47", marginBottom: "4px" }}>{exp.company}</p>
-              {exp.description && <p style={{ fontSize: "10.5px", lineHeight: "1.6", color: "#555", whiteSpace: "pre-line" }}>{exp.description}</p>}
+              <p style={{ fontSize: "11px", color: pc, marginBottom: "4px" }}>{exp.company}</p>
+              {exp.description && <p style={{ fontSize: "10.5px", lineHeight: "1.6", color: customization?.textColor ? tc : "#555", whiteSpace: "pre-line" }}>{exp.description}</p>}
             </div>
           ))}
         </div>
@@ -52,25 +56,25 @@ export const ElegantTemplate = ({ data }: Props) => {
         <div>
           {education.length > 0 && (
             <div style={{ marginBottom: "20px" }}>
-              <h2 style={{ fontSize: "12px", textTransform: "uppercase", letterSpacing: "3px", color: "#8b6f47", marginBottom: "10px" }}>Education</h2>
-              <div style={{ height: "1px", backgroundColor: "#e0d5c7", marginBottom: "10px" }} />
+              <h2 style={{ fontFamily: hf, fontSize: "12px", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "10px" }}>Education</h2>
+              <div style={{ height: "1px", backgroundColor: `${pc}40`, marginBottom: "10px" }} />
               {education.map((edu) => (
                 <div key={edu.id} style={{ marginBottom: "10px" }}>
-                  <p style={{ fontSize: "11px", fontWeight: "600", color: "#2c1810" }}>{edu.school}</p>
-                  <p style={{ fontSize: "10.5px", color: "#555" }}>{edu.degree}{edu.field ? ` in ${edu.field}` : ""}</p>
-                  <p style={{ fontSize: "10px", color: "#999" }}>{edu.startDate} — {edu.endDate}</p>
+                  <p style={{ fontSize: "11px", fontWeight: "600", color: heading }}>{edu.school}</p>
+                  <p style={{ fontSize: "10.5px", color: customization?.textColor ? tc : "#555" }}>{edu.degree}{edu.field ? ` in ${edu.field}` : ""}</p>
+                  <p style={{ fontSize: "10px", color: customization?.textColor ? tc : "#999" }}>{edu.startDate} — {edu.endDate}</p>
                 </div>
               ))}
             </div>
           )}
           {projects.length > 0 && (
             <div>
-              <h2 style={{ fontSize: "12px", textTransform: "uppercase", letterSpacing: "3px", color: "#8b6f47", marginBottom: "10px" }}>Projects</h2>
-              <div style={{ height: "1px", backgroundColor: "#e0d5c7", marginBottom: "10px" }} />
+              <h2 style={{ fontFamily: hf, fontSize: "12px", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "10px" }}>Projects</h2>
+              <div style={{ height: "1px", backgroundColor: `${pc}40`, marginBottom: "10px" }} />
               {projects.map((p) => (
                 <div key={p.id} style={{ marginBottom: "10px" }}>
-                  <p style={{ fontSize: "11px", fontWeight: "600", color: "#2c1810" }}>{p.name}</p>
-                  <p style={{ fontSize: "10px", color: "#555", lineHeight: "1.5" }}>{p.description}</p>
+                  <p style={{ fontSize: "11px", fontWeight: "600", color: heading }}>{p.name}</p>
+                  <p style={{ fontSize: "10px", color: customization?.textColor ? tc : "#555", lineHeight: "1.5" }}>{p.description}</p>
                 </div>
               ))}
             </div>
@@ -79,12 +83,12 @@ export const ElegantTemplate = ({ data }: Props) => {
         <div>
           {skills.length > 0 && (
             <div>
-              <h2 style={{ fontSize: "12px", textTransform: "uppercase", letterSpacing: "3px", color: "#8b6f47", marginBottom: "10px" }}>Skills</h2>
-              <div style={{ height: "1px", backgroundColor: "#e0d5c7", marginBottom: "10px" }} />
+              <h2 style={{ fontFamily: hf, fontSize: "12px", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "10px" }}>Skills</h2>
+              <div style={{ height: "1px", backgroundColor: `${pc}40`, marginBottom: "10px" }} />
               {skills.map((s) => (
                 <div key={s.id} style={{ display: "flex", justifyContent: "space-between", marginBottom: "6px" }}>
-                  <span style={{ fontSize: "10.5px", color: "#333" }}>{s.name}</span>
-                  <span style={{ fontSize: "10px", color: "#8b6f47" }}>{"●".repeat(s.level)}{"○".repeat(5 - s.level)}</span>
+                  <span style={{ fontSize: "10.5px", color: tc }}>{s.name}</span>
+                  <span style={{ fontSize: "10px", color: pc }}>{"●".repeat(s.level)}{"○".repeat(5 - s.level)}</span>
                 </div>
               ))}
             </div>
@@ -94,12 +98,12 @@ export const ElegantTemplate = ({ data }: Props) => {
 
       {certifications.length > 0 && (
         <div style={{ marginTop: "20px" }}>
-          <h2 style={{ fontSize: "12px", textTransform: "uppercase", letterSpacing: "3px", color: "#8b6f47", textAlign: "center", marginBottom: "10px" }}>Certifications</h2>
-          <div style={{ height: "1px", backgroundColor: "#e0d5c7", marginBottom: "10px" }} />
+          <h2 style={{ fontFamily: hf, fontSize: "12px", textTransform: "uppercase", letterSpacing: "3px", color: pc, textAlign: "center", marginBottom: "10px" }}>Certifications</h2>
+          <div style={{ height: "1px", backgroundColor: `${pc}40`, marginBottom: "10px" }} />
           {certifications.map((cert) => (
             <div key={cert.id} style={{ marginBottom: "8px", textAlign: "center" }}>
-              <p style={{ fontSize: "11px", fontWeight: "600", color: "#2c1810" }}>{cert.name}</p>
-              <p style={{ fontSize: "10px", color: "#8b6f47" }}>{cert.issuer} • {cert.date}</p>
+              <p style={{ fontSize: "11px", fontWeight: "600", color: heading }}>{cert.name}</p>
+              <p style={{ fontSize: "10px", color: pc }}>{cert.issuer} • {cert.date}</p>
             </div>
           ))}
         </div>
@@ -107,14 +111,14 @@ export const ElegantTemplate = ({ data }: Props) => {
 
       {references.length > 0 && (
         <div style={{ marginTop: "20px" }}>
-          <h2 style={{ fontSize: "12px", textTransform: "uppercase", letterSpacing: "3px", color: "#8b6f47", textAlign: "center", marginBottom: "10px" }}>References</h2>
-          <div style={{ height: "1px", backgroundColor: "#e0d5c7", marginBottom: "10px" }} />
+          <h2 style={{ fontFamily: hf, fontSize: "12px", textTransform: "uppercase", letterSpacing: "3px", color: pc, textAlign: "center", marginBottom: "10px" }}>References</h2>
+          <div style={{ height: "1px", backgroundColor: `${pc}40`, marginBottom: "10px" }} />
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "14px" }}>
             {references.map((ref) => (
               <div key={ref.id} style={{ textAlign: "center" }}>
-                <p style={{ fontSize: "11px", fontWeight: "600", color: "#2c1810" }}>{ref.name}</p>
-                <p style={{ fontSize: "10px", color: "#555" }}>{ref.title}{ref.company ? `, ${ref.company}` : ""}</p>
-                {ref.email && <p style={{ fontSize: "10px", color: "#8b6f47" }}>{ref.email}</p>}
+                <p style={{ fontSize: "11px", fontWeight: "600", color: heading }}>{ref.name}</p>
+                <p style={{ fontSize: "10px", color: customization?.textColor ? tc : "#555" }}>{ref.title}{ref.company ? `, ${ref.company}` : ""}</p>
+                {ref.email && <p style={{ fontSize: "10px", color: pc }}>{ref.email}</p>}
               </div>
             ))}
           </div>
