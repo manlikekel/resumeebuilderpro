@@ -99,7 +99,9 @@ export const ArtisticTemplate = ({ data, customization }: Props) => {
         )}
         {projects.length > 0 && (
           <div>
-            <h2 style={{ fontFamily: hf, fontSize: "11px", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "12px" }}>Projects</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "11px", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <FolderGit size={11} strokeWidth={2.5} /> Projects
+            </h2>
             {projects.map((p) => (
               <div key={p.id} style={{ marginBottom: "12px", padding: "10px", backgroundColor: `${pc}10`, borderRadius: "6px" }}>
                 <p style={{ fontSize: "11px", fontWeight: "600", color: pc }}>{p.name}</p>
