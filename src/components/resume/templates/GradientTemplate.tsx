@@ -104,7 +104,9 @@ export const GradientTemplate = ({ data, customization }: Props) => {
             )}
             {certifications.length > 0 && (
               <div style={{ marginTop: "18px" }}>
-                <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: pc, marginBottom: "10px" }}>Certifications</h2>
+                <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+                  <Award size={12} strokeWidth={2.5} /> Certifications
+                </h2>
                 {certifications.map((cert) => (
                   <div key={cert.id} style={{ marginBottom: "8px" }}>
                     <p style={{ fontSize: "11px", fontWeight: "600", color: tc }}>{cert.name}</p>
