@@ -1,11 +1,11 @@
 import { useRef } from "react";
-import { ResumeData, Experience, Education, Skill, Project } from "@/types/resume";
+import { ResumeData, Experience, Education, Skill, Project, Certification, Reference } from "@/types/resume";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Plus, Trash2, Briefcase, GraduationCap, Zap, FolderOpen, User, Camera, X } from "lucide-react";
+import { Plus, Trash2, Briefcase, GraduationCap, Zap, FolderOpen, User, Camera, X, Award, Users } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 
 interface Props {
@@ -105,6 +105,40 @@ export const ResumeEditor = ({ data, onChange }: Props) => {
   };
   const removeProject = (id: string) => {
     onChange({ ...data, projects: data.projects.filter((p) => p.id !== id) });
+  };
+
+  // Certification helpers
+  const addCertification = () => {
+    onChange({
+      ...data,
+      certifications: [...data.certifications, { id: generateId(), name: "", issuer: "", date: "", credentialId: "", url: "" }],
+    });
+  };
+  const updateCertification = (id: string, field: keyof Certification, value: string) => {
+    onChange({
+      ...data,
+      certifications: data.certifications.map((c) => (c.id === id ? { ...c, [field]: value } : c)),
+    });
+  };
+  const removeCertification = (id: string) => {
+    onChange({ ...data, certifications: data.certifications.filter((c) => c.id !== id) });
+  };
+
+  // Reference helpers
+  const addReference = () => {
+    onChange({
+      ...data,
+      references: [...data.references, { id: generateId(), name: "", title: "", company: "", email: "", phone: "", relationship: "" }],
+    });
+  };
+  const updateReference = (id: string, field: keyof Reference, value: string) => {
+    onChange({
+      ...data,
+      references: data.references.map((r) => (r.id === id ? { ...r, [field]: value } : r)),
+    });
+  };
+  const removeReference = (id: string) => {
+    onChange({ ...data, references: data.references.filter((r) => r.id !== id) });
   };
 
   return (
@@ -404,6 +438,114 @@ export const ResumeEditor = ({ data, onChange }: Props) => {
           ))}
           {data.projects.length === 0 && (
             <p className="text-sm text-muted-foreground text-center py-4">No projects added yet. Click "Add Project" to begin.</p>
+          )}
+        </div>
+      </section>
+
+      <Separator className="bg-border" />
+
+      {/* Certifications */}
+      <section>
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-2">
+            <Award className="h-5 w-5 text-primary" />
+            <h3 className="text-lg font-semibold text-foreground">Certifications</h3>
+          </div>
+          <Button variant="outline" size="sm" onClick={addCertification} className="gap-1">
+            <Plus className="h-4 w-4" /> Add Certification
+          </Button>
+        </div>
+        <div className="space-y-6">
+          {data.certifications.map((cert, index) => (
+            <div key={cert.id} className="relative rounded-lg border border-border bg-card p-4 space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-medium text-muted-foreground">Certification #{index + 1}</span>
+                <Button variant="ghost" size="icon" onClick={() => removeCertification(cert.id)} className="h-8 w-8 text-destructive hover:text-destructive">
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2 col-span-2">
+                  <Label>Certification Name</Label>
+                  <Input value={cert.name} onChange={(e) => updateCertification(cert.id, "name", e.target.value)} placeholder="e.g. AWS Solutions Architect" className={inputClass} />
+                </div>
+                <div className="space-y-2">
+                  <Label>Issuing Organization</Label>
+                  <Input value={cert.issuer} onChange={(e) => updateCertification(cert.id, "issuer", e.target.value)} placeholder="e.g. Amazon Web Services" className={inputClass} />
+                </div>
+                <div className="space-y-2">
+                  <Label>Date Earned</Label>
+                  <Input value={cert.date} onChange={(e) => updateCertification(cert.id, "date", e.target.value)} placeholder="e.g. 2023" className={inputClass} />
+                </div>
+                <div className="space-y-2">
+                  <Label>Credential ID (optional)</Label>
+                  <Input value={cert.credentialId} onChange={(e) => updateCertification(cert.id, "credentialId", e.target.value)} placeholder="e.g. ABC-12345" className={inputClass} />
+                </div>
+                <div className="space-y-2">
+                  <Label>URL (optional)</Label>
+                  <Input value={cert.url} onChange={(e) => updateCertification(cert.id, "url", e.target.value)} placeholder="e.g. credential verification link" className={inputClass} />
+                </div>
+              </div>
+            </div>
+          ))}
+          {data.certifications.length === 0 && (
+            <p className="text-sm text-muted-foreground text-center py-4">No certifications added yet. Click "Add Certification" to begin.</p>
+          )}
+        </div>
+      </section>
+
+      <Separator className="bg-border" />
+
+      {/* References */}
+      <section>
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-2">
+            <Users className="h-5 w-5 text-primary" />
+            <h3 className="text-lg font-semibold text-foreground">Professional References</h3>
+          </div>
+          <Button variant="outline" size="sm" onClick={addReference} className="gap-1">
+            <Plus className="h-4 w-4" /> Add Reference
+          </Button>
+        </div>
+        <div className="space-y-6">
+          {data.references.map((ref, index) => (
+            <div key={ref.id} className="relative rounded-lg border border-border bg-card p-4 space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-medium text-muted-foreground">Reference #{index + 1}</span>
+                <Button variant="ghost" size="icon" onClick={() => removeReference(ref.id)} className="h-8 w-8 text-destructive hover:text-destructive">
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label>Full Name</Label>
+                  <Input value={ref.name} onChange={(e) => updateReference(ref.id, "name", e.target.value)} placeholder="e.g. John Smith" className={inputClass} />
+                </div>
+                <div className="space-y-2">
+                  <Label>Job Title</Label>
+                  <Input value={ref.title} onChange={(e) => updateReference(ref.id, "title", e.target.value)} placeholder="e.g. Engineering Manager" className={inputClass} />
+                </div>
+                <div className="space-y-2">
+                  <Label>Company</Label>
+                  <Input value={ref.company} onChange={(e) => updateReference(ref.id, "company", e.target.value)} placeholder="e.g. TechVision Inc." className={inputClass} />
+                </div>
+                <div className="space-y-2">
+                  <Label>Relationship</Label>
+                  <Input value={ref.relationship} onChange={(e) => updateReference(ref.id, "relationship", e.target.value)} placeholder="e.g. Direct Manager" className={inputClass} />
+                </div>
+                <div className="space-y-2">
+                  <Label>Email</Label>
+                  <Input type="email" value={ref.email} onChange={(e) => updateReference(ref.id, "email", e.target.value)} placeholder="e.g. john@example.com" className={inputClass} />
+                </div>
+                <div className="space-y-2">
+                  <Label>Phone</Label>
+                  <Input value={ref.phone} onChange={(e) => updateReference(ref.id, "phone", e.target.value)} placeholder="e.g. +1 (555) 123-4567" className={inputClass} />
+                </div>
+              </div>
+            </div>
+          ))}
+          {data.references.length === 0 && (
+            <p className="text-sm text-muted-foreground text-center py-4">No references added yet. Click "Add Reference" to begin.</p>
           )}
         </div>
       </section>
