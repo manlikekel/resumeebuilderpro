@@ -86,7 +86,9 @@ export const InfographicTemplate = ({ data, customization }: Props) => {
         )}
         {projects.length > 0 && (
           <div>
-            <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: tc, marginBottom: "12px" }}>Projects</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: tc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <FolderGit size={11} strokeWidth={2.5} /> Projects
+            </h2>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
               {projects.map((p) => (
                 <div key={p.id} style={{ padding: "10px", border: "1px solid #e2e8f0", borderRadius: "6px" }}>
