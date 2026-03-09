@@ -132,7 +132,9 @@ export const ModernTemplate = ({ data, customization }: Props) => {
 
         {references.length > 0 && (
           <div>
-            <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "14px" }}>References</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "14px", display: "flex", alignItems: "center", gap: "8px" }}>
+              <Users size={14} strokeWidth={2.5} /> References
+            </h2>
             {references.map((ref) => (
               <div key={ref.id} style={{ marginBottom: "10px" }}>
                 <p style={{ fontSize: "12px", fontWeight: "600", color: sidebarBg }}>{ref.name}</p>

@@ -120,7 +120,9 @@ export const CreativeTemplate = ({ data, customization }: Props) => {
           )}
           {references.length > 0 && (
             <div style={{ marginTop: "28px" }}>
-              <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "10px" }}>References</h2>
+              <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+                <Users size={13} strokeWidth={2.5} /> References
+              </h2>
               <div style={{ width: "40px", height: "3px", backgroundColor: pc, marginBottom: "12px" }} />
               {references.map((ref) => (
                 <div key={ref.id} style={{ marginBottom: "10px", borderLeft: `2px solid ${pc}30`, paddingLeft: "12px" }}>
