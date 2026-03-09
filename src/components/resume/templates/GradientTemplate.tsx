@@ -89,7 +89,9 @@ export const GradientTemplate = ({ data, customization }: Props) => {
           <div>
             {skills.length > 0 && (
               <div>
-                <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: pc, marginBottom: "10px" }}>Skills</h2>
+                <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+                  <Wrench size={12} strokeWidth={2.5} /> Skills
+                </h2>
                 {skills.map((s) => (
                   <div key={s.id} style={{ marginBottom: "8px" }}>
                     <span style={{ fontSize: "10px", color: tc }}>{s.name}</span>
