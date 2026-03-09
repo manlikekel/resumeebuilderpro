@@ -63,7 +63,9 @@ export const InfographicTemplate = ({ data, customization }: Props) => {
         )}
         {experience.length > 0 && (
           <div style={{ marginBottom: "24px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: tc, marginBottom: "14px" }}>Experience</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: tc, marginBottom: "14px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Briefcase size={11} strokeWidth={2.5} /> Experience
+            </h2>
             {experience.map((exp, i) => (
               <div key={exp.id} style={{ display: "flex", gap: "12px", marginBottom: "16px" }}>
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0 }}>
