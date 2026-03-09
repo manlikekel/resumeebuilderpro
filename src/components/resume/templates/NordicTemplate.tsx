@@ -106,7 +106,9 @@ export const NordicTemplate = ({ data, customization }: Props) => {
         </div>
         {certifications.length > 0 && (
           <div style={{ marginTop: "24px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "12px" }}>Certifications</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Award size={10} strokeWidth={2.5} /> Certifications
+            </h2>
             {certifications.map((cert) => (
               <div key={cert.id} style={{ marginBottom: "10px" }}>
                 <p style={{ fontSize: "10.5px", fontWeight: "500", color: tc }}>{cert.name}</p>
