@@ -29,7 +29,9 @@ export const InfographicTemplate = ({ data, customization }: Props) => {
         </div>
         {skills.length > 0 && (
           <div style={{ marginBottom: "20px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "9px", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "10px" }}>Skills</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "9px", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "4px" }}>
+              <Wrench size={9} strokeWidth={2.5} /> Skills
+            </h2>
             {skills.map((s) => (
               <div key={s.id} style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px" }}>
                 <div style={{ width: "28px", height: "28px", borderRadius: "50%", border: `2px solid ${pc}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "8px", fontWeight: "700", color: pc, flexShrink: 0 }}>{s.level * 20}%</div>
