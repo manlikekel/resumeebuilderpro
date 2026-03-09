@@ -42,7 +42,9 @@ export const InfographicTemplate = ({ data, customization }: Props) => {
         )}
         {education.length > 0 && (
           <div>
-            <h2 style={{ fontFamily: hf, fontSize: "9px", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "10px" }}>Education</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "9px", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "4px" }}>
+              <GraduationCap size={9} strokeWidth={2.5} /> Education
+            </h2>
             {education.map((edu) => (
               <div key={edu.id} style={{ marginBottom: "10px" }}>
                 <p style={{ fontSize: "9.5px", fontWeight: "600" }}>{edu.degree}</p>
