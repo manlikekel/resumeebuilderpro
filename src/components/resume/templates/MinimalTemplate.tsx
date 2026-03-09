@@ -1,4 +1,5 @@
 import { ResumeData, ResumeCustomization } from "@/types/resume";
+import { Briefcase, GraduationCap, Wrench, FolderGit, Award, Users } from "lucide-react";
 
 interface Props {
   data: ResumeData;
@@ -40,7 +41,9 @@ export const MinimalTemplate = ({ data, customization }: Props) => {
 
       {experience.length > 0 && (
         <div style={{ marginBottom: "28px" }}>
-          <h2 style={{ fontFamily: hf, fontSize: "9px", textTransform: "uppercase", letterSpacing: "3px", color: accent, marginBottom: "16px", fontWeight: "500" }}>Experience</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "9px", textTransform: "uppercase", letterSpacing: "3px", color: accent, marginBottom: "16px", fontWeight: "500", display: "flex", alignItems: "center", gap: "6px" }}>
+            <Briefcase size={9} strokeWidth={2.5} /> Experience
+          </h2>
           {experience.map((exp, i) => (
             <div key={exp.id} style={{ marginBottom: i < experience.length - 1 ? "20px" : "0", display: "grid", gridTemplateColumns: "130px 1fr", gap: "20px" }}>
               <div>
@@ -60,7 +63,9 @@ export const MinimalTemplate = ({ data, customization }: Props) => {
 
       {education.length > 0 && (
         <div style={{ marginBottom: "28px" }}>
-          <h2 style={{ fontFamily: hf, fontSize: "9px", textTransform: "uppercase", letterSpacing: "3px", color: accent, marginBottom: "16px", fontWeight: "500" }}>Education</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "9px", textTransform: "uppercase", letterSpacing: "3px", color: accent, marginBottom: "16px", fontWeight: "500", display: "flex", alignItems: "center", gap: "6px" }}>
+            <GraduationCap size={9} strokeWidth={2.5} /> Education
+          </h2>
           {education.map((edu) => (
             <div key={edu.id} style={{ display: "grid", gridTemplateColumns: "130px 1fr", gap: "20px", marginBottom: "12px" }}>
               <p style={{ fontSize: "10px", color: accent }}>{edu.startDate} — {edu.endDate}</p>
@@ -76,7 +81,9 @@ export const MinimalTemplate = ({ data, customization }: Props) => {
       {skills.length > 0 && (
         <div style={{ marginBottom: "28px" }}>
           <div style={{ height: "1px", backgroundColor: customization?.primaryColor || "#f0f0f0", marginBottom: "28px" }} />
-          <h2 style={{ fontFamily: hf, fontSize: "9px", textTransform: "uppercase", letterSpacing: "3px", color: accent, marginBottom: "16px", fontWeight: "500" }}>Skills</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "9px", textTransform: "uppercase", letterSpacing: "3px", color: accent, marginBottom: "16px", fontWeight: "500", display: "flex", alignItems: "center", gap: "6px" }}>
+            <Wrench size={9} strokeWidth={2.5} /> Skills
+          </h2>
           <p style={{ fontSize: "11px", color: customization?.textColor ? tc : "#666", lineHeight: "1.8" }}>{skills.map(s => s.name).join("  ·  ")}</p>
         </div>
       )}
@@ -84,7 +91,9 @@ export const MinimalTemplate = ({ data, customization }: Props) => {
       {projects.length > 0 && (
         <div>
           <div style={{ height: "1px", backgroundColor: customization?.primaryColor || "#f0f0f0", marginBottom: "28px" }} />
-          <h2 style={{ fontFamily: hf, fontSize: "9px", textTransform: "uppercase", letterSpacing: "3px", color: accent, marginBottom: "16px", fontWeight: "500" }}>Projects</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "9px", textTransform: "uppercase", letterSpacing: "3px", color: accent, marginBottom: "16px", fontWeight: "500", display: "flex", alignItems: "center", gap: "6px" }}>
+            <FolderGit size={9} strokeWidth={2.5} /> Projects
+          </h2>
           {projects.map((proj) => (
             <div key={proj.id} style={{ marginBottom: "16px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "4px" }}>
@@ -101,7 +110,9 @@ export const MinimalTemplate = ({ data, customization }: Props) => {
       {certifications.length > 0 && (
         <div>
           <div style={{ height: "1px", backgroundColor: customization?.primaryColor || "#f0f0f0", marginBottom: "28px" }} />
-          <h2 style={{ fontFamily: hf, fontSize: "9px", textTransform: "uppercase", letterSpacing: "3px", color: accent, marginBottom: "16px", fontWeight: "500" }}>Certifications</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "9px", textTransform: "uppercase", letterSpacing: "3px", color: accent, marginBottom: "16px", fontWeight: "500", display: "flex", alignItems: "center", gap: "6px" }}>
+            <Award size={9} strokeWidth={2.5} /> Certifications
+          </h2>
           {certifications.map((cert) => (
             <div key={cert.id} style={{ display: "grid", gridTemplateColumns: "130px 1fr", gap: "20px", marginBottom: "12px" }}>
               <p style={{ fontSize: "10px", color: accent }}>{cert.date}</p>
@@ -117,7 +128,9 @@ export const MinimalTemplate = ({ data, customization }: Props) => {
       {references.length > 0 && (
         <div>
           <div style={{ height: "1px", backgroundColor: customization?.primaryColor || "#f0f0f0", marginBottom: "28px" }} />
-          <h2 style={{ fontFamily: hf, fontSize: "9px", textTransform: "uppercase", letterSpacing: "3px", color: accent, marginBottom: "16px", fontWeight: "500" }}>References</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "9px", textTransform: "uppercase", letterSpacing: "3px", color: accent, marginBottom: "16px", fontWeight: "500", display: "flex", alignItems: "center", gap: "6px" }}>
+            <Users size={9} strokeWidth={2.5} /> References
+          </h2>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
             {references.map((ref) => (
               <div key={ref.id}>

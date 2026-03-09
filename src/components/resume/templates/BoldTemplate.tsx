@@ -1,4 +1,5 @@
 import { ResumeData, ResumeCustomization } from "@/types/resume";
+import { Briefcase, GraduationCap, Wrench, FolderGit, Award, Users } from "lucide-react";
 
 interface Props {
   data: ResumeData;
@@ -38,7 +39,9 @@ export const BoldTemplate = ({ data, customization }: Props) => {
         )}
         {experience.length > 0 && (
           <div style={{ marginBottom: "24px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "16px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "12px" }}>Experience</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "16px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "8px" }}>
+              <Briefcase size={16} strokeWidth={3} /> Experience
+            </h2>
             {experience.map((exp) => (
               <div key={exp.id} style={{ marginBottom: "16px" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
@@ -53,7 +56,9 @@ export const BoldTemplate = ({ data, customization }: Props) => {
         )}
         {skills.length > 0 && (
           <div style={{ marginBottom: "24px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "16px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px" }}>Skills</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "16px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "8px" }}>
+              <Wrench size={16} strokeWidth={3} /> Skills
+            </h2>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
               {skills.map((s) => (
                 <span key={s.id} style={{ backgroundColor: tc, color: bg, fontSize: "9.5px", padding: "4px 10px", fontWeight: "600", textTransform: "uppercase" }}>{s.name}</span>
@@ -65,7 +70,9 @@ export const BoldTemplate = ({ data, customization }: Props) => {
           <div>
             {education.length > 0 && (
               <div>
-                <h2 style={{ fontFamily: hf, fontSize: "16px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px" }}>Education</h2>
+                <h2 style={{ fontFamily: hf, fontSize: "16px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "8px" }}>
+                  <GraduationCap size={16} strokeWidth={3} /> Education
+                </h2>
                 {education.map((edu) => (
                   <div key={edu.id} style={{ marginBottom: "10px" }}>
                     <p style={{ fontSize: "11px", fontWeight: "700", color: tc }}>{edu.school}</p>
@@ -79,7 +86,9 @@ export const BoldTemplate = ({ data, customization }: Props) => {
           <div>
             {projects.length > 0 && (
               <div>
-                <h2 style={{ fontFamily: hf, fontSize: "16px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px" }}>Projects</h2>
+                <h2 style={{ fontFamily: hf, fontSize: "16px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "8px" }}>
+                  <FolderGit size={16} strokeWidth={3} /> Projects
+                </h2>
                 {projects.map((p) => (
                   <div key={p.id} style={{ marginBottom: "10px" }}>
                     <p style={{ fontSize: "11px", fontWeight: "700", color: tc }}>{p.name}</p>
@@ -92,7 +101,9 @@ export const BoldTemplate = ({ data, customization }: Props) => {
         </div>
         {certifications.length > 0 && (
           <div style={{ marginTop: "24px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "16px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px" }}>Certifications</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "16px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "8px" }}>
+              <Award size={16} strokeWidth={3} /> Certifications
+            </h2>
             {certifications.map((cert) => (
               <div key={cert.id} style={{ marginBottom: "8px" }}>
                 <p style={{ fontSize: "11px", fontWeight: "700", color: tc }}>{cert.name}</p>
@@ -103,7 +114,9 @@ export const BoldTemplate = ({ data, customization }: Props) => {
         )}
         {references.length > 0 && (
           <div style={{ marginTop: "24px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "16px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px" }}>References</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "16px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "8px" }}>
+              <Users size={16} strokeWidth={3} /> References
+            </h2>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
               {references.map((ref) => (
                 <div key={ref.id}>

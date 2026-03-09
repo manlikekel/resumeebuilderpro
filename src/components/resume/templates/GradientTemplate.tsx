@@ -1,4 +1,5 @@
 import { ResumeData, ResumeCustomization } from "@/types/resume";
+import { Briefcase, GraduationCap, Wrench, FolderGit, Award, Users } from "lucide-react";
 
 interface Props {
   data: ResumeData;
@@ -39,7 +40,9 @@ export const GradientTemplate = ({ data, customization }: Props) => {
         )}
         {experience.length > 0 && (
           <div style={{ marginBottom: "22px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: pc, marginBottom: "10px" }}>Experience</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Briefcase size={12} strokeWidth={2.5} /> Experience
+            </h2>
             {experience.map((exp) => (
               <div key={exp.id} style={{ marginBottom: "14px", position: "relative", paddingLeft: "16px" }}>
                 <div style={{ position: "absolute", left: 0, top: "4px", width: "6px", height: "6px", borderRadius: "50%", background: gradient }} />
@@ -57,7 +60,9 @@ export const GradientTemplate = ({ data, customization }: Props) => {
           <div>
             {education.length > 0 && (
               <div style={{ marginBottom: "18px" }}>
-                <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: pc, marginBottom: "10px" }}>Education</h2>
+                <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+                  <GraduationCap size={12} strokeWidth={2.5} /> Education
+                </h2>
                 {education.map((edu) => (
                   <div key={edu.id} style={{ marginBottom: "10px" }}>
                     <p style={{ fontSize: "11px", fontWeight: "600", color: tc }}>{edu.school}</p>
@@ -69,7 +74,9 @@ export const GradientTemplate = ({ data, customization }: Props) => {
             )}
             {projects.length > 0 && (
               <div>
-                <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: pc, marginBottom: "10px" }}>Projects</h2>
+                <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+                  <FolderGit size={12} strokeWidth={2.5} /> Projects
+                </h2>
                 {projects.map((p) => (
                   <div key={p.id} style={{ marginBottom: "10px" }}>
                     <p style={{ fontSize: "11px", fontWeight: "600", color: tc }}>{p.name}</p>
@@ -82,7 +89,9 @@ export const GradientTemplate = ({ data, customization }: Props) => {
           <div>
             {skills.length > 0 && (
               <div>
-                <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: pc, marginBottom: "10px" }}>Skills</h2>
+                <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+                  <Wrench size={12} strokeWidth={2.5} /> Skills
+                </h2>
                 {skills.map((s) => (
                   <div key={s.id} style={{ marginBottom: "8px" }}>
                     <span style={{ fontSize: "10px", color: tc }}>{s.name}</span>
@@ -95,7 +104,9 @@ export const GradientTemplate = ({ data, customization }: Props) => {
             )}
             {certifications.length > 0 && (
               <div style={{ marginTop: "18px" }}>
-                <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: pc, marginBottom: "10px" }}>Certifications</h2>
+                <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+                  <Award size={12} strokeWidth={2.5} /> Certifications
+                </h2>
                 {certifications.map((cert) => (
                   <div key={cert.id} style={{ marginBottom: "8px" }}>
                     <p style={{ fontSize: "11px", fontWeight: "600", color: tc }}>{cert.name}</p>
@@ -108,7 +119,9 @@ export const GradientTemplate = ({ data, customization }: Props) => {
         </div>
         {references.length > 0 && (
           <div style={{ marginTop: "22px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: pc, marginBottom: "10px" }}>References</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Users size={12} strokeWidth={2.5} /> References
+            </h2>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
               {references.map((ref) => (
                 <div key={ref.id}>

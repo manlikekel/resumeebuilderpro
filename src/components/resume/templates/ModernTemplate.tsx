@@ -1,4 +1,5 @@
 import { ResumeData, ResumeCustomization } from "@/types/resume";
+import { User, Briefcase, GraduationCap, Wrench, FolderGit, Award, Users } from "lucide-react";
 
 interface Props {
   data: ResumeData;
@@ -34,7 +35,9 @@ export const ModernTemplate = ({ data, customization }: Props) => {
         </div>
         {skills.length > 0 && (
           <div>
-            <h2 style={{ fontFamily: hf, fontSize: "10px", textTransform: "uppercase", letterSpacing: "2px", color: sidebarAccent, marginBottom: "12px", borderBottom: "1px solid rgba(255,255,255,0.1)", paddingBottom: "6px" }}>Skills</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "10px", textTransform: "uppercase", letterSpacing: "2px", color: sidebarAccent, marginBottom: "12px", borderBottom: "1px solid rgba(255,255,255,0.1)", paddingBottom: "6px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Wrench size={10} strokeWidth={2.5} /> Skills
+            </h2>
             {skills.map((skill) => (
               <div key={skill.id} style={{ marginBottom: "10px" }}>
                 <span style={{ fontSize: "11px", color: "#e0e7ff" }}>{skill.name}</span>
@@ -50,14 +53,18 @@ export const ModernTemplate = ({ data, customization }: Props) => {
       <div style={{ flex: 1, padding: "40px 36px" }}>
         {personal.summary && (
           <div style={{ marginBottom: "24px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "10px" }}>Profile</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "10px", display: "flex", alignItems: "center", gap: "8px" }}>
+              <User size={14} strokeWidth={2.5} /> Profile
+            </h2>
             <p style={{ fontSize: "11px", lineHeight: "1.7", color: customization?.textColor ? tc : "#555" }}>{personal.summary}</p>
           </div>
         )}
 
         {experience.length > 0 && (
           <div style={{ marginBottom: "24px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "14px" }}>Experience</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "14px", display: "flex", alignItems: "center", gap: "8px" }}>
+              <Briefcase size={14} strokeWidth={2.5} /> Experience
+            </h2>
             {experience.map((exp) => (
               <div key={exp.id} style={{ marginBottom: "16px" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
@@ -75,7 +82,9 @@ export const ModernTemplate = ({ data, customization }: Props) => {
 
         {education.length > 0 && (
           <div style={{ marginBottom: "24px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "14px" }}>Education</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "14px", display: "flex", alignItems: "center", gap: "8px" }}>
+              <GraduationCap size={14} strokeWidth={2.5} /> Education
+            </h2>
             {education.map((edu) => (
               <div key={edu.id} style={{ marginBottom: "12px" }}>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
@@ -90,7 +99,9 @@ export const ModernTemplate = ({ data, customization }: Props) => {
 
         {projects.length > 0 && (
           <div>
-            <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "14px" }}>Projects</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "14px", display: "flex", alignItems: "center", gap: "8px" }}>
+              <FolderGit size={14} strokeWidth={2.5} /> Projects
+            </h2>
             {projects.map((proj) => (
               <div key={proj.id} style={{ marginBottom: "12px" }}>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
@@ -106,7 +117,9 @@ export const ModernTemplate = ({ data, customization }: Props) => {
 
         {certifications.length > 0 && (
           <div style={{ marginBottom: "24px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "14px" }}>Certifications</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "14px", display: "flex", alignItems: "center", gap: "8px" }}>
+              <Award size={14} strokeWidth={2.5} /> Certifications
+            </h2>
             {certifications.map((cert) => (
               <div key={cert.id} style={{ marginBottom: "10px" }}>
                 <p style={{ fontSize: "12px", fontWeight: "600", color: sidebarBg }}>{cert.name}</p>
@@ -119,7 +132,9 @@ export const ModernTemplate = ({ data, customization }: Props) => {
 
         {references.length > 0 && (
           <div>
-            <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "14px" }}>References</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "14px", display: "flex", alignItems: "center", gap: "8px" }}>
+              <Users size={14} strokeWidth={2.5} /> References
+            </h2>
             {references.map((ref) => (
               <div key={ref.id} style={{ marginBottom: "10px" }}>
                 <p style={{ fontSize: "12px", fontWeight: "600", color: sidebarBg }}>{ref.name}</p>

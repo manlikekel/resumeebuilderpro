@@ -1,4 +1,5 @@
 import { ResumeData, ResumeCustomization } from "@/types/resume";
+import { User, Briefcase, GraduationCap, Wrench, FolderGit, Award, Users } from "lucide-react";
 
 interface Props {
   data: ResumeData;
@@ -28,7 +29,9 @@ export const ArtisticTemplate = ({ data, customization }: Props) => {
         </div>
         {skills.length > 0 && (
           <div style={{ marginBottom: "20px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "10px", textTransform: "uppercase", letterSpacing: "2px", marginBottom: "10px", color: "rgba(255,255,255,0.7)" }}>Skills</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "10px", textTransform: "uppercase", letterSpacing: "2px", marginBottom: "10px", color: "rgba(255,255,255,0.7)", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Wrench size={10} strokeWidth={2.5} /> Skills
+            </h2>
             {skills.map((s) => (
               <div key={s.id} style={{ marginBottom: "6px" }}>
                 <p style={{ fontSize: "9px", marginBottom: "2px" }}>{s.name}</p>
@@ -41,7 +44,9 @@ export const ArtisticTemplate = ({ data, customization }: Props) => {
         )}
         {education.length > 0 && (
           <div>
-            <h2 style={{ fontFamily: hf, fontSize: "10px", textTransform: "uppercase", letterSpacing: "2px", marginBottom: "10px", color: "rgba(255,255,255,0.7)" }}>Education</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "10px", textTransform: "uppercase", letterSpacing: "2px", marginBottom: "10px", color: "rgba(255,255,255,0.7)", display: "flex", alignItems: "center", gap: "6px" }}>
+              <GraduationCap size={10} strokeWidth={2.5} /> Education
+            </h2>
             {education.map((edu) => (
               <div key={edu.id} style={{ marginBottom: "10px" }}>
                 <p style={{ fontSize: "10px", fontWeight: "600" }}>{edu.school}</p>
@@ -53,7 +58,9 @@ export const ArtisticTemplate = ({ data, customization }: Props) => {
         )}
         {certifications.length > 0 && (
           <div style={{ marginTop: "20px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "10px", textTransform: "uppercase", letterSpacing: "2px", marginBottom: "10px", color: "rgba(255,255,255,0.7)" }}>Certifications</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "10px", textTransform: "uppercase", letterSpacing: "2px", marginBottom: "10px", color: "rgba(255,255,255,0.7)", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Award size={10} strokeWidth={2.5} /> Certifications
+            </h2>
             {certifications.map((cert) => (
               <div key={cert.id} style={{ marginBottom: "8px" }}>
                 <p style={{ fontSize: "9.5px", fontWeight: "600" }}>{cert.name}</p>
@@ -67,13 +74,17 @@ export const ArtisticTemplate = ({ data, customization }: Props) => {
       <div style={{ flex: 1, padding: "36px 32px" }}>
         {personal.summary && (
           <div style={{ marginBottom: "24px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "11px", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "8px" }}>About Me</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "11px", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <User size={11} strokeWidth={2.5} /> About Me
+            </h2>
             <p style={{ fontSize: "10.5px", lineHeight: "1.7", color: customization?.textColor ? tc : "#555" }}>{personal.summary}</p>
           </div>
         )}
         {experience.length > 0 && (
           <div style={{ marginBottom: "24px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "11px", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "12px" }}>Experience</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "11px", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Briefcase size={11} strokeWidth={2.5} /> Experience
+            </h2>
             {experience.map((exp) => (
               <div key={exp.id} style={{ marginBottom: "16px", paddingLeft: "14px", borderLeft: `3px solid ${accentLight}` }}>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
@@ -88,7 +99,9 @@ export const ArtisticTemplate = ({ data, customization }: Props) => {
         )}
         {projects.length > 0 && (
           <div>
-            <h2 style={{ fontFamily: hf, fontSize: "11px", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "12px" }}>Projects</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "11px", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <FolderGit size={11} strokeWidth={2.5} /> Projects
+            </h2>
             {projects.map((p) => (
               <div key={p.id} style={{ marginBottom: "12px", padding: "10px", backgroundColor: `${pc}10`, borderRadius: "6px" }}>
                 <p style={{ fontSize: "11px", fontWeight: "600", color: pc }}>{p.name}</p>
@@ -100,7 +113,9 @@ export const ArtisticTemplate = ({ data, customization }: Props) => {
         )}
         {references.length > 0 && (
           <div style={{ marginTop: "24px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "11px", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "12px" }}>References</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "11px", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Users size={11} strokeWidth={2.5} /> References
+            </h2>
             {references.map((ref) => (
               <div key={ref.id} style={{ marginBottom: "12px", padding: "10px", backgroundColor: `${pc}10`, borderRadius: "6px" }}>
                 <p style={{ fontSize: "10.5px", fontWeight: "600", color: pc }}>{ref.name}</p>

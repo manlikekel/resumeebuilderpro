@@ -1,4 +1,5 @@
 import { ResumeData, ResumeCustomization } from "@/types/resume";
+import { Briefcase, GraduationCap, Wrench, FolderGit, Award, Users } from "lucide-react";
 
 interface Props {
   data: ResumeData;
@@ -46,7 +47,9 @@ export const TechTemplate = ({ data, customization }: Props) => {
         )}
         {skills.length > 0 && (
           <div style={{ marginBottom: "20px" }}>
-            <p style={{ fontSize: "10px", color: pc, marginBottom: "8px" }}>## tech_stack</p>
+            <p style={{ fontSize: "10px", color: pc, marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Wrench size={10} strokeWidth={2.5} /> ## tech_stack
+            </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
               {skills.map((s) => (
                 <span key={s.id} style={{ backgroundColor: `${pc}20`, color: accent2, fontSize: "9px", padding: "3px 10px", borderRadius: "12px", border: `1px solid ${pc}40` }}>{s.name}</span>
@@ -56,7 +59,9 @@ export const TechTemplate = ({ data, customization }: Props) => {
         )}
         {experience.length > 0 && (
           <div style={{ marginBottom: "20px" }}>
-            <p style={{ fontSize: "10px", color: pc, marginBottom: "10px" }}>## experience</p>
+            <p style={{ fontSize: "10px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Briefcase size={10} strokeWidth={2.5} /> ## experience
+            </p>
             {experience.map((exp) => (
               <div key={exp.id} style={{ marginBottom: "14px", paddingLeft: "12px", borderLeft: `2px solid ${pc}30` }}>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
@@ -73,7 +78,9 @@ export const TechTemplate = ({ data, customization }: Props) => {
           <div>
             {education.length > 0 && (
               <div>
-                <p style={{ fontSize: "10px", color: pc, marginBottom: "8px" }}>## education</p>
+                <p style={{ fontSize: "10px", color: pc, marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+                  <GraduationCap size={10} strokeWidth={2.5} /> ## education
+                </p>
                 {education.map((edu) => (
                   <div key={edu.id} style={{ marginBottom: "10px" }}>
                     <p style={{ fontSize: "11px", fontWeight: "600", color: customization?.textColor ? tc : "#f0f6fc" }}>{edu.school}</p>
@@ -87,7 +94,9 @@ export const TechTemplate = ({ data, customization }: Props) => {
           <div>
             {projects.length > 0 && (
               <div>
-                <p style={{ fontSize: "10px", color: pc, marginBottom: "8px" }}>## projects</p>
+                <p style={{ fontSize: "10px", color: pc, marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+                  <FolderGit size={10} strokeWidth={2.5} /> ## projects
+                </p>
                 {projects.map((p) => (
                   <div key={p.id} style={{ marginBottom: "10px" }}>
                     <p style={{ fontSize: "11px", fontWeight: "600", color: customization?.textColor ? tc : "#f0f6fc" }}>📦 {p.name}</p>
@@ -101,7 +110,9 @@ export const TechTemplate = ({ data, customization }: Props) => {
         </div>
         {certifications.length > 0 && (
           <div style={{ marginTop: "16px" }}>
-            <p style={{ fontSize: "10px", color: pc, marginBottom: "8px" }}>## certifications</p>
+            <p style={{ fontSize: "10px", color: pc, marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Award size={10} strokeWidth={2.5} /> ## certifications
+            </p>
             {certifications.map((cert) => (
               <div key={cert.id} style={{ marginBottom: "8px", paddingLeft: "12px", borderLeft: `2px solid ${pc}30` }}>
                 <p style={{ fontSize: "11px", fontWeight: "600", color: customization?.textColor ? tc : "#f0f6fc" }}>🏅 {cert.name}</p>
@@ -113,7 +124,9 @@ export const TechTemplate = ({ data, customization }: Props) => {
         )}
         {references.length > 0 && (
           <div style={{ marginTop: "16px" }}>
-            <p style={{ fontSize: "10px", color: pc, marginBottom: "8px" }}>## references</p>
+            <p style={{ fontSize: "10px", color: pc, marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Users size={10} strokeWidth={2.5} /> ## references
+            </p>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
               {references.map((ref) => (
                 <div key={ref.id} style={{ padding: "8px 12px", backgroundColor: `${bg}ee`, borderRadius: "4px" }}>

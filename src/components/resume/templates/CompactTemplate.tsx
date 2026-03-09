@@ -1,4 +1,5 @@
 import { ResumeData, ResumeCustomization } from "@/types/resume";
+import { Briefcase, GraduationCap, Wrench, FolderGit, Award, Users } from "lucide-react";
 
 interface Props {
   data: ResumeData;
@@ -37,7 +38,9 @@ export const CompactTemplate = ({ data, customization }: Props) => {
         <div>
           {experience.length > 0 && (
             <div>
-              <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px", color: tc, borderBottom: `1px solid ${pc}40`, paddingBottom: "3px", marginBottom: "8px" }}>Experience</h2>
+              <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px", color: tc, borderBottom: `1px solid ${pc}40`, paddingBottom: "3px", marginBottom: "8px", display: "flex", alignItems: "center", gap: "4px" }}>
+                <Briefcase size={10} strokeWidth={2.5} /> Experience
+              </h2>
               {experience.map((exp) => (
                 <div key={exp.id} style={{ marginBottom: "10px" }}>
                   <p style={{ fontSize: "10px", fontWeight: "700", color: tc }}>{exp.position}</p>
@@ -49,7 +52,9 @@ export const CompactTemplate = ({ data, customization }: Props) => {
           )}
           {projects.length > 0 && (
             <div style={{ marginTop: "10px" }}>
-              <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px", color: tc, borderBottom: `1px solid ${pc}40`, paddingBottom: "3px", marginBottom: "8px" }}>Projects</h2>
+              <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px", color: tc, borderBottom: `1px solid ${pc}40`, paddingBottom: "3px", marginBottom: "8px", display: "flex", alignItems: "center", gap: "4px" }}>
+                <FolderGit size={10} strokeWidth={2.5} /> Projects
+              </h2>
               {projects.map((p) => (
                 <div key={p.id} style={{ marginBottom: "8px" }}>
                   <p style={{ fontSize: "9.5px", fontWeight: "600", color: tc }}>{p.name}</p>
@@ -62,7 +67,9 @@ export const CompactTemplate = ({ data, customization }: Props) => {
         <div>
           {education.length > 0 && (
             <div>
-              <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px", color: tc, borderBottom: `1px solid ${pc}40`, paddingBottom: "3px", marginBottom: "8px" }}>Education</h2>
+              <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px", color: tc, borderBottom: `1px solid ${pc}40`, paddingBottom: "3px", marginBottom: "8px", display: "flex", alignItems: "center", gap: "4px" }}>
+                <GraduationCap size={10} strokeWidth={2.5} /> Education
+              </h2>
               {education.map((edu) => (
                 <div key={edu.id} style={{ marginBottom: "8px" }}>
                   <p style={{ fontSize: "9.5px", fontWeight: "600", color: tc }}>{edu.school}</p>
@@ -76,7 +83,9 @@ export const CompactTemplate = ({ data, customization }: Props) => {
         <div>
           {skills.length > 0 && (
             <div>
-              <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px", color: tc, borderBottom: `1px solid ${pc}40`, paddingBottom: "3px", marginBottom: "8px" }}>Skills</h2>
+              <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px", color: tc, borderBottom: `1px solid ${pc}40`, paddingBottom: "3px", marginBottom: "8px", display: "flex", alignItems: "center", gap: "4px" }}>
+                <Wrench size={10} strokeWidth={2.5} /> Skills
+              </h2>
               {skills.map((s) => (
                 <p key={s.id} style={{ fontSize: "9px", color: tc, marginBottom: "3px" }}>• {s.name}</p>
               ))}
@@ -84,7 +93,9 @@ export const CompactTemplate = ({ data, customization }: Props) => {
           )}
           {certifications.length > 0 && (
             <div style={{ marginTop: "10px" }}>
-              <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px", color: tc, borderBottom: `1px solid ${pc}40`, paddingBottom: "3px", marginBottom: "8px" }}>Certifications</h2>
+              <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px", color: tc, borderBottom: `1px solid ${pc}40`, paddingBottom: "3px", marginBottom: "8px", display: "flex", alignItems: "center", gap: "4px" }}>
+                <Award size={10} strokeWidth={2.5} /> Certifications
+              </h2>
               {certifications.map((cert) => (
                 <div key={cert.id} style={{ marginBottom: "6px" }}>
                   <p style={{ fontSize: "9px", fontWeight: "600", color: tc }}>{cert.name}</p>
@@ -98,7 +109,9 @@ export const CompactTemplate = ({ data, customization }: Props) => {
 
       {references.length > 0 && (
         <div style={{ marginTop: "10px" }}>
-          <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px", color: tc, borderBottom: `1px solid ${pc}40`, paddingBottom: "3px", marginBottom: "8px" }}>References</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px", color: tc, borderBottom: `1px solid ${pc}40`, paddingBottom: "3px", marginBottom: "8px", display: "flex", alignItems: "center", gap: "4px" }}>
+            <Users size={10} strokeWidth={2.5} /> References
+          </h2>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "10px" }}>
             {references.map((ref) => (
               <div key={ref.id}>

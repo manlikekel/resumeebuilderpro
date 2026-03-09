@@ -1,4 +1,5 @@
 import { ResumeData, ResumeCustomization } from "@/types/resume";
+import { User, Briefcase, GraduationCap, Wrench, FolderGit, Award, Users } from "lucide-react";
 
 interface Props {
   data: ResumeData;
@@ -32,14 +33,18 @@ export const ClassicTemplate = ({ data, customization }: Props) => {
 
       {personal.summary && (
         <div style={{ marginBottom: "20px" }}>
-          <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1.5px", borderBottom: `1px solid ${pc}`, paddingBottom: "4px", marginBottom: "8px" }}>Professional Summary</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1.5px", borderBottom: `1px solid ${pc}`, paddingBottom: "4px", marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <User size={12} strokeWidth={2.5} /> Professional Summary
+          </h2>
           <p style={{ fontSize: "11px", lineHeight: "1.6", color: customization?.textColor ? tc : "#333" }}>{personal.summary}</p>
         </div>
       )}
 
       {experience.length > 0 && (
         <div style={{ marginBottom: "20px" }}>
-          <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1.5px", borderBottom: `1px solid ${pc}`, paddingBottom: "4px", marginBottom: "12px" }}>Experience</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1.5px", borderBottom: `1px solid ${pc}`, paddingBottom: "4px", marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <Briefcase size={12} strokeWidth={2.5} /> Experience
+          </h2>
           {experience.map((exp) => (
             <div key={exp.id} style={{ marginBottom: "14px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "2px" }}>
@@ -57,7 +62,9 @@ export const ClassicTemplate = ({ data, customization }: Props) => {
 
       {education.length > 0 && (
         <div style={{ marginBottom: "20px" }}>
-          <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1.5px", borderBottom: `1px solid ${pc}`, paddingBottom: "4px", marginBottom: "12px" }}>Education</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1.5px", borderBottom: `1px solid ${pc}`, paddingBottom: "4px", marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <GraduationCap size={12} strokeWidth={2.5} /> Education
+          </h2>
           {education.map((edu) => (
             <div key={edu.id} style={{ marginBottom: "10px" }}>
               <div style={{ display: "flex", justifyContent: "space-between" }}>
@@ -72,14 +79,18 @@ export const ClassicTemplate = ({ data, customization }: Props) => {
 
       {skills.length > 0 && (
         <div style={{ marginBottom: "20px" }}>
-          <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1.5px", borderBottom: `1px solid ${pc}`, paddingBottom: "4px", marginBottom: "8px" }}>Skills</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1.5px", borderBottom: `1px solid ${pc}`, paddingBottom: "4px", marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <Wrench size={12} strokeWidth={2.5} /> Skills
+          </h2>
           <p style={{ fontSize: "11px", lineHeight: "1.7", color: customization?.textColor ? tc : "#333" }}>{skills.map(s => s.name).join(" • ")}</p>
         </div>
       )}
 
       {projects.length > 0 && (
         <div>
-          <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1.5px", borderBottom: `1px solid ${pc}`, paddingBottom: "4px", marginBottom: "12px" }}>Projects</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1.5px", borderBottom: `1px solid ${pc}`, paddingBottom: "4px", marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <FolderGit size={12} strokeWidth={2.5} /> Projects
+          </h2>
           {projects.map((proj) => (
             <div key={proj.id} style={{ marginBottom: "10px" }}>
               <div style={{ display: "flex", justifyContent: "space-between" }}>
@@ -95,7 +106,9 @@ export const ClassicTemplate = ({ data, customization }: Props) => {
 
       {certifications.length > 0 && (
         <div style={{ marginBottom: "20px" }}>
-          <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1.5px", borderBottom: `1px solid ${pc}`, paddingBottom: "4px", marginBottom: "12px" }}>Certifications</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1.5px", borderBottom: `1px solid ${pc}`, paddingBottom: "4px", marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <Award size={12} strokeWidth={2.5} /> Certifications
+          </h2>
           {certifications.map((cert) => (
             <div key={cert.id} style={{ marginBottom: "10px" }}>
               <div style={{ display: "flex", justifyContent: "space-between" }}>
@@ -110,7 +123,9 @@ export const ClassicTemplate = ({ data, customization }: Props) => {
 
       {references.length > 0 && (
         <div>
-          <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1.5px", borderBottom: `1px solid ${pc}`, paddingBottom: "4px", marginBottom: "12px" }}>References</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1.5px", borderBottom: `1px solid ${pc}`, paddingBottom: "4px", marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <Users size={12} strokeWidth={2.5} /> References
+          </h2>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "14px" }}>
             {references.map((ref) => (
               <div key={ref.id}>
