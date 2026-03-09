@@ -34,7 +34,9 @@ export const RetroTemplate = ({ data, customization }: Props) => {
 
       {personal.summary && (
         <div style={{ marginBottom: "18px" }}>
-          <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", borderBottom: `1px dashed ${pc}`, paddingBottom: "4px", marginBottom: "8px" }}>~ About ~</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", borderBottom: `1px dashed ${pc}`, paddingBottom: "4px", marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <User size={11} strokeWidth={2.5} /> ~ About ~
+          </h2>
           <p style={{ fontSize: "10.5px", lineHeight: "1.7", color: customization?.textColor ? tc : "#5d4037" }}>{personal.summary}</p>
         </div>
       )}
