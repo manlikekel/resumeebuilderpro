@@ -74,7 +74,9 @@ export const ArtisticTemplate = ({ data, customization }: Props) => {
       <div style={{ flex: 1, padding: "36px 32px" }}>
         {personal.summary && (
           <div style={{ marginBottom: "24px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "11px", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "8px" }}>About Me</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "11px", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <User size={11} strokeWidth={2.5} /> About Me
+            </h2>
             <p style={{ fontSize: "10.5px", lineHeight: "1.7", color: customization?.textColor ? tc : "#555" }}>{personal.summary}</p>
           </div>
         )}
