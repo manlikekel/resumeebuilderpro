@@ -1,17 +1,26 @@
 import { useState } from "react";
-import { ResumeData, TemplateId, defaultResumeData } from "@/types/resume";
+import { ResumeData, TemplateId, defaultResumeData, templateNames } from "@/types/resume";
 import { ResumeRenderer } from "@/components/resume/ResumeRenderer";
 import { ResumeEditor } from "@/components/resume/ResumeEditor";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Download } from "lucide-react";
+import { ArrowLeft, Download, ChevronDown, Check } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+const templates: TemplateId[] = ["classic", "modern", "creative", "minimal", "executive"];
 
 const Builder = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const template = (searchParams.get("template") as TemplateId) || "classic";
+  const initialTemplate = (searchParams.get("template") as TemplateId) || "classic";
+  const [selectedTemplate, setSelectedTemplate] = useState<TemplateId>(initialTemplate);
   const [resumeData, setResumeData] = useState<ResumeData>(defaultResumeData);
 
   const exportToPDF = async () => {
@@ -37,10 +46,35 @@ const Builder = () => {
             <ArrowLeft className="h-4 w-4" />
             Back to Templates
           </Button>
-          <Button onClick={exportToPDF} className="gap-2 bg-gradient-primary">
-            <Download className="h-4 w-4" />
-            Export PDF
-          </Button>
+          
+          <div className="flex items-center gap-4">
+            {/* Template Switcher */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" className="gap-2 min-w-[160px] justify-between">
+                  <span>Template: {templateNames[selectedTemplate]}</span>
+                  <ChevronDown className="h-4 w-4 opacity-50" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-[200px]">
+                {templates.map((t) => (
+                  <DropdownMenuItem
+                    key={t}
+                    onClick={() => setSelectedTemplate(t)}
+                    className="flex items-center justify-between cursor-pointer"
+                  >
+                    <span>{templateNames[t]}</span>
+                    {selectedTemplate === t && <Check className="h-4 w-4 text-primary" />}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            <Button onClick={exportToPDF} className="gap-2 bg-gradient-primary">
+              <Download className="h-4 w-4" />
+              Export PDF
+            </Button>
+          </div>
         </div>
       </div>
 
@@ -53,11 +87,11 @@ const Builder = () => {
           </div>
 
           {/* Preview Panel */}
-          <div className="bg-preview-bg rounded-lg p-6 shadow-paper overflow-auto">
+          <div className="bg-preview-bg rounded-lg p-6 shadow-paper overflow-auto h-[calc(100vh-120px)]">
             <div className="flex justify-center">
               <ResumeRenderer
                 data={resumeData}
-                templateId={template}
+                templateId={selectedTemplate}
                 className="shadow-lg"
               />
             </div>
