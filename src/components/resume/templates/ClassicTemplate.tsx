@@ -106,7 +106,9 @@ export const ClassicTemplate = ({ data, customization }: Props) => {
 
       {certifications.length > 0 && (
         <div style={{ marginBottom: "20px" }}>
-          <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1.5px", borderBottom: `1px solid ${pc}`, paddingBottom: "4px", marginBottom: "12px" }}>Certifications</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "12px", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1.5px", borderBottom: `1px solid ${pc}`, paddingBottom: "4px", marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <Award size={12} strokeWidth={2.5} /> Certifications
+          </h2>
           {certifications.map((cert) => (
             <div key={cert.id} style={{ marginBottom: "10px" }}>
               <div style={{ display: "flex", justifyContent: "space-between" }}>
