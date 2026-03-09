@@ -54,6 +54,35 @@ export interface Certification {
   url: string;
 }
 
+export interface ResumeCustomization {
+  primaryColor: string;
+  textColor: string;
+  backgroundColor: string;
+  headingFont: string;
+  bodyFont: string;
+}
+
+export const defaultCustomization: ResumeCustomization = {
+  primaryColor: '',
+  textColor: '',
+  backgroundColor: '',
+  headingFont: '',
+  bodyFont: '',
+};
+
+export const fontOptions = [
+  { label: 'Default', value: '' },
+  { label: 'Georgia', value: "'Georgia', serif" },
+  { label: 'Times New Roman', value: "'Times New Roman', serif" },
+  { label: 'Garamond', value: "'Garamond', serif" },
+  { label: 'Helvetica', value: "'Helvetica Neue', 'Helvetica', sans-serif" },
+  { label: 'Arial', value: "'Arial', sans-serif" },
+  { label: 'Verdana', value: "'Verdana', sans-serif" },
+  { label: 'Trebuchet MS', value: "'Trebuchet MS', sans-serif" },
+  { label: 'Courier New', value: "'Courier New', monospace" },
+  { label: 'Consolas', value: "'Consolas', monospace" },
+];
+
 export interface Reference {
   id: string;
   name: string;

@@ -1,4 +1,4 @@
-import { ResumeData, TemplateId } from "@/types/resume";
+import { ResumeData, ResumeCustomization, TemplateId } from "@/types/resume";
 import { ClassicTemplate } from "./templates/ClassicTemplate";
 import { ModernTemplate } from "./templates/ModernTemplate";
 import { CreativeTemplate } from "./templates/CreativeTemplate";
@@ -19,10 +19,11 @@ import { InfographicTemplate } from "./templates/InfographicTemplate";
 interface Props {
   data: ResumeData;
   templateId: TemplateId;
+  customization?: ResumeCustomization;
   className?: string;
 }
 
-export const ResumeRenderer = ({ data, templateId, className }: Props) => {
+export const ResumeRenderer = ({ data, templateId, customization, className }: Props) => {
   const templates = {
     classic: ClassicTemplate,
     modern: ModernTemplate,
@@ -46,7 +47,7 @@ export const ResumeRenderer = ({ data, templateId, className }: Props) => {
 
   return (
     <div className={className} id="resume-preview">
-      <TemplateComponent data={data} />
+      <TemplateComponent data={data} customization={customization} />
     </div>
   );
 };
