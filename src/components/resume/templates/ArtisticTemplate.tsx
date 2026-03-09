@@ -44,7 +44,9 @@ export const ArtisticTemplate = ({ data, customization }: Props) => {
         )}
         {education.length > 0 && (
           <div>
-            <h2 style={{ fontFamily: hf, fontSize: "10px", textTransform: "uppercase", letterSpacing: "2px", marginBottom: "10px", color: "rgba(255,255,255,0.7)" }}>Education</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "10px", textTransform: "uppercase", letterSpacing: "2px", marginBottom: "10px", color: "rgba(255,255,255,0.7)", display: "flex", alignItems: "center", gap: "6px" }}>
+              <GraduationCap size={10} strokeWidth={2.5} /> Education
+            </h2>
             {education.map((edu) => (
               <div key={edu.id} style={{ marginBottom: "10px" }}>
                 <p style={{ fontSize: "10px", fontWeight: "600" }}>{edu.school}</p>
