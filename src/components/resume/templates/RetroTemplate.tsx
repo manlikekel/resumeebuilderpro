@@ -5,7 +5,7 @@ interface Props {
 }
 
 export const RetroTemplate = ({ data }: Props) => {
-  const { personal, experience, education, skills, projects } = data;
+  const { personal, experience, education, skills, projects, certifications, references } = data;
 
   return (
     <div style={{ fontFamily: "'Courier New', 'Courier', monospace", color: "#3e2723", backgroundColor: "#fdf6ec", width: "794px", minHeight: "1123px", boxSizing: "border-box", padding: "44px 50px" }}>
