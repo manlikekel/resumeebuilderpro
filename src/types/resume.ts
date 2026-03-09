@@ -45,12 +45,33 @@ export interface Project {
   technologies: string;
 }
 
+export interface Certification {
+  id: string;
+  name: string;
+  issuer: string;
+  date: string;
+  credentialId: string;
+  url: string;
+}
+
+export interface Reference {
+  id: string;
+  name: string;
+  title: string;
+  company: string;
+  email: string;
+  phone: string;
+  relationship: string;
+}
+
 export interface ResumeData {
   personal: PersonalInfo;
   experience: Experience[];
   education: Education[];
   skills: Skill[];
   projects: Project[];
+  certifications: Certification[];
+  references: Reference[];
 }
 
 export type TemplateId = 'classic' | 'modern' | 'creative' | 'minimal' | 'executive' | 'professional' | 'elegant' | 'tech' | 'bold' | 'compact' | 'artistic' | 'academic' | 'gradient' | 'retro' | 'nordic' | 'infographic';
@@ -161,4 +182,15 @@ export const defaultResumeData: ResumeData = {
       technologies: "React, D3.js, WebSocket, PostgreSQL",
     },
   ],
+  certifications: [
+    {
+      id: "cert-1",
+      name: "AWS Solutions Architect – Associate",
+      issuer: "Amazon Web Services",
+      date: "2022",
+      credentialId: "AWS-SAA-2022-12345",
+      url: "aws.amazon.com/certification",
+    },
+  ],
+  references: [],
 };

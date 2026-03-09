@@ -5,7 +5,7 @@ interface Props {
 }
 
 export const CompactTemplate = ({ data }: Props) => {
-  const { personal, experience, education, skills, projects } = data;
+  const { personal, experience, education, skills, projects, certifications, references } = data;
 
   return (
     <div style={{ fontFamily: "'Arial', 'Helvetica', sans-serif", color: "#333", backgroundColor: "#fff", width: "794px", minHeight: "1123px", boxSizing: "border-box", padding: "30px 36px" }}>
@@ -87,8 +87,34 @@ export const CompactTemplate = ({ data }: Props) => {
               ))}
             </div>
           )}
+          {certifications.length > 0 && (
+            <div style={{ marginTop: "10px" }}>
+              <h2 style={{ fontSize: "10px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px", color: "#111", borderBottom: "1px solid #ddd", paddingBottom: "3px", marginBottom: "8px" }}>Certifications</h2>
+              {certifications.map((cert) => (
+                <div key={cert.id} style={{ marginBottom: "6px" }}>
+                  <p style={{ fontSize: "9px", fontWeight: "600", color: "#111" }}>{cert.name}</p>
+                  <p style={{ fontSize: "8.5px", color: "#666" }}>{cert.issuer} • {cert.date}</p>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
+
+      {references.length > 0 && (
+        <div style={{ marginTop: "10px" }}>
+          <h2 style={{ fontSize: "10px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px", color: "#111", borderBottom: "1px solid #ddd", paddingBottom: "3px", marginBottom: "8px" }}>References</h2>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "10px" }}>
+            {references.map((ref) => (
+              <div key={ref.id}>
+                <p style={{ fontSize: "9px", fontWeight: "600" }}>{ref.name}</p>
+                <p style={{ fontSize: "8.5px", color: "#555" }}>{ref.title}</p>
+                {ref.email && <p style={{ fontSize: "8.5px", color: "#888" }}>{ref.email}</p>}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

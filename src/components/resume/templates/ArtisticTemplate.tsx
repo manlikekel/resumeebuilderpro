@@ -5,7 +5,7 @@ interface Props {
 }
 
 export const ArtisticTemplate = ({ data }: Props) => {
-  const { personal, experience, education, skills, projects } = data;
+  const { personal, experience, education, skills, projects, certifications, references } = data;
 
   return (
     <div style={{ fontFamily: "'Trebuchet MS', 'Gill Sans', sans-serif", color: "#333", backgroundColor: "#fff", width: "794px", minHeight: "1123px", boxSizing: "border-box", display: "flex" }}>
@@ -50,6 +50,18 @@ export const ArtisticTemplate = ({ data }: Props) => {
             ))}
           </div>
         )}
+        {certifications.length > 0 && (
+          <div style={{ marginTop: "20px" }}>
+            <h2 style={{ fontSize: "10px", textTransform: "uppercase", letterSpacing: "2px", marginBottom: "10px", color: "#f5b7b1" }}>Certifications</h2>
+            {certifications.map((cert) => (
+              <div key={cert.id} style={{ marginBottom: "8px" }}>
+                <p style={{ fontSize: "9.5px", fontWeight: "600" }}>{cert.name}</p>
+                <p style={{ fontSize: "8.5px", color: "#d2b4de" }}>{cert.issuer}</p>
+                <p style={{ fontSize: "8px", color: "#bb8fce" }}>{cert.date}</p>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Main content */}
@@ -87,9 +99,23 @@ export const ArtisticTemplate = ({ data }: Props) => {
                 {p.technologies && <p style={{ fontSize: "9px", color: "#6c3483", marginTop: "2px" }}>{p.technologies}</p>}
               </div>
             ))}
-          </div>
-        )}
+            </div>
+          )}
+
+          {/* References */}
+          {references.length > 0 && (
+            <div style={{ marginTop: "24px" }}>
+              <h2 style={{ fontSize: "11px", textTransform: "uppercase", letterSpacing: "2px", color: "#6c3483", marginBottom: "12px" }}>References</h2>
+              {references.map((ref) => (
+                <div key={ref.id} style={{ marginBottom: "12px", padding: "10px", backgroundColor: "#f8f0fc", borderRadius: "6px" }}>
+                  <p style={{ fontSize: "10.5px", fontWeight: "600", color: "#6c3483" }}>{ref.name}</p>
+                  <p style={{ fontSize: "9.5px", color: "#555" }}>{ref.title}{ref.company ? `, ${ref.company}` : ""}</p>
+                  {ref.email && <p style={{ fontSize: "9px", color: "#6c3483" }}>{ref.email}</p>}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
-    </div>
-  );
-};
+    );
+  };

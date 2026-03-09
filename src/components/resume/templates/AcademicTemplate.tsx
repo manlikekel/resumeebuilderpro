@@ -5,7 +5,7 @@ interface Props {
 }
 
 export const AcademicTemplate = ({ data }: Props) => {
-  const { personal, experience, education, skills, projects } = data;
+  const { personal, experience, education, skills, projects, certifications, references } = data;
 
   return (
     <div style={{ fontFamily: "'Times New Roman', 'Georgia', serif", color: "#222", backgroundColor: "#fff", width: "794px", minHeight: "1123px", boxSizing: "border-box", padding: "50px 60px" }}>
@@ -82,10 +82,44 @@ export const AcademicTemplate = ({ data }: Props) => {
       )}
 
       {skills.length > 0 && (
-        <div>
+        <div style={{ marginBottom: "18px" }}>
           <h2 style={{ fontSize: "13px", fontWeight: "700", textTransform: "uppercase", marginBottom: "8px" }}>Technical Skills</h2>
           <div style={{ height: "1px", backgroundColor: "#ccc", marginBottom: "8px" }} />
           <p style={{ fontSize: "10.5px", lineHeight: "1.6", color: "#444" }}>{skills.map((s) => s.name).join(" • ")}</p>
+        </div>
+      )}
+
+      {certifications.length > 0 && (
+        <div style={{ marginBottom: "18px" }}>
+          <h2 style={{ fontSize: "13px", fontWeight: "700", textTransform: "uppercase", marginBottom: "8px" }}>Certifications & Licenses</h2>
+          <div style={{ height: "1px", backgroundColor: "#ccc", marginBottom: "8px" }} />
+          {certifications.map((cert) => (
+            <div key={cert.id} style={{ marginBottom: "8px", display: "flex", justifyContent: "space-between" }}>
+              <div>
+                <p style={{ fontSize: "12px", fontWeight: "700" }}>{cert.name}</p>
+                <p style={{ fontSize: "11px", fontStyle: "italic", color: "#555" }}>{cert.issuer}</p>
+              </div>
+              <span style={{ fontSize: "10px", color: "#888" }}>{cert.date}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {references.length > 0 && (
+        <div>
+          <h2 style={{ fontSize: "13px", fontWeight: "700", textTransform: "uppercase", marginBottom: "8px" }}>References</h2>
+          <div style={{ height: "1px", backgroundColor: "#ccc", marginBottom: "8px" }} />
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "14px" }}>
+            {references.map((ref) => (
+              <div key={ref.id}>
+                <p style={{ fontSize: "11px", fontWeight: "700" }}>{ref.name}</p>
+                <p style={{ fontSize: "10.5px", color: "#555" }}>{ref.title}{ref.company ? `, ${ref.company}` : ""}</p>
+                {ref.relationship && <p style={{ fontSize: "10px", color: "#777", fontStyle: "italic" }}>{ref.relationship}</p>}
+                {ref.email && <p style={{ fontSize: "10px", color: "#666" }}>{ref.email}</p>}
+                {ref.phone && <p style={{ fontSize: "10px", color: "#666" }}>{ref.phone}</p>}
+              </div>
+            ))}
+          </div>
         </div>
       )}
     </div>

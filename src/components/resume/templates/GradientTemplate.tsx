@@ -5,7 +5,7 @@ interface Props {
 }
 
 export const GradientTemplate = ({ data }: Props) => {
-  const { personal, experience, education, skills, projects } = data;
+  const { personal, experience, education, skills, projects, certifications, references } = data;
 
   return (
     <div style={{ fontFamily: "'Segoe UI', 'Roboto', sans-serif", color: "#333", backgroundColor: "#fff", width: "794px", minHeight: "1123px", boxSizing: "border-box" }}>
@@ -94,8 +94,35 @@ export const GradientTemplate = ({ data }: Props) => {
                 ))}
               </div>
             )}
+
+            {certifications.length > 0 && (
+              <div style={{ marginTop: "18px" }}>
+                <h2 style={{ fontSize: "12px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: "#667eea", marginBottom: "10px" }}>Certifications</h2>
+                {certifications.map((cert) => (
+                  <div key={cert.id} style={{ marginBottom: "8px" }}>
+                    <p style={{ fontSize: "11px", fontWeight: "600", color: "#222" }}>{cert.name}</p>
+                    <p style={{ fontSize: "9.5px", color: "#764ba2" }}>{cert.issuer} • {cert.date}</p>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
+
+        {references.length > 0 && (
+          <div style={{ marginTop: "22px" }}>
+            <h2 style={{ fontSize: "12px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: "#667eea", marginBottom: "10px" }}>References</h2>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+              {references.map((ref) => (
+                <div key={ref.id}>
+                  <p style={{ fontSize: "11px", fontWeight: "600", color: "#222" }}>{ref.name}</p>
+                  <p style={{ fontSize: "10px", color: "#555" }}>{ref.title}{ref.company ? `, ${ref.company}` : ""}</p>
+                  {ref.email && <p style={{ fontSize: "9.5px", color: "#764ba2" }}>{ref.email}</p>}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
