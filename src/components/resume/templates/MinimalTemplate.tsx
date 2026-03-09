@@ -63,7 +63,9 @@ export const MinimalTemplate = ({ data, customization }: Props) => {
 
       {education.length > 0 && (
         <div style={{ marginBottom: "28px" }}>
-          <h2 style={{ fontFamily: hf, fontSize: "9px", textTransform: "uppercase", letterSpacing: "3px", color: accent, marginBottom: "16px", fontWeight: "500" }}>Education</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "9px", textTransform: "uppercase", letterSpacing: "3px", color: accent, marginBottom: "16px", fontWeight: "500", display: "flex", alignItems: "center", gap: "6px" }}>
+            <GraduationCap size={9} strokeWidth={2.5} /> Education
+          </h2>
           {education.map((edu) => (
             <div key={edu.id} style={{ display: "grid", gridTemplateColumns: "130px 1fr", gap: "20px", marginBottom: "12px" }}>
               <p style={{ fontSize: "10px", color: accent }}>{edu.startDate} — {edu.endDate}</p>
