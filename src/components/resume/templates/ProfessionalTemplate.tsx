@@ -36,7 +36,9 @@ export const ProfessionalTemplate = ({ data, customization }: Props) => {
       <div style={{ padding: "24px 50px" }}>
         {personal.summary && (
           <div style={{ marginBottom: "20px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", color: heading, borderBottom: "1px solid #ddd", paddingBottom: "4px", marginBottom: "8px" }}>Professional Summary</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", color: heading, borderBottom: "1px solid #ddd", paddingBottom: "4px", marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <User size={13} strokeWidth={2.5} /> Professional Summary
+            </h2>
             <p style={{ fontSize: "11px", lineHeight: "1.7", color: customization?.textColor ? tc : "#444" }}>{personal.summary}</p>
           </div>
         )}
