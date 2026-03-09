@@ -31,7 +31,9 @@ export const AcademicTemplate = ({ data, customization }: Props) => {
 
       {personal.summary && (
         <div style={{ marginBottom: "18px" }}>
-          <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", marginBottom: "6px" }}>Research Interests</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", marginBottom: "6px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <User size={14} strokeWidth={2.5} /> Research Interests
+          </h2>
           <p style={{ fontSize: "11px", lineHeight: "1.7", color: customization?.textColor ? tc : "#444" }}>{personal.summary}</p>
         </div>
       )}
