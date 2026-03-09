@@ -38,7 +38,9 @@ export const ExecutiveTemplate = ({ data, customization }: Props) => {
       <div style={{ padding: "36px 56px" }}>
         {personal.summary && (
           <div style={{ marginBottom: "28px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2.5px", color: pc, marginBottom: "10px" }}>Executive Summary</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <User size={11} strokeWidth={2.5} /> Executive Summary
+            </h2>
             <div style={{ height: "1px", backgroundColor: "#e2e8f0", marginBottom: "12px" }} />
             <p style={{ fontSize: "11.5px", lineHeight: "1.8", color: customization?.textColor ? tc : "#444", fontStyle: "italic" }}>{personal.summary}</p>
           </div>
