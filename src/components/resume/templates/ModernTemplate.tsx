@@ -99,7 +99,9 @@ export const ModernTemplate = ({ data, customization }: Props) => {
 
         {projects.length > 0 && (
           <div>
-            <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "14px" }}>Projects</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "14px", display: "flex", alignItems: "center", gap: "8px" }}>
+              <FolderGit size={14} strokeWidth={2.5} /> Projects
+            </h2>
             {projects.map((proj) => (
               <div key={proj.id} style={{ marginBottom: "12px" }}>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
