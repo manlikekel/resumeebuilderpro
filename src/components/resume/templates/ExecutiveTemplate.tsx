@@ -140,8 +140,42 @@ export const ExecutiveTemplate = ({ data }: Props) => {
                 </div>
               </div>
             )}
+
+            {/* Certifications */}
+            {certifications.length > 0 && (
+              <div style={{ marginTop: "20px" }}>
+                <h2 style={{ fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2.5px", color: "#d4af37", marginBottom: "10px" }}>Certifications</h2>
+                <div style={{ height: "1px", backgroundColor: "#e2e8f0", marginBottom: "16px" }} />
+                {certifications.map((cert) => (
+                  <div key={cert.id} style={{ marginBottom: "10px" }}>
+                    <p style={{ fontSize: "11px", fontWeight: "600", color: "#1c2536" }}>{cert.name}</p>
+                    <p style={{ fontSize: "10px", color: "#d4af37" }}>{cert.issuer} • {cert.date}</p>
+                    {cert.credentialId && <p style={{ fontSize: "9.5px", color: "#94a3b8" }}>ID: {cert.credentialId}</p>}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
+
+        {/* References */}
+        {references.length > 0 && (
+          <div style={{ marginTop: "24px" }}>
+            <h2 style={{ fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2.5px", color: "#d4af37", marginBottom: "10px" }}>References</h2>
+            <div style={{ height: "1px", backgroundColor: "#e2e8f0", marginBottom: "16px" }} />
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+              {references.map((ref) => (
+                <div key={ref.id}>
+                  <p style={{ fontSize: "11px", fontWeight: "600", color: "#1c2536" }}>{ref.name}</p>
+                  <p style={{ fontSize: "10px", color: "#555" }}>{ref.title}{ref.company ? `, ${ref.company}` : ""}</p>
+                  {ref.relationship && <p style={{ fontSize: "9.5px", color: "#d4af37", fontStyle: "italic" }}>{ref.relationship}</p>}
+                  {ref.email && <p style={{ fontSize: "9.5px", color: "#94a3b8" }}>{ref.email}</p>}
+                  {ref.phone && <p style={{ fontSize: "9.5px", color: "#94a3b8" }}>{ref.phone}</p>}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

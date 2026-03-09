@@ -162,6 +162,21 @@ export const CreativeTemplate = ({ data }: Props) => {
               ))}
             </div>
           )}
+
+          {/* References */}
+          {references.length > 0 && (
+            <div style={{ marginTop: "28px" }}>
+              <h2 style={{ fontSize: "13px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: "#667eea", marginBottom: "10px" }}>References</h2>
+              <div style={{ width: "40px", height: "3px", backgroundColor: "#667eea", marginBottom: "12px" }} />
+              {references.map((ref) => (
+                <div key={ref.id} style={{ marginBottom: "10px", borderLeft: "2px solid #e0e0ff", paddingLeft: "12px" }}>
+                  <p style={{ fontSize: "11px", fontWeight: "600" }}>{ref.name}</p>
+                  <p style={{ fontSize: "10px", color: "#666" }}>{ref.title}{ref.company ? `, ${ref.company}` : ""}</p>
+                  {ref.email && <p style={{ fontSize: "10px", color: "#667eea" }}>{ref.email}</p>}
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>

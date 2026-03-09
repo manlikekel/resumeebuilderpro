@@ -132,6 +132,46 @@ export const ClassicTemplate = ({ data }: Props) => {
           ))}
         </div>
       )}
+
+      {/* Certifications */}
+      {certifications.length > 0 && (
+        <div style={{ marginBottom: "20px" }}>
+          <h2 style={{ fontSize: "12px", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1.5px", borderBottom: "1px solid #1a1a1a", paddingBottom: "4px", marginBottom: "12px" }}>
+            Certifications
+          </h2>
+          {certifications.map((cert) => (
+            <div key={cert.id} style={{ marginBottom: "10px" }}>
+              <div style={{ display: "flex", justifyContent: "space-between" }}>
+                <span style={{ fontSize: "12px", fontWeight: "bold" }}>{cert.name}</span>
+                <span style={{ fontSize: "10px", color: "#666" }}>{cert.date}</span>
+              </div>
+              <p style={{ fontSize: "11px", color: "#555" }}>
+                {cert.issuer}{cert.credentialId ? ` • ID: ${cert.credentialId}` : ""}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* References */}
+      {references.length > 0 && (
+        <div>
+          <h2 style={{ fontSize: "12px", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1.5px", borderBottom: "1px solid #1a1a1a", paddingBottom: "4px", marginBottom: "12px" }}>
+            References
+          </h2>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "14px" }}>
+            {references.map((ref) => (
+              <div key={ref.id}>
+                <p style={{ fontSize: "11px", fontWeight: "bold" }}>{ref.name}</p>
+                <p style={{ fontSize: "10.5px", color: "#555" }}>{ref.title}{ref.company ? `, ${ref.company}` : ""}</p>
+                {ref.relationship && <p style={{ fontSize: "10px", color: "#777", fontStyle: "italic" }}>{ref.relationship}</p>}
+                {ref.email && <p style={{ fontSize: "10px", color: "#666" }}>{ref.email}</p>}
+                {ref.phone && <p style={{ fontSize: "10px", color: "#666" }}>{ref.phone}</p>}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 };
