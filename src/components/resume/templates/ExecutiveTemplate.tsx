@@ -1,4 +1,5 @@
 import { ResumeData, ResumeCustomization } from "@/types/resume";
+import { User, Briefcase, GraduationCap, Wrench, FolderGit, Award, Users } from "lucide-react";
 
 interface Props {
   data: ResumeData;
