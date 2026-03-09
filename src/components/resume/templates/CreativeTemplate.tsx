@@ -119,6 +119,7 @@ export const CreativeTemplate = ({ data }: Props) => {
               ))}
             </div>
           )}
+        </div>
 
         {/* Right Column */}
         <div>
