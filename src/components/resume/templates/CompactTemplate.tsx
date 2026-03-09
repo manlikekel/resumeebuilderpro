@@ -93,7 +93,9 @@ export const CompactTemplate = ({ data, customization }: Props) => {
           )}
           {certifications.length > 0 && (
             <div style={{ marginTop: "10px" }}>
-              <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px", color: tc, borderBottom: `1px solid ${pc}40`, paddingBottom: "3px", marginBottom: "8px" }}>Certifications</h2>
+              <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px", color: tc, borderBottom: `1px solid ${pc}40`, paddingBottom: "3px", marginBottom: "8px", display: "flex", alignItems: "center", gap: "4px" }}>
+                <Award size={10} strokeWidth={2.5} /> Certifications
+              </h2>
               {certifications.map((cert) => (
                 <div key={cert.id} style={{ marginBottom: "6px" }}>
                   <p style={{ fontSize: "9px", fontWeight: "600", color: tc }}>{cert.name}</p>
