@@ -115,6 +115,48 @@ export const ResumeEditor = ({ data, onChange }: Props) => {
           <User className="h-5 w-5 text-primary" />
           <h3 className="text-lg font-semibold text-foreground">Personal Information</h3>
         </div>
+
+        {/* Photo Upload */}
+        <div className="flex items-center gap-4 mb-4">
+          <div className="relative">
+            {data.personal.photo ? (
+              <div className="relative">
+                <img
+                  src={data.personal.photo}
+                  alt="Profile"
+                  className="w-20 h-20 rounded-full object-cover border-2 border-border"
+                />
+                <button
+                  onClick={removePhoto}
+                  className="absolute -top-1 -right-1 bg-destructive text-destructive-foreground rounded-full p-0.5 hover:opacity-80"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            ) : (
+              <div
+                onClick={() => fileInputRef.current?.click()}
+                className="w-20 h-20 rounded-full border-2 border-dashed border-border bg-muted flex flex-col items-center justify-center cursor-pointer hover:border-primary transition-colors"
+              >
+                <Camera className="h-5 w-5 text-muted-foreground" />
+                <span className="text-[10px] text-muted-foreground mt-1">Add Photo</span>
+              </div>
+            )}
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              onChange={handlePhotoUpload}
+              className="hidden"
+            />
+          </div>
+          {data.personal.photo && (
+            <Button variant="outline" size="sm" onClick={() => fileInputRef.current?.click()} className="gap-1">
+              <Camera className="h-3.5 w-3.5" /> Change Photo
+            </Button>
+          )}
+        </div>
+
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-2">
             <Label>Full Name</Label>

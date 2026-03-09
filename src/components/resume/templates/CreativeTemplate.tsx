@@ -26,9 +26,14 @@ export const CreativeTemplate = ({ data }: Props) => {
           color: "white",
         }}
       >
-        <h1 style={{ fontSize: "36px", fontWeight: "800", margin: "0 0 6px 0", letterSpacing: "-0.5px" }}>
-          {personal.name || "Your Name"}
-        </h1>
+        <div style={{ display: "flex", alignItems: "center", gap: "24px" }}>
+          {personal.photo && (
+            <img src={personal.photo} alt="" style={{ width: "80px", height: "80px", borderRadius: "50%", objectFit: "cover", border: "3px solid rgba(255,255,255,0.5)", flexShrink: 0 }} />
+          )}
+          <div>
+            <h1 style={{ fontSize: "36px", fontWeight: "800", margin: "0 0 6px 0", letterSpacing: "-0.5px" }}>
+              {personal.name || "Your Name"}
+            </h1>
         {personal.title && (
           <p style={{ fontSize: "15px", opacity: 0.9, margin: "0 0 16px 0" }}>{personal.title}</p>
         )}
