@@ -77,7 +77,9 @@ export const AcademicTemplate = ({ data, customization }: Props) => {
       )}
       {projects.length > 0 && (
         <div style={{ marginBottom: "18px" }}>
-          <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", marginBottom: "8px" }}>Publications & Projects</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <FolderGit size={14} strokeWidth={2.5} /> Publications & Projects
+          </h2>
           <div style={{ height: "1px", backgroundColor: `${borderColor}60`, marginBottom: "8px" }} />
           {projects.map((p) => (
             <div key={p.id} style={{ marginBottom: "8px" }}>
