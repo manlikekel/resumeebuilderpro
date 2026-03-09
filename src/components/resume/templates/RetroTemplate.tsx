@@ -42,7 +42,9 @@ export const RetroTemplate = ({ data, customization }: Props) => {
       )}
       {experience.length > 0 && (
         <div style={{ marginBottom: "18px" }}>
-          <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", borderBottom: `1px dashed ${pc}`, paddingBottom: "4px", marginBottom: "10px" }}>~ Experience ~</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", borderBottom: `1px dashed ${pc}`, paddingBottom: "4px", marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <Briefcase size={11} strokeWidth={2.5} /> ~ Experience ~
+          </h2>
           {experience.map((exp) => (
             <div key={exp.id} style={{ marginBottom: "14px" }}>
               <div style={{ display: "flex", justifyContent: "space-between" }}>
