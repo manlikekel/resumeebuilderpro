@@ -61,7 +61,9 @@ export const RetroTemplate = ({ data, customization }: Props) => {
         <div>
           {education.length > 0 && (
             <div style={{ marginBottom: "16px" }}>
-              <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", borderBottom: `1px dashed ${pc}`, paddingBottom: "4px", marginBottom: "8px" }}>~ Education ~</h2>
+              <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", borderBottom: `1px dashed ${pc}`, paddingBottom: "4px", marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+                <GraduationCap size={11} strokeWidth={2.5} /> ~ Education ~
+              </h2>
               {education.map((edu) => (
                 <div key={edu.id} style={{ marginBottom: "8px" }}>
                   <p style={{ fontSize: "10.5px", fontWeight: "700" }}>{edu.school}</p>
