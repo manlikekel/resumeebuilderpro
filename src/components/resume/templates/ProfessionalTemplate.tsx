@@ -5,7 +5,7 @@ interface Props {
 }
 
 export const ProfessionalTemplate = ({ data }: Props) => {
-  const { personal, experience, education, skills, projects } = data;
+  const { personal, experience, education, skills, projects, certifications, references } = data;
 
   return (
     <div style={{ fontFamily: "'Calibri', 'Helvetica Neue', sans-serif", color: "#2d2d2d", backgroundColor: "#fff", width: "794px", minHeight: "1123px", boxSizing: "border-box" }}>
