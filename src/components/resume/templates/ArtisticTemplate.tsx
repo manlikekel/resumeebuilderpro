@@ -29,7 +29,9 @@ export const ArtisticTemplate = ({ data, customization }: Props) => {
         </div>
         {skills.length > 0 && (
           <div style={{ marginBottom: "20px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "10px", textTransform: "uppercase", letterSpacing: "2px", marginBottom: "10px", color: "rgba(255,255,255,0.7)" }}>Skills</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "10px", textTransform: "uppercase", letterSpacing: "2px", marginBottom: "10px", color: "rgba(255,255,255,0.7)", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Wrench size={10} strokeWidth={2.5} /> Skills
+            </h2>
             {skills.map((s) => (
               <div key={s.id} style={{ marginBottom: "6px" }}>
                 <p style={{ fontSize: "9px", marginBottom: "2px" }}>{s.name}</p>
