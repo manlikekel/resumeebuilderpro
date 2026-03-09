@@ -5,7 +5,7 @@ interface Props {
 }
 
 export const GradientTemplate = ({ data }: Props) => {
-  const { personal, experience, education, skills, projects } = data;
+  const { personal, experience, education, skills, projects, certifications, references } = data;
 
   return (
     <div style={{ fontFamily: "'Segoe UI', 'Roboto', sans-serif", color: "#333", backgroundColor: "#fff", width: "794px", minHeight: "1123px", boxSizing: "border-box" }}>
