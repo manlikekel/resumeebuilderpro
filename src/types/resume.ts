@@ -53,14 +53,25 @@ export interface ResumeData {
   projects: Project[];
 }
 
-export type TemplateId = 'classic' | 'modern' | 'creative' | 'minimal' | 'executive';
+export type TemplateId = 'classic' | 'modern' | 'creative' | 'minimal' | 'executive' | 'professional' | 'elegant' | 'tech' | 'bold' | 'compact' | 'artistic' | 'academic' | 'gradient' | 'retro' | 'nordic' | 'infographic';
 
 export const templateNames: Record<TemplateId, string> = {
   classic: 'Classic',
   modern: 'Modern',
   creative: 'Creative',
   minimal: 'Minimal',
-  executive: 'Executive'
+  executive: 'Executive',
+  professional: 'Professional',
+  elegant: 'Elegant',
+  tech: 'Tech',
+  bold: 'Bold',
+  compact: 'Compact',
+  artistic: 'Artistic',
+  academic: 'Academic',
+  gradient: 'Gradient',
+  retro: 'Retro',
+  nordic: 'Nordic',
+  infographic: 'Infographic',
 };
 
 export const templateDescriptions: Record<TemplateId, string> = {
@@ -68,7 +79,18 @@ export const templateDescriptions: Record<TemplateId, string> = {
   modern: 'Two-column layout with dark sidebar',
   creative: 'Bold gradient header with modern styling',
   minimal: 'Ultra-clean design with lots of whitespace',
-  executive: 'Premium dark theme with gold accents'
+  executive: 'Premium dark theme with gold accents',
+  professional: 'Corporate blue with structured sections',
+  elegant: 'Sophisticated serif font with warm accents',
+  tech: 'Dark terminal-inspired developer aesthetic',
+  bold: 'High contrast with strong typography',
+  compact: 'Dense three-column layout for more content',
+  artistic: 'Purple sidebar with creative color blocks',
+  academic: 'Traditional academic CV format',
+  gradient: 'Modern purple-blue gradient accents',
+  retro: 'Vintage typewriter-inspired design',
+  nordic: 'Scandinavian minimalism with light blues',
+  infographic: 'Visual timeline with skill indicators',
 };
 
 export const defaultResumeData: ResumeData = {

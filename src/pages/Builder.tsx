@@ -14,7 +14,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-const templates: TemplateId[] = ["classic", "modern", "creative", "minimal", "executive"];
+const templates: TemplateId[] = ["classic", "modern", "creative", "minimal", "executive", "professional", "elegant", "tech", "bold", "compact", "artistic", "academic", "gradient", "retro", "nordic", "infographic"];
 
 const Builder = () => {
   const navigate = useNavigate();

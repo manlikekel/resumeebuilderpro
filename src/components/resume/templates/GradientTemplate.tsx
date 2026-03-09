@@ -1,0 +1,102 @@
+import { ResumeData } from "@/types/resume";
+
+interface Props {
+  data: ResumeData;
+}
+
+export const GradientTemplate = ({ data }: Props) => {
+  const { personal, experience, education, skills, projects } = data;
+
+  return (
+    <div style={{ fontFamily: "'Segoe UI', 'Roboto', sans-serif", color: "#333", backgroundColor: "#fff", width: "794px", minHeight: "1123px", boxSizing: "border-box" }}>
+      {/* Gradient header */}
+      <div style={{ background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)", padding: "36px 50px", color: "#fff" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
+          {personal.photo && (
+            <img src={personal.photo} alt="" style={{ width: "72px", height: "72px", borderRadius: "50%", objectFit: "cover", border: "3px solid rgba(255,255,255,0.4)", flexShrink: 0 }} />
+          )}
+          <div>
+            <h1 style={{ fontSize: "30px", fontWeight: "700", margin: "0 0 4px" }}>{personal.name || "Your Name"}</h1>
+            {personal.title && <p style={{ fontSize: "13px", opacity: 0.9, fontWeight: "300" }}>{personal.title}</p>}
+          </div>
+        </div>
+        <div style={{ display: "flex", gap: "18px", fontSize: "10px", opacity: 0.85, marginTop: "14px", flexWrap: "wrap" }}>
+          {personal.email && <span>{personal.email}</span>}
+          {personal.phone && <span>{personal.phone}</span>}
+          {personal.location && <span>{personal.location}</span>}
+          {personal.website && <span>{personal.website}</span>}
+        </div>
+      </div>
+
+      <div style={{ padding: "28px 50px" }}>
+        {personal.summary && (
+          <div style={{ marginBottom: "22px" }}>
+            <p style={{ fontSize: "11px", lineHeight: "1.7", color: "#555" }}>{personal.summary}</p>
+          </div>
+        )}
+
+        {experience.length > 0 && (
+          <div style={{ marginBottom: "22px" }}>
+            <h2 style={{ fontSize: "12px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: "#667eea", marginBottom: "10px" }}>Experience</h2>
+            {experience.map((exp) => (
+              <div key={exp.id} style={{ marginBottom: "14px", position: "relative", paddingLeft: "16px" }}>
+                <div style={{ position: "absolute", left: 0, top: "4px", width: "6px", height: "6px", borderRadius: "50%", background: "linear-gradient(135deg, #667eea, #764ba2)" }} />
+                <div style={{ display: "flex", justifyContent: "space-between" }}>
+                  <p style={{ fontSize: "12px", fontWeight: "600", color: "#222" }}>{exp.position}</p>
+                  <span style={{ fontSize: "9.5px", color: "#999" }}>{exp.startDate} — {exp.current ? "Present" : exp.endDate}</span>
+                </div>
+                <p style={{ fontSize: "10.5px", color: "#764ba2", marginBottom: "4px" }}>{exp.company}</p>
+                {exp.description && <p style={{ fontSize: "10px", lineHeight: "1.6", color: "#555", whiteSpace: "pre-line" }}>{exp.description}</p>}
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "24px" }}>
+          <div>
+            {education.length > 0 && (
+              <div style={{ marginBottom: "18px" }}>
+                <h2 style={{ fontSize: "12px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: "#667eea", marginBottom: "10px" }}>Education</h2>
+                {education.map((edu) => (
+                  <div key={edu.id} style={{ marginBottom: "10px" }}>
+                    <p style={{ fontSize: "11px", fontWeight: "600", color: "#222" }}>{edu.school}</p>
+                    <p style={{ fontSize: "10px", color: "#555" }}>{edu.degree}{edu.field ? ` in ${edu.field}` : ""}</p>
+                    <p style={{ fontSize: "9.5px", color: "#999" }}>{edu.startDate} — {edu.endDate}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+            {projects.length > 0 && (
+              <div>
+                <h2 style={{ fontSize: "12px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: "#667eea", marginBottom: "10px" }}>Projects</h2>
+                {projects.map((p) => (
+                  <div key={p.id} style={{ marginBottom: "10px" }}>
+                    <p style={{ fontSize: "11px", fontWeight: "600", color: "#222" }}>{p.name}</p>
+                    <p style={{ fontSize: "9.5px", color: "#555", lineHeight: "1.5" }}>{p.description}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+          <div>
+            {skills.length > 0 && (
+              <div>
+                <h2 style={{ fontSize: "12px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: "#667eea", marginBottom: "10px" }}>Skills</h2>
+                {skills.map((s) => (
+                  <div key={s.id} style={{ marginBottom: "8px" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "3px" }}>
+                      <span style={{ fontSize: "10px", color: "#333" }}>{s.name}</span>
+                    </div>
+                    <div style={{ height: "4px", backgroundColor: "#eee", borderRadius: "2px" }}>
+                      <div style={{ height: "4px", borderRadius: "2px", background: "linear-gradient(135deg, #667eea, #764ba2)", width: `${s.level * 20}%` }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

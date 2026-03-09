@@ -8,7 +8,7 @@ import heroImage from "@/assets/hero-resume.jpg";
 
 const Index = () => {
   const navigate = useNavigate();
-  const templates: TemplateId[] = ["classic", "modern", "creative", "minimal", "executive"];
+  const templates: TemplateId[] = ["classic", "modern", "creative", "minimal", "executive", "professional", "elegant", "tech", "bold", "compact", "artistic", "academic", "gradient", "retro", "nordic", "infographic"];
 
   return (
     <div className="min-h-screen bg-background">
@@ -25,7 +25,7 @@ const Index = () => {
           <div className="flex justify-center gap-4 items-center text-sm opacity-80">
             <div className="flex items-center gap-2">
               <FileText className="h-4 w-4" />
-              <span>5 Premium Templates</span>
+              <span>15 Premium Templates</span>
             </div>
             <div className="flex items-center gap-2">
               <Zap className="h-4 w-4" />
