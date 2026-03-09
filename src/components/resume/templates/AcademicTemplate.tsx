@@ -91,7 +91,9 @@ export const AcademicTemplate = ({ data, customization }: Props) => {
       )}
       {skills.length > 0 && (
         <div style={{ marginBottom: "18px" }}>
-          <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", marginBottom: "8px" }}>Technical Skills</h2>
+          <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "700", textTransform: "uppercase", marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <Wrench size={14} strokeWidth={2.5} /> Technical Skills
+          </h2>
           <div style={{ height: "1px", backgroundColor: `${borderColor}60`, marginBottom: "8px" }} />
           <p style={{ fontSize: "10.5px", lineHeight: "1.6", color: customization?.textColor ? tc : "#444" }}>{skills.map((s) => s.name).join(" • ")}</p>
         </div>
