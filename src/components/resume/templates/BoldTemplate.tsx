@@ -56,7 +56,9 @@ export const BoldTemplate = ({ data, customization }: Props) => {
         )}
         {skills.length > 0 && (
           <div style={{ marginBottom: "24px" }}>
-            <h2 style={{ fontFamily: hf, fontSize: "16px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px" }}>Skills</h2>
+            <h2 style={{ fontFamily: hf, fontSize: "16px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "8px" }}>
+              <Wrench size={16} strokeWidth={3} /> Skills
+            </h2>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
               {skills.map((s) => (
                 <span key={s.id} style={{ backgroundColor: tc, color: bg, fontSize: "9.5px", padding: "4px 10px", fontWeight: "600", textTransform: "uppercase" }}>{s.name}</span>
