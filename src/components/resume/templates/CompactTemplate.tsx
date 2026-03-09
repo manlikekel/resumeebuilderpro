@@ -83,7 +83,9 @@ export const CompactTemplate = ({ data, customization }: Props) => {
         <div>
           {skills.length > 0 && (
             <div>
-              <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px", color: tc, borderBottom: `1px solid ${pc}40`, paddingBottom: "3px", marginBottom: "8px" }}>Skills</h2>
+              <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px", color: tc, borderBottom: `1px solid ${pc}40`, paddingBottom: "3px", marginBottom: "8px", display: "flex", alignItems: "center", gap: "4px" }}>
+                <Wrench size={10} strokeWidth={2.5} /> Skills
+              </h2>
               {skills.map((s) => (
                 <p key={s.id} style={{ fontSize: "9px", color: tc, marginBottom: "3px" }}>• {s.name}</p>
               ))}
