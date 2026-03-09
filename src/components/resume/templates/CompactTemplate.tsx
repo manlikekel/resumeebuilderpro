@@ -52,7 +52,9 @@ export const CompactTemplate = ({ data, customization }: Props) => {
           )}
           {projects.length > 0 && (
             <div style={{ marginTop: "10px" }}>
-              <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px", color: tc, borderBottom: `1px solid ${pc}40`, paddingBottom: "3px", marginBottom: "8px" }}>Projects</h2>
+              <h2 style={{ fontFamily: hf, fontSize: "10px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1px", color: tc, borderBottom: `1px solid ${pc}40`, paddingBottom: "3px", marginBottom: "8px", display: "flex", alignItems: "center", gap: "4px" }}>
+                <FolderGit size={10} strokeWidth={2.5} /> Projects
+              </h2>
               {projects.map((p) => (
                 <div key={p.id} style={{ marginBottom: "8px" }}>
                   <p style={{ fontSize: "9.5px", fontWeight: "600", color: tc }}>{p.name}</p>
