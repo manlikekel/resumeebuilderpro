@@ -90,7 +90,9 @@ export const RetroTemplate = ({ data, customization }: Props) => {
         <div>
           {skills.length > 0 && (
             <div>
-              <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", borderBottom: `1px dashed ${pc}`, paddingBottom: "4px", marginBottom: "8px" }}>~ Skills ~</h2>
+              <h2 style={{ fontFamily: hf, fontSize: "11px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", borderBottom: `1px dashed ${pc}`, paddingBottom: "4px", marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+                <Wrench size={11} strokeWidth={2.5} /> ~ Skills ~
+              </h2>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "5px" }}>
                 {skills.map((s) => (
                   <span key={s.id} style={{ border: `1px solid ${pc}`, fontSize: "9px", padding: "3px 8px", color: tc }}>[ {s.name} ]</span>
