@@ -102,7 +102,7 @@ export const ExportMenu = ({ data }: Props) => {
         const imgData = pageCanvas.toDataURL("image/png");
         const sliceHeightMm = sliceHeightPx / pxPerMm;
         if (pageIdx > 0) pdf.addPage();
-        pdf.addImage(imgData, "PNG", MARGIN_MM, MARGIN_MM, contentW_MM, sliceHeightMm, undefined, "FAST");
+        pdf.addImage(imgData, "PNG", MARGIN_X_MM, MARGIN_Y_MM, contentW_MM, sliceHeightMm, undefined, "FAST");
         renderedPx += sliceHeightPx;
         pageIdx += 1;
       }
