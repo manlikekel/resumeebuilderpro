@@ -9,6 +9,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
 import { Separator } from "@/components/ui/separator";
+import { ImportResumeButton } from "@/components/resume/ImportResumeButton";
 import { toast } from "sonner";
 import {
   AlertDialog,
@@ -165,7 +166,10 @@ const Builder = () => {
               </Button>
             </div>
 
+            <ImportResumeButton onImported={setResumeData} />
+
             <AlertDialog>
+
               <AlertDialogTrigger asChild>
                 <Button variant="outline" size="sm" className="gap-2">
                   <RotateCcw className="h-3.5 w-3.5" /> Clear
