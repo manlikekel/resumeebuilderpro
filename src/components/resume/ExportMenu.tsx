@@ -9,6 +9,7 @@ import { saveAs } from "file-saver";
 import { toast } from "sonner";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
+import { getPrintMargin } from "@/lib/printSettings";
 
 interface Props {
   data: ResumeData;
@@ -23,36 +24,43 @@ export const ExportMenu = ({ data }: Props) => {
     setBusy(true);
     toast.loading("Generating PDF...", { id: "pdf" });
 
-    // Match the print CSS exactly: constrain to a single A4 page (210x297mm ≈
-    // 794x1123px @96dpi) with overflow hidden and no transforms. This guarantees
-    // the exported PDF and the browser print preview render identically.
-    const A4_W_PX = 794;
-    const A4_H_PX = 1123;
+    // A4 dimensions
+    const A4_W_MM = 210;
+    const A4_H_MM = 297;
+    const MARGIN_MM = getPrintMargin();
+    const contentW_MM = A4_W_MM - MARGIN_MM * 2;
+    const contentH_MM = A4_H_MM - MARGIN_MM * 2;
 
+    // 96 DPI CSS pixel equivalents
+    const PX_PER_MM = 96 / 25.4;
+    const contentW_PX = Math.round(contentW_MM * PX_PER_MM);
+
+    // Render the resume off-screen at the exact printable width so html2canvas
+    // samples at the correct DPI. Height is natural so it can flow past one page.
     const holder = document.createElement("div");
     holder.style.position = "fixed";
     holder.style.left = "-10000px";
     holder.style.top = "0";
-    holder.style.width = `${A4_W_PX}px`;
-    holder.style.height = `${A4_H_PX}px`;
+    holder.style.width = `${contentW_PX}px`;
     holder.style.background = "#ffffff";
-    holder.style.overflow = "hidden";
     holder.style.zIndex = "-1";
 
     const clone = source.cloneNode(true) as HTMLElement;
     clone.style.transform = "none";
     clone.style.boxShadow = "none";
-    clone.style.width = `${A4_W_PX}px`;
-    clone.style.height = `${A4_H_PX}px`;
-    clone.style.overflow = "hidden";
+    clone.style.width = `${contentW_PX}px`;
+    clone.style.height = "auto";
+    clone.style.maxHeight = "none";
+    clone.style.overflow = "visible";
     clone.style.background = "#ffffff";
     Array.from(clone.children).forEach((c) => {
       const el = c as HTMLElement;
       el.style.transform = "none";
       el.style.boxShadow = "none";
-      el.style.width = `${A4_W_PX}px`;
-      el.style.height = `${A4_H_PX}px`;
-      el.style.overflow = "hidden";
+      el.style.width = `${contentW_PX}px`;
+      el.style.height = "auto";
+      el.style.maxHeight = "none";
+      el.style.overflow = "visible";
     });
 
     holder.appendChild(clone);
@@ -62,21 +70,42 @@ export const ExportMenu = ({ data }: Props) => {
       await (document as any).fonts?.ready;
       await new Promise((r) => setTimeout(r, 50));
 
+      const naturalHeight = clone.scrollHeight;
       const canvas = await html2canvas(clone, {
         scale: 2,
         backgroundColor: "#ffffff",
         useCORS: true,
-        windowWidth: A4_W_PX,
-        windowHeight: A4_H_PX,
-        width: A4_W_PX,
-        height: A4_H_PX,
+        windowWidth: contentW_PX,
+        width: contentW_PX,
+        height: naturalHeight,
       });
 
-      const A4_W = 210;
-      const A4_H = 297;
       const pdf = new jsPDF("portrait", "mm", "a4");
-      const imgData = canvas.toDataURL("image/png");
-      pdf.addImage(imgData, "PNG", 0, 0, A4_W, A4_H, undefined, "FAST");
+      const pxPerMm = canvas.width / contentW_MM;
+      const pageHeightPx = Math.floor(contentH_MM * pxPerMm);
+
+      let renderedPx = 0;
+      let pageIdx = 0;
+      while (renderedPx < canvas.height) {
+        const sliceHeightPx = Math.min(pageHeightPx, canvas.height - renderedPx);
+        const pageCanvas = document.createElement("canvas");
+        pageCanvas.width = canvas.width;
+        pageCanvas.height = sliceHeightPx;
+        const ctx = pageCanvas.getContext("2d")!;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+        ctx.drawImage(
+          canvas,
+          0, renderedPx, canvas.width, sliceHeightPx,
+          0, 0, canvas.width, sliceHeightPx,
+        );
+        const imgData = pageCanvas.toDataURL("image/png");
+        const sliceHeightMm = sliceHeightPx / pxPerMm;
+        if (pageIdx > 0) pdf.addPage();
+        pdf.addImage(imgData, "PNG", MARGIN_MM, MARGIN_MM, contentW_MM, sliceHeightMm, undefined, "FAST");
+        renderedPx += sliceHeightPx;
+        pageIdx += 1;
+      }
 
       pdf.save(`${data.personal.name || "Resume"}.pdf`);
       toast.success("PDF exported", { id: "pdf" });
