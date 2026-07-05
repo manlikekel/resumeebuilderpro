@@ -423,39 +423,46 @@ export const ResumeEditor = ({ data, onChange }: Props) => {
           </Button>
         </div>
         <div className="space-y-6">
-          {data.projects.map((proj, index) => (
-            <div key={proj.id} className="relative rounded-lg border border-border bg-card p-4 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-muted-foreground">Project #{index + 1}</span>
-                <Button variant="ghost" size="icon" onClick={() => removeProject(proj.id)} className="h-8 w-8 text-destructive hover:text-destructive">
-                  <Trash2 className="h-4 w-4" />
-                </Button>
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label>Project Name</Label>
-                  <Input value={proj.name} onChange={(e) => updateProject(proj.id, "name", e.target.value)} className={inputClass} />
+          <SortableList
+            items={data.projects}
+            onReorder={(projects) => onChange({ ...data, projects })}
+            renderItem={(proj, index, handle) => (
+              <div className="relative rounded-lg border border-border bg-card p-4 space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    {handle}
+                    <span className="text-sm font-medium text-muted-foreground">Project #{index + 1}</span>
+                  </div>
+                  <Button variant="ghost" size="icon" onClick={() => removeProject(proj.id)} className="h-8 w-8 text-destructive hover:text-destructive">
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label>Project Name</Label>
+                    <Input value={proj.name} onChange={(e) => updateProject(proj.id, "name", e.target.value)} className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>URL (optional)</Label>
+                    <Input value={proj.url} onChange={(e) => updateProject(proj.id, "url", e.target.value)} placeholder="e.g. github.com/..." className={inputClass} />
+                  </div>
+                  <div className="space-y-2 col-span-2">
+                    <Label>Technologies</Label>
+                    <Input value={proj.technologies} onChange={(e) => updateProject(proj.id, "technologies", e.target.value)} placeholder="e.g. React, Node.js, PostgreSQL" className={inputClass} />
+                  </div>
                 </div>
                 <div className="space-y-2">
-                  <Label>URL (optional)</Label>
-                  <Input value={proj.url} onChange={(e) => updateProject(proj.id, "url", e.target.value)} placeholder="e.g. github.com/..." className={inputClass} />
-                </div>
-                <div className="space-y-2 col-span-2">
-                  <Label>Technologies</Label>
-                  <Input value={proj.technologies} onChange={(e) => updateProject(proj.id, "technologies", e.target.value)} placeholder="e.g. React, Node.js, PostgreSQL" className={inputClass} />
+                  <Label>Description</Label>
+                  <Textarea
+                    value={proj.description}
+                    onChange={(e) => updateProject(proj.id, "description", e.target.value)}
+                    className={`${inputClass} min-h-[80px]`}
+                    placeholder="Describe the project and your role"
+                  />
                 </div>
               </div>
-              <div className="space-y-2">
-                <Label>Description</Label>
-                <Textarea
-                  value={proj.description}
-                  onChange={(e) => updateProject(proj.id, "description", e.target.value)}
-                  className={`${inputClass} min-h-[80px]`}
-                  placeholder="Describe the project and your role"
-                />
-              </div>
-            </div>
-          ))}
+            )}
+          />
           {data.projects.length === 0 && (
             <p className="text-sm text-muted-foreground text-center py-4">No projects added yet. Click "Add Project" to begin.</p>
           )}
