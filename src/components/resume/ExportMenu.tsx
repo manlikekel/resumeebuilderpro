@@ -23,24 +23,38 @@ export const ExportMenu = ({ data }: Props) => {
     setBusy(true);
     toast.loading("Generating PDF...", { id: "pdf" });
 
-    // Clone the resume into an off-screen container at true A4 width with no
-    // transforms/zoom applied. Rendering the live scaled node causes html2canvas
-    // to sample at the wrong DPI and produce garbled/blurry text.
+    // Match the print CSS exactly: constrain to a single A4 page (210x297mm ≈
+    // 794x1123px @96dpi) with overflow hidden and no transforms. This guarantees
+    // the exported PDF and the browser print preview render identically.
+    const A4_W_PX = 794;
+    const A4_H_PX = 1123;
+
     const holder = document.createElement("div");
     holder.style.position = "fixed";
     holder.style.left = "-10000px";
     holder.style.top = "0";
-    holder.style.width = "794px";
+    holder.style.width = `${A4_W_PX}px`;
+    holder.style.height = `${A4_H_PX}px`;
     holder.style.background = "#ffffff";
+    holder.style.overflow = "hidden";
     holder.style.zIndex = "-1";
+
     const clone = source.cloneNode(true) as HTMLElement;
     clone.style.transform = "none";
-    clone.style.width = "794px";
-    const inner = clone.firstElementChild as HTMLElement | null;
-    if (inner) {
-      inner.style.transform = "none";
-      inner.style.width = "794px";
-    }
+    clone.style.boxShadow = "none";
+    clone.style.width = `${A4_W_PX}px`;
+    clone.style.height = `${A4_H_PX}px`;
+    clone.style.overflow = "hidden";
+    clone.style.background = "#ffffff";
+    Array.from(clone.children).forEach((c) => {
+      const el = c as HTMLElement;
+      el.style.transform = "none";
+      el.style.boxShadow = "none";
+      el.style.width = `${A4_W_PX}px`;
+      el.style.height = `${A4_H_PX}px`;
+      el.style.overflow = "hidden";
+    });
+
     holder.appendChild(clone);
     document.body.appendChild(holder);
 
@@ -52,45 +66,17 @@ export const ExportMenu = ({ data }: Props) => {
         scale: 2,
         backgroundColor: "#ffffff",
         useCORS: true,
-        windowWidth: 794,
-        width: 794,
-        height: clone.scrollHeight,
+        windowWidth: A4_W_PX,
+        windowHeight: A4_H_PX,
+        width: A4_W_PX,
+        height: A4_H_PX,
       });
 
-      // A4 in mm
       const A4_W = 210;
       const A4_H = 297;
-      const MARGIN = 0; // templates already include their own A4 padding
-      const contentW = A4_W - MARGIN * 2;
-      const contentH = A4_H - MARGIN * 2;
-
       const pdf = new jsPDF("portrait", "mm", "a4");
-      // px per mm at the captured resolution
-      const pxPerMm = canvas.width / contentW;
-      const pageHeightPx = Math.floor(contentH * pxPerMm);
-
-      let renderedPx = 0;
-      let pageIdx = 0;
-      while (renderedPx < canvas.height) {
-        const sliceHeightPx = Math.min(pageHeightPx, canvas.height - renderedPx);
-        const pageCanvas = document.createElement("canvas");
-        pageCanvas.width = canvas.width;
-        pageCanvas.height = sliceHeightPx;
-        const ctx = pageCanvas.getContext("2d")!;
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
-        ctx.drawImage(
-          canvas,
-          0, renderedPx, canvas.width, sliceHeightPx,
-          0, 0, canvas.width, sliceHeightPx,
-        );
-        const imgData = pageCanvas.toDataURL("image/png");
-        const sliceHeightMm = sliceHeightPx / pxPerMm;
-        if (pageIdx > 0) pdf.addPage();
-        pdf.addImage(imgData, "PNG", MARGIN, MARGIN, contentW, sliceHeightMm, undefined, "FAST");
-        renderedPx += sliceHeightPx;
-        pageIdx += 1;
-      }
+      const imgData = canvas.toDataURL("image/png");
+      pdf.addImage(imgData, "PNG", 0, 0, A4_W, A4_H, undefined, "FAST");
 
       pdf.save(`${data.personal.name || "Resume"}.pdf`);
       toast.success("PDF exported", { id: "pdf" });
