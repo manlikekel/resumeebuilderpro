@@ -60,7 +60,7 @@ export const ExportMenu = ({ data }: Props) => {
       // A4 in mm
       const A4_W = 210;
       const A4_H = 297;
-      const MARGIN = 10; // mm - safe printable margin
+      const MARGIN = 0; // templates already include their own A4 padding
       const contentW = A4_W - MARGIN * 2;
       const contentH = A4_H - MARGIN * 2;
 
