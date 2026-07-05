@@ -18,17 +18,45 @@ export const ExportMenu = ({ data }: Props) => {
   const [busy, setBusy] = useState(false);
 
   const exportPDF = async () => {
-    const element = document.getElementById("resume-preview");
-    if (!element) return;
+    const source = document.getElementById("resume-preview");
+    if (!source) return;
     setBusy(true);
     toast.loading("Generating PDF...", { id: "pdf" });
 
-    const inner = element.firstElementChild as HTMLElement | null;
-    const prevTransform = inner?.style.transform;
-    if (inner) inner.style.transform = "none";
+    // Clone the resume into an off-screen container at true A4 width with no
+    // transforms/zoom applied. Rendering the live scaled node causes html2canvas
+    // to sample at the wrong DPI and produce garbled/blurry text.
+    const holder = document.createElement("div");
+    holder.style.position = "fixed";
+    holder.style.left = "-10000px";
+    holder.style.top = "0";
+    holder.style.width = "794px";
+    holder.style.background = "#ffffff";
+    holder.style.zIndex = "-1";
+    const clone = source.cloneNode(true) as HTMLElement;
+    clone.style.transform = "none";
+    clone.style.width = "794px";
+    const inner = clone.firstElementChild as HTMLElement | null;
+    if (inner) {
+      inner.style.transform = "none";
+      inner.style.width = "794px";
+    }
+    holder.appendChild(clone);
+    document.body.appendChild(holder);
 
     try {
-      const canvas = await html2canvas(element, { scale: 2, backgroundColor: "#ffffff" });
+      // wait a tick for fonts/layout
+      await (document as any).fonts?.ready;
+      await new Promise((r) => setTimeout(r, 50));
+
+      const canvas = await html2canvas(clone, {
+        scale: 2,
+        backgroundColor: "#ffffff",
+        useCORS: true,
+        windowWidth: 794,
+        width: 794,
+        height: clone.scrollHeight,
+      });
       const imgData = canvas.toDataURL("image/png");
       const pdf = new jsPDF("portrait", "mm", "a4");
       const pdfWidth = pdf.internal.pageSize.getWidth();
@@ -36,20 +64,21 @@ export const ExportMenu = ({ data }: Props) => {
       const imgHeight = (canvas.height * pdfWidth) / canvas.width;
       let heightLeft = imgHeight;
       let position = 0;
-      pdf.addImage(imgData, "PNG", 0, position, pdfWidth, imgHeight);
+      pdf.addImage(imgData, "PNG", 0, position, pdfWidth, imgHeight, undefined, "FAST");
       heightLeft -= pdfPageHeight;
       while (heightLeft > 0) {
         position -= pdfPageHeight;
         pdf.addPage();
-        pdf.addImage(imgData, "PNG", 0, position, pdfWidth, imgHeight);
+        pdf.addImage(imgData, "PNG", 0, position, pdfWidth, imgHeight, undefined, "FAST");
         heightLeft -= pdfPageHeight;
       }
       pdf.save(`${data.personal.name || "Resume"}.pdf`);
       toast.success("PDF exported", { id: "pdf" });
-    } catch {
+    } catch (e) {
+      console.error(e);
       toast.error("Failed to export PDF", { id: "pdf" });
     } finally {
-      if (inner) inner.style.transform = prevTransform || "";
+      document.body.removeChild(holder);
       setBusy(false);
     }
   };
