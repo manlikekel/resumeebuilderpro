@@ -45,7 +45,6 @@ export const ExportMenu = ({ data }: Props) => {
     document.body.appendChild(holder);
 
     try {
-      // wait a tick for fonts/layout
       await (document as any).fonts?.ready;
       await new Promise((r) => setTimeout(r, 50));
 
@@ -57,21 +56,42 @@ export const ExportMenu = ({ data }: Props) => {
         width: 794,
         height: clone.scrollHeight,
       });
-      const imgData = canvas.toDataURL("image/png");
+
+      // A4 in mm
+      const A4_W = 210;
+      const A4_H = 297;
+      const MARGIN = 10; // mm - safe printable margin
+      const contentW = A4_W - MARGIN * 2;
+      const contentH = A4_H - MARGIN * 2;
+
       const pdf = new jsPDF("portrait", "mm", "a4");
-      const pdfWidth = pdf.internal.pageSize.getWidth();
-      const pdfPageHeight = pdf.internal.pageSize.getHeight();
-      const imgHeight = (canvas.height * pdfWidth) / canvas.width;
-      let heightLeft = imgHeight;
-      let position = 0;
-      pdf.addImage(imgData, "PNG", 0, position, pdfWidth, imgHeight, undefined, "FAST");
-      heightLeft -= pdfPageHeight;
-      while (heightLeft > 0) {
-        position -= pdfPageHeight;
-        pdf.addPage();
-        pdf.addImage(imgData, "PNG", 0, position, pdfWidth, imgHeight, undefined, "FAST");
-        heightLeft -= pdfPageHeight;
+      // px per mm at the captured resolution
+      const pxPerMm = canvas.width / contentW;
+      const pageHeightPx = Math.floor(contentH * pxPerMm);
+
+      let renderedPx = 0;
+      let pageIdx = 0;
+      while (renderedPx < canvas.height) {
+        const sliceHeightPx = Math.min(pageHeightPx, canvas.height - renderedPx);
+        const pageCanvas = document.createElement("canvas");
+        pageCanvas.width = canvas.width;
+        pageCanvas.height = sliceHeightPx;
+        const ctx = pageCanvas.getContext("2d")!;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+        ctx.drawImage(
+          canvas,
+          0, renderedPx, canvas.width, sliceHeightPx,
+          0, 0, canvas.width, sliceHeightPx,
+        );
+        const imgData = pageCanvas.toDataURL("image/png");
+        const sliceHeightMm = sliceHeightPx / pxPerMm;
+        if (pageIdx > 0) pdf.addPage();
+        pdf.addImage(imgData, "PNG", MARGIN, MARGIN, contentW, sliceHeightMm, undefined, "FAST");
+        renderedPx += sliceHeightPx;
+        pageIdx += 1;
       }
+
       pdf.save(`${data.personal.name || "Resume"}.pdf`);
       toast.success("PDF exported", { id: "pdf" });
     } catch (e) {
