@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Plus, Trash2, Briefcase, GraduationCap, Zap, FolderOpen, User, Camera, X, Award, Users } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
+import { SortableList } from "./SortableList";
 
 interface Props {
   data: ResumeData;
@@ -241,50 +242,57 @@ export const ResumeEditor = ({ data, onChange }: Props) => {
           </Button>
         </div>
         <div className="space-y-6">
-          {data.experience.map((exp, index) => (
-            <div key={exp.id} className="relative rounded-lg border border-border bg-card p-4 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-muted-foreground">Experience #{index + 1}</span>
-                <Button variant="ghost" size="icon" onClick={() => removeExperience(exp.id)} className="h-8 w-8 text-destructive hover:text-destructive">
-                  <Trash2 className="h-4 w-4" />
-                </Button>
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label>Position / Job Title</Label>
-                  <Input value={exp.position} onChange={(e) => updateExperience(exp.id, "position", e.target.value)} className={inputClass} />
+          <SortableList
+            items={data.experience}
+            onReorder={(experience) => onChange({ ...data, experience })}
+            renderItem={(exp, index, handle) => (
+              <div className="relative rounded-lg border border-border bg-card p-4 space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    {handle}
+                    <span className="text-sm font-medium text-muted-foreground">Experience #{index + 1}</span>
+                  </div>
+                  <Button variant="ghost" size="icon" onClick={() => removeExperience(exp.id)} className="h-8 w-8 text-destructive hover:text-destructive">
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label>Position / Job Title</Label>
+                    <Input value={exp.position} onChange={(e) => updateExperience(exp.id, "position", e.target.value)} className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Company</Label>
+                    <Input value={exp.company} onChange={(e) => updateExperience(exp.id, "company", e.target.value)} className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Start Date</Label>
+                    <Input value={exp.startDate} onChange={(e) => updateExperience(exp.id, "startDate", e.target.value)} placeholder="e.g. Jan 2021" className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>End Date</Label>
+                    <Input value={exp.endDate} onChange={(e) => updateExperience(exp.id, "endDate", e.target.value)} placeholder="e.g. Dec 2023" disabled={exp.current} className={inputClass} />
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Checkbox
+                    checked={exp.current}
+                    onCheckedChange={(checked) => updateExperience(exp.id, "current", !!checked)}
+                  />
+                  <Label className="text-sm cursor-pointer">I currently work here</Label>
                 </div>
                 <div className="space-y-2">
-                  <Label>Company</Label>
-                  <Input value={exp.company} onChange={(e) => updateExperience(exp.id, "company", e.target.value)} className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>Start Date</Label>
-                  <Input value={exp.startDate} onChange={(e) => updateExperience(exp.id, "startDate", e.target.value)} placeholder="e.g. Jan 2021" className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>End Date</Label>
-                  <Input value={exp.endDate} onChange={(e) => updateExperience(exp.id, "endDate", e.target.value)} placeholder="e.g. Dec 2023" disabled={exp.current} className={inputClass} />
+                  <Label>Description (use bullet points with •)</Label>
+                  <Textarea
+                    value={exp.description}
+                    onChange={(e) => updateExperience(exp.id, "description", e.target.value)}
+                    className={`${inputClass} min-h-[100px]`}
+                    placeholder="• Describe your achievements and responsibilities"
+                  />
                 </div>
               </div>
-              <div className="flex items-center gap-2">
-                <Checkbox
-                  checked={exp.current}
-                  onCheckedChange={(checked) => updateExperience(exp.id, "current", !!checked)}
-                />
-                <Label className="text-sm cursor-pointer">I currently work here</Label>
-              </div>
-              <div className="space-y-2">
-                <Label>Description (use bullet points with •)</Label>
-                <Textarea
-                  value={exp.description}
-                  onChange={(e) => updateExperience(exp.id, "description", e.target.value)}
-                  className={`${inputClass} min-h-[100px]`}
-                  placeholder="• Describe your achievements and responsibilities"
-                />
-              </div>
-            </div>
-          ))}
+            )}
+          />
           {data.experience.length === 0 && (
             <p className="text-sm text-muted-foreground text-center py-4">No experience added yet. Click "Add Experience" to begin.</p>
           )}
@@ -305,42 +313,49 @@ export const ResumeEditor = ({ data, onChange }: Props) => {
           </Button>
         </div>
         <div className="space-y-6">
-          {data.education.map((edu, index) => (
-            <div key={edu.id} className="relative rounded-lg border border-border bg-card p-4 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-muted-foreground">Education #{index + 1}</span>
-                <Button variant="ghost" size="icon" onClick={() => removeEducation(edu.id)} className="h-8 w-8 text-destructive hover:text-destructive">
-                  <Trash2 className="h-4 w-4" />
-                </Button>
+          <SortableList
+            items={data.education}
+            onReorder={(education) => onChange({ ...data, education })}
+            renderItem={(edu, index, handle) => (
+              <div className="relative rounded-lg border border-border bg-card p-4 space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    {handle}
+                    <span className="text-sm font-medium text-muted-foreground">Education #{index + 1}</span>
+                  </div>
+                  <Button variant="ghost" size="icon" onClick={() => removeEducation(edu.id)} className="h-8 w-8 text-destructive hover:text-destructive">
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2 col-span-2">
+                    <Label>School / University</Label>
+                    <Input value={edu.school} onChange={(e) => updateEducation(edu.id, "school", e.target.value)} className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Degree</Label>
+                    <Input value={edu.degree} onChange={(e) => updateEducation(edu.id, "degree", e.target.value)} placeholder="e.g. Bachelor of Science" className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Field of Study</Label>
+                    <Input value={edu.field} onChange={(e) => updateEducation(edu.id, "field", e.target.value)} placeholder="e.g. Computer Science" className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Start Date</Label>
+                    <Input value={edu.startDate} onChange={(e) => updateEducation(edu.id, "startDate", e.target.value)} placeholder="e.g. 2014" className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>End Date</Label>
+                    <Input value={edu.endDate} onChange={(e) => updateEducation(edu.id, "endDate", e.target.value)} placeholder="e.g. 2018" className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>GPA (optional)</Label>
+                    <Input value={edu.gpa} onChange={(e) => updateEducation(edu.id, "gpa", e.target.value)} placeholder="e.g. 3.8" className={inputClass} />
+                  </div>
+                </div>
               </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2 col-span-2">
-                  <Label>School / University</Label>
-                  <Input value={edu.school} onChange={(e) => updateEducation(edu.id, "school", e.target.value)} className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>Degree</Label>
-                  <Input value={edu.degree} onChange={(e) => updateEducation(edu.id, "degree", e.target.value)} placeholder="e.g. Bachelor of Science" className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>Field of Study</Label>
-                  <Input value={edu.field} onChange={(e) => updateEducation(edu.id, "field", e.target.value)} placeholder="e.g. Computer Science" className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>Start Date</Label>
-                  <Input value={edu.startDate} onChange={(e) => updateEducation(edu.id, "startDate", e.target.value)} placeholder="e.g. 2014" className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>End Date</Label>
-                  <Input value={edu.endDate} onChange={(e) => updateEducation(edu.id, "endDate", e.target.value)} placeholder="e.g. 2018" className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>GPA (optional)</Label>
-                  <Input value={edu.gpa} onChange={(e) => updateEducation(edu.id, "gpa", e.target.value)} placeholder="e.g. 3.8" className={inputClass} />
-                </div>
-              </div>
-            </div>
-          ))}
+            )}
+          />
           {data.education.length === 0 && (
             <p className="text-sm text-muted-foreground text-center py-4">No education added yet. Click "Add Education" to begin.</p>
           )}
@@ -361,28 +376,33 @@ export const ResumeEditor = ({ data, onChange }: Props) => {
           </Button>
         </div>
         <div className="space-y-3">
-          {data.skills.map((skill) => (
-            <div key={skill.id} className="flex items-center gap-3">
-              <Input
-                value={skill.name}
-                onChange={(e) => updateSkill(skill.id, "name", e.target.value)}
-                placeholder="Skill name"
-                className={`${inputClass} flex-1`}
-              />
-              <select
-                value={skill.level}
-                onChange={(e) => updateSkill(skill.id, "level", parseInt(e.target.value))}
-                className="h-10 rounded-md border border-border bg-form-input px-3 text-sm text-foreground"
-              >
-                {[1, 2, 3, 4, 5].map((l) => (
-                  <option key={l} value={l}>{"★".repeat(l)}{"☆".repeat(5 - l)}</option>
-                ))}
-              </select>
-              <Button variant="ghost" size="icon" onClick={() => removeSkill(skill.id)} className="h-8 w-8 text-destructive hover:text-destructive shrink-0">
-                <Trash2 className="h-4 w-4" />
-              </Button>
-            </div>
-          ))}
+          <SortableList
+            items={data.skills}
+            onReorder={(skills) => onChange({ ...data, skills })}
+            renderItem={(skill, _index, handle) => (
+              <div className="flex items-center gap-2">
+                {handle}
+                <Input
+                  value={skill.name}
+                  onChange={(e) => updateSkill(skill.id, "name", e.target.value)}
+                  placeholder="Skill name"
+                  className={`${inputClass} flex-1`}
+                />
+                <select
+                  value={skill.level}
+                  onChange={(e) => updateSkill(skill.id, "level", parseInt(e.target.value))}
+                  className="h-10 rounded-md border border-border bg-form-input px-3 text-sm text-foreground"
+                >
+                  {[1, 2, 3, 4, 5].map((l) => (
+                    <option key={l} value={l}>{"★".repeat(l)}{"☆".repeat(5 - l)}</option>
+                  ))}
+                </select>
+                <Button variant="ghost" size="icon" onClick={() => removeSkill(skill.id)} className="h-8 w-8 text-destructive hover:text-destructive shrink-0">
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+              </div>
+            )}
+          />
           {data.skills.length === 0 && (
             <p className="text-sm text-muted-foreground text-center py-4">No skills added yet. Click "Add Skill" to begin.</p>
           )}
@@ -403,39 +423,46 @@ export const ResumeEditor = ({ data, onChange }: Props) => {
           </Button>
         </div>
         <div className="space-y-6">
-          {data.projects.map((proj, index) => (
-            <div key={proj.id} className="relative rounded-lg border border-border bg-card p-4 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-muted-foreground">Project #{index + 1}</span>
-                <Button variant="ghost" size="icon" onClick={() => removeProject(proj.id)} className="h-8 w-8 text-destructive hover:text-destructive">
-                  <Trash2 className="h-4 w-4" />
-                </Button>
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label>Project Name</Label>
-                  <Input value={proj.name} onChange={(e) => updateProject(proj.id, "name", e.target.value)} className={inputClass} />
+          <SortableList
+            items={data.projects}
+            onReorder={(projects) => onChange({ ...data, projects })}
+            renderItem={(proj, index, handle) => (
+              <div className="relative rounded-lg border border-border bg-card p-4 space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    {handle}
+                    <span className="text-sm font-medium text-muted-foreground">Project #{index + 1}</span>
+                  </div>
+                  <Button variant="ghost" size="icon" onClick={() => removeProject(proj.id)} className="h-8 w-8 text-destructive hover:text-destructive">
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label>Project Name</Label>
+                    <Input value={proj.name} onChange={(e) => updateProject(proj.id, "name", e.target.value)} className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>URL (optional)</Label>
+                    <Input value={proj.url} onChange={(e) => updateProject(proj.id, "url", e.target.value)} placeholder="e.g. github.com/..." className={inputClass} />
+                  </div>
+                  <div className="space-y-2 col-span-2">
+                    <Label>Technologies</Label>
+                    <Input value={proj.technologies} onChange={(e) => updateProject(proj.id, "technologies", e.target.value)} placeholder="e.g. React, Node.js, PostgreSQL" className={inputClass} />
+                  </div>
                 </div>
                 <div className="space-y-2">
-                  <Label>URL (optional)</Label>
-                  <Input value={proj.url} onChange={(e) => updateProject(proj.id, "url", e.target.value)} placeholder="e.g. github.com/..." className={inputClass} />
-                </div>
-                <div className="space-y-2 col-span-2">
-                  <Label>Technologies</Label>
-                  <Input value={proj.technologies} onChange={(e) => updateProject(proj.id, "technologies", e.target.value)} placeholder="e.g. React, Node.js, PostgreSQL" className={inputClass} />
+                  <Label>Description</Label>
+                  <Textarea
+                    value={proj.description}
+                    onChange={(e) => updateProject(proj.id, "description", e.target.value)}
+                    className={`${inputClass} min-h-[80px]`}
+                    placeholder="Describe the project and your role"
+                  />
                 </div>
               </div>
-              <div className="space-y-2">
-                <Label>Description</Label>
-                <Textarea
-                  value={proj.description}
-                  onChange={(e) => updateProject(proj.id, "description", e.target.value)}
-                  className={`${inputClass} min-h-[80px]`}
-                  placeholder="Describe the project and your role"
-                />
-              </div>
-            </div>
-          ))}
+            )}
+          />
           {data.projects.length === 0 && (
             <p className="text-sm text-muted-foreground text-center py-4">No projects added yet. Click "Add Project" to begin.</p>
           )}
@@ -456,38 +483,45 @@ export const ResumeEditor = ({ data, onChange }: Props) => {
           </Button>
         </div>
         <div className="space-y-6">
-          {data.certifications.map((cert, index) => (
-            <div key={cert.id} className="relative rounded-lg border border-border bg-card p-4 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-muted-foreground">Certification #{index + 1}</span>
-                <Button variant="ghost" size="icon" onClick={() => removeCertification(cert.id)} className="h-8 w-8 text-destructive hover:text-destructive">
-                  <Trash2 className="h-4 w-4" />
-                </Button>
+          <SortableList
+            items={data.certifications}
+            onReorder={(certifications) => onChange({ ...data, certifications })}
+            renderItem={(cert, index, handle) => (
+              <div className="relative rounded-lg border border-border bg-card p-4 space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    {handle}
+                    <span className="text-sm font-medium text-muted-foreground">Certification #{index + 1}</span>
+                  </div>
+                  <Button variant="ghost" size="icon" onClick={() => removeCertification(cert.id)} className="h-8 w-8 text-destructive hover:text-destructive">
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2 col-span-2">
+                    <Label>Certification Name</Label>
+                    <Input value={cert.name} onChange={(e) => updateCertification(cert.id, "name", e.target.value)} placeholder="e.g. AWS Solutions Architect" className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Issuing Organization</Label>
+                    <Input value={cert.issuer} onChange={(e) => updateCertification(cert.id, "issuer", e.target.value)} placeholder="e.g. Amazon Web Services" className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Date Earned</Label>
+                    <Input value={cert.date} onChange={(e) => updateCertification(cert.id, "date", e.target.value)} placeholder="e.g. 2023" className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Credential ID (optional)</Label>
+                    <Input value={cert.credentialId} onChange={(e) => updateCertification(cert.id, "credentialId", e.target.value)} placeholder="e.g. ABC-12345" className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>URL (optional)</Label>
+                    <Input value={cert.url} onChange={(e) => updateCertification(cert.id, "url", e.target.value)} placeholder="e.g. credential verification link" className={inputClass} />
+                  </div>
+                </div>
               </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2 col-span-2">
-                  <Label>Certification Name</Label>
-                  <Input value={cert.name} onChange={(e) => updateCertification(cert.id, "name", e.target.value)} placeholder="e.g. AWS Solutions Architect" className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>Issuing Organization</Label>
-                  <Input value={cert.issuer} onChange={(e) => updateCertification(cert.id, "issuer", e.target.value)} placeholder="e.g. Amazon Web Services" className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>Date Earned</Label>
-                  <Input value={cert.date} onChange={(e) => updateCertification(cert.id, "date", e.target.value)} placeholder="e.g. 2023" className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>Credential ID (optional)</Label>
-                  <Input value={cert.credentialId} onChange={(e) => updateCertification(cert.id, "credentialId", e.target.value)} placeholder="e.g. ABC-12345" className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>URL (optional)</Label>
-                  <Input value={cert.url} onChange={(e) => updateCertification(cert.id, "url", e.target.value)} placeholder="e.g. credential verification link" className={inputClass} />
-                </div>
-              </div>
-            </div>
-          ))}
+            )}
+          />
           {data.certifications.length === 0 && (
             <p className="text-sm text-muted-foreground text-center py-4">No certifications added yet. Click "Add Certification" to begin.</p>
           )}
@@ -508,42 +542,49 @@ export const ResumeEditor = ({ data, onChange }: Props) => {
           </Button>
         </div>
         <div className="space-y-6">
-          {data.references.map((ref, index) => (
-            <div key={ref.id} className="relative rounded-lg border border-border bg-card p-4 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-muted-foreground">Reference #{index + 1}</span>
-                <Button variant="ghost" size="icon" onClick={() => removeReference(ref.id)} className="h-8 w-8 text-destructive hover:text-destructive">
-                  <Trash2 className="h-4 w-4" />
-                </Button>
+          <SortableList
+            items={data.references}
+            onReorder={(references) => onChange({ ...data, references })}
+            renderItem={(ref, index, handle) => (
+              <div className="relative rounded-lg border border-border bg-card p-4 space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    {handle}
+                    <span className="text-sm font-medium text-muted-foreground">Reference #{index + 1}</span>
+                  </div>
+                  <Button variant="ghost" size="icon" onClick={() => removeReference(ref.id)} className="h-8 w-8 text-destructive hover:text-destructive">
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label>Full Name</Label>
+                    <Input value={ref.name} onChange={(e) => updateReference(ref.id, "name", e.target.value)} placeholder="e.g. John Smith" className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Job Title</Label>
+                    <Input value={ref.title} onChange={(e) => updateReference(ref.id, "title", e.target.value)} placeholder="e.g. Engineering Manager" className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Company</Label>
+                    <Input value={ref.company} onChange={(e) => updateReference(ref.id, "company", e.target.value)} placeholder="e.g. TechVision Inc." className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Relationship</Label>
+                    <Input value={ref.relationship} onChange={(e) => updateReference(ref.id, "relationship", e.target.value)} placeholder="e.g. Direct Manager" className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Email</Label>
+                    <Input type="email" value={ref.email} onChange={(e) => updateReference(ref.id, "email", e.target.value)} placeholder="e.g. john@example.com" className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Phone</Label>
+                    <Input value={ref.phone} onChange={(e) => updateReference(ref.id, "phone", e.target.value)} placeholder="e.g. +1 (555) 123-4567" className={inputClass} />
+                  </div>
+                </div>
               </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label>Full Name</Label>
-                  <Input value={ref.name} onChange={(e) => updateReference(ref.id, "name", e.target.value)} placeholder="e.g. John Smith" className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>Job Title</Label>
-                  <Input value={ref.title} onChange={(e) => updateReference(ref.id, "title", e.target.value)} placeholder="e.g. Engineering Manager" className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>Company</Label>
-                  <Input value={ref.company} onChange={(e) => updateReference(ref.id, "company", e.target.value)} placeholder="e.g. TechVision Inc." className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>Relationship</Label>
-                  <Input value={ref.relationship} onChange={(e) => updateReference(ref.id, "relationship", e.target.value)} placeholder="e.g. Direct Manager" className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>Email</Label>
-                  <Input type="email" value={ref.email} onChange={(e) => updateReference(ref.id, "email", e.target.value)} placeholder="e.g. john@example.com" className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>Phone</Label>
-                  <Input value={ref.phone} onChange={(e) => updateReference(ref.id, "phone", e.target.value)} placeholder="e.g. +1 (555) 123-4567" className={inputClass} />
-                </div>
-              </div>
-            </div>
-          ))}
+            )}
+          />
           {data.references.length === 0 && (
             <p className="text-sm text-muted-foreground text-center py-4">No references added yet. Click "Add Reference" to begin.</p>
           )}
