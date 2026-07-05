@@ -313,42 +313,49 @@ export const ResumeEditor = ({ data, onChange }: Props) => {
           </Button>
         </div>
         <div className="space-y-6">
-          {data.education.map((edu, index) => (
-            <div key={edu.id} className="relative rounded-lg border border-border bg-card p-4 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-muted-foreground">Education #{index + 1}</span>
-                <Button variant="ghost" size="icon" onClick={() => removeEducation(edu.id)} className="h-8 w-8 text-destructive hover:text-destructive">
-                  <Trash2 className="h-4 w-4" />
-                </Button>
+          <SortableList
+            items={data.education}
+            onReorder={(education) => onChange({ ...data, education })}
+            renderItem={(edu, index, handle) => (
+              <div className="relative rounded-lg border border-border bg-card p-4 space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    {handle}
+                    <span className="text-sm font-medium text-muted-foreground">Education #{index + 1}</span>
+                  </div>
+                  <Button variant="ghost" size="icon" onClick={() => removeEducation(edu.id)} className="h-8 w-8 text-destructive hover:text-destructive">
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2 col-span-2">
+                    <Label>School / University</Label>
+                    <Input value={edu.school} onChange={(e) => updateEducation(edu.id, "school", e.target.value)} className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Degree</Label>
+                    <Input value={edu.degree} onChange={(e) => updateEducation(edu.id, "degree", e.target.value)} placeholder="e.g. Bachelor of Science" className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Field of Study</Label>
+                    <Input value={edu.field} onChange={(e) => updateEducation(edu.id, "field", e.target.value)} placeholder="e.g. Computer Science" className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Start Date</Label>
+                    <Input value={edu.startDate} onChange={(e) => updateEducation(edu.id, "startDate", e.target.value)} placeholder="e.g. 2014" className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>End Date</Label>
+                    <Input value={edu.endDate} onChange={(e) => updateEducation(edu.id, "endDate", e.target.value)} placeholder="e.g. 2018" className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>GPA (optional)</Label>
+                    <Input value={edu.gpa} onChange={(e) => updateEducation(edu.id, "gpa", e.target.value)} placeholder="e.g. 3.8" className={inputClass} />
+                  </div>
+                </div>
               </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2 col-span-2">
-                  <Label>School / University</Label>
-                  <Input value={edu.school} onChange={(e) => updateEducation(edu.id, "school", e.target.value)} className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>Degree</Label>
-                  <Input value={edu.degree} onChange={(e) => updateEducation(edu.id, "degree", e.target.value)} placeholder="e.g. Bachelor of Science" className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>Field of Study</Label>
-                  <Input value={edu.field} onChange={(e) => updateEducation(edu.id, "field", e.target.value)} placeholder="e.g. Computer Science" className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>Start Date</Label>
-                  <Input value={edu.startDate} onChange={(e) => updateEducation(edu.id, "startDate", e.target.value)} placeholder="e.g. 2014" className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>End Date</Label>
-                  <Input value={edu.endDate} onChange={(e) => updateEducation(edu.id, "endDate", e.target.value)} placeholder="e.g. 2018" className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>GPA (optional)</Label>
-                  <Input value={edu.gpa} onChange={(e) => updateEducation(edu.id, "gpa", e.target.value)} placeholder="e.g. 3.8" className={inputClass} />
-                </div>
-              </div>
-            </div>
-          ))}
+            )}
+          />
           {data.education.length === 0 && (
             <p className="text-sm text-muted-foreground text-center py-4">No education added yet. Click "Add Education" to begin.</p>
           )}
