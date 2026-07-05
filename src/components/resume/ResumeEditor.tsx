@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Plus, Trash2, Briefcase, GraduationCap, Zap, FolderOpen, User, Camera, X, Award, Users } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
+import { SortableList } from "./SortableList";
 
 interface Props {
   data: ResumeData;
