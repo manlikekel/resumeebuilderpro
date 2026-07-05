@@ -242,50 +242,57 @@ export const ResumeEditor = ({ data, onChange }: Props) => {
           </Button>
         </div>
         <div className="space-y-6">
-          {data.experience.map((exp, index) => (
-            <div key={exp.id} className="relative rounded-lg border border-border bg-card p-4 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-muted-foreground">Experience #{index + 1}</span>
-                <Button variant="ghost" size="icon" onClick={() => removeExperience(exp.id)} className="h-8 w-8 text-destructive hover:text-destructive">
-                  <Trash2 className="h-4 w-4" />
-                </Button>
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label>Position / Job Title</Label>
-                  <Input value={exp.position} onChange={(e) => updateExperience(exp.id, "position", e.target.value)} className={inputClass} />
+          <SortableList
+            items={data.experience}
+            onReorder={(experience) => onChange({ ...data, experience })}
+            renderItem={(exp, index, handle) => (
+              <div className="relative rounded-lg border border-border bg-card p-4 space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    {handle}
+                    <span className="text-sm font-medium text-muted-foreground">Experience #{index + 1}</span>
+                  </div>
+                  <Button variant="ghost" size="icon" onClick={() => removeExperience(exp.id)} className="h-8 w-8 text-destructive hover:text-destructive">
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label>Position / Job Title</Label>
+                    <Input value={exp.position} onChange={(e) => updateExperience(exp.id, "position", e.target.value)} className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Company</Label>
+                    <Input value={exp.company} onChange={(e) => updateExperience(exp.id, "company", e.target.value)} className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Start Date</Label>
+                    <Input value={exp.startDate} onChange={(e) => updateExperience(exp.id, "startDate", e.target.value)} placeholder="e.g. Jan 2021" className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>End Date</Label>
+                    <Input value={exp.endDate} onChange={(e) => updateExperience(exp.id, "endDate", e.target.value)} placeholder="e.g. Dec 2023" disabled={exp.current} className={inputClass} />
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Checkbox
+                    checked={exp.current}
+                    onCheckedChange={(checked) => updateExperience(exp.id, "current", !!checked)}
+                  />
+                  <Label className="text-sm cursor-pointer">I currently work here</Label>
                 </div>
                 <div className="space-y-2">
-                  <Label>Company</Label>
-                  <Input value={exp.company} onChange={(e) => updateExperience(exp.id, "company", e.target.value)} className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>Start Date</Label>
-                  <Input value={exp.startDate} onChange={(e) => updateExperience(exp.id, "startDate", e.target.value)} placeholder="e.g. Jan 2021" className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>End Date</Label>
-                  <Input value={exp.endDate} onChange={(e) => updateExperience(exp.id, "endDate", e.target.value)} placeholder="e.g. Dec 2023" disabled={exp.current} className={inputClass} />
+                  <Label>Description (use bullet points with •)</Label>
+                  <Textarea
+                    value={exp.description}
+                    onChange={(e) => updateExperience(exp.id, "description", e.target.value)}
+                    className={`${inputClass} min-h-[100px]`}
+                    placeholder="• Describe your achievements and responsibilities"
+                  />
                 </div>
               </div>
-              <div className="flex items-center gap-2">
-                <Checkbox
-                  checked={exp.current}
-                  onCheckedChange={(checked) => updateExperience(exp.id, "current", !!checked)}
-                />
-                <Label className="text-sm cursor-pointer">I currently work here</Label>
-              </div>
-              <div className="space-y-2">
-                <Label>Description (use bullet points with •)</Label>
-                <Textarea
-                  value={exp.description}
-                  onChange={(e) => updateExperience(exp.id, "description", e.target.value)}
-                  className={`${inputClass} min-h-[100px]`}
-                  placeholder="• Describe your achievements and responsibilities"
-                />
-              </div>
-            </div>
-          ))}
+            )}
+          />
           {data.experience.length === 0 && (
             <p className="text-sm text-muted-foreground text-center py-4">No experience added yet. Click "Add Experience" to begin.</p>
           )}
