@@ -179,7 +179,7 @@ const Builder = () => {
                     title={templateNames[t]}
                   >
                     <div className="absolute top-0 left-0 origin-top-left pointer-events-none bg-white" style={{ width: 794, height: 1123, transform: `scale(${90 / 794})` }}>
-                      <ResumeRenderer data={resumeData} templateId={t} customization={customization} />
+                  <ResumeRenderer data={resumeData} templateId={t} customization={customization} />
                     </div>
                     {active && (
                       <div className="absolute top-1 right-1 bg-primary text-primary-foreground rounded-full p-0.5 z-10">
@@ -210,7 +210,7 @@ const Builder = () => {
             <div className="flex justify-center">
               <div style={{ width: 794 * zoom, height: "auto" }}>
                 <div style={{ transform: `scale(${zoom})`, transformOrigin: "top left", width: 794 }} className="shadow-lg">
-                  <ResumeRenderer data={resumeData} templateId={selectedTemplate} customization={customization} />
+                  <ResumeRenderer id="resume-preview" data={resumeData} templateId={selectedTemplate} customization={customization} />
                 </div>
               </div>
             </div>

@@ -21,9 +21,10 @@ interface Props {
   templateId: TemplateId;
   customization?: ResumeCustomization;
   className?: string;
+  id?: string;
 }
 
-export const ResumeRenderer = ({ data, templateId, customization, className }: Props) => {
+export const ResumeRenderer = ({ data, templateId, customization, className, id }: Props) => {
   const templates = {
     classic: ClassicTemplate,
     modern: ModernTemplate,
@@ -46,7 +47,7 @@ export const ResumeRenderer = ({ data, templateId, customization, className }: P
   const TemplateComponent = templates[templateId];
 
   return (
-    <div className={className} id="resume-preview">
+    <div className={className} id={id}>
       <TemplateComponent data={data} customization={customization} />
     </div>
   );
