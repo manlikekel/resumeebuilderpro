@@ -483,38 +483,45 @@ export const ResumeEditor = ({ data, onChange }: Props) => {
           </Button>
         </div>
         <div className="space-y-6">
-          {data.certifications.map((cert, index) => (
-            <div key={cert.id} className="relative rounded-lg border border-border bg-card p-4 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-muted-foreground">Certification #{index + 1}</span>
-                <Button variant="ghost" size="icon" onClick={() => removeCertification(cert.id)} className="h-8 w-8 text-destructive hover:text-destructive">
-                  <Trash2 className="h-4 w-4" />
-                </Button>
+          <SortableList
+            items={data.certifications}
+            onReorder={(certifications) => onChange({ ...data, certifications })}
+            renderItem={(cert, index, handle) => (
+              <div className="relative rounded-lg border border-border bg-card p-4 space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    {handle}
+                    <span className="text-sm font-medium text-muted-foreground">Certification #{index + 1}</span>
+                  </div>
+                  <Button variant="ghost" size="icon" onClick={() => removeCertification(cert.id)} className="h-8 w-8 text-destructive hover:text-destructive">
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2 col-span-2">
+                    <Label>Certification Name</Label>
+                    <Input value={cert.name} onChange={(e) => updateCertification(cert.id, "name", e.target.value)} placeholder="e.g. AWS Solutions Architect" className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Issuing Organization</Label>
+                    <Input value={cert.issuer} onChange={(e) => updateCertification(cert.id, "issuer", e.target.value)} placeholder="e.g. Amazon Web Services" className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Date Earned</Label>
+                    <Input value={cert.date} onChange={(e) => updateCertification(cert.id, "date", e.target.value)} placeholder="e.g. 2023" className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Credential ID (optional)</Label>
+                    <Input value={cert.credentialId} onChange={(e) => updateCertification(cert.id, "credentialId", e.target.value)} placeholder="e.g. ABC-12345" className={inputClass} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>URL (optional)</Label>
+                    <Input value={cert.url} onChange={(e) => updateCertification(cert.id, "url", e.target.value)} placeholder="e.g. credential verification link" className={inputClass} />
+                  </div>
+                </div>
               </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2 col-span-2">
-                  <Label>Certification Name</Label>
-                  <Input value={cert.name} onChange={(e) => updateCertification(cert.id, "name", e.target.value)} placeholder="e.g. AWS Solutions Architect" className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>Issuing Organization</Label>
-                  <Input value={cert.issuer} onChange={(e) => updateCertification(cert.id, "issuer", e.target.value)} placeholder="e.g. Amazon Web Services" className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>Date Earned</Label>
-                  <Input value={cert.date} onChange={(e) => updateCertification(cert.id, "date", e.target.value)} placeholder="e.g. 2023" className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>Credential ID (optional)</Label>
-                  <Input value={cert.credentialId} onChange={(e) => updateCertification(cert.id, "credentialId", e.target.value)} placeholder="e.g. ABC-12345" className={inputClass} />
-                </div>
-                <div className="space-y-2">
-                  <Label>URL (optional)</Label>
-                  <Input value={cert.url} onChange={(e) => updateCertification(cert.id, "url", e.target.value)} placeholder="e.g. credential verification link" className={inputClass} />
-                </div>
-              </div>
-            </div>
-          ))}
+            )}
+          />
           {data.certifications.length === 0 && (
             <p className="text-sm text-muted-foreground text-center py-4">No certifications added yet. Click "Add Certification" to begin.</p>
           )}
