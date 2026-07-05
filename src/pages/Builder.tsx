@@ -166,7 +166,10 @@ const Builder = () => {
               </Button>
             </div>
 
+            <ImportResumeButton onImported={setResumeData} />
+
             <AlertDialog>
+
               <AlertDialogTrigger asChild>
                 <Button variant="outline" size="sm" className="gap-2">
                   <RotateCcw className="h-3.5 w-3.5" /> Clear
