@@ -112,3 +112,12 @@
     @apply bg-background text-foreground;
   }
 }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white !important; }
+  .print-area { overflow: visible !important; height: auto !important; padding: 0 !important; background: white !important; box-shadow: none !important; }
+  .print-area .shadow-lg { box-shadow: none !important; transform: none !important; width: 794px !important; }
+  .container { padding: 0 !important; max-width: none !important; }
+  .grid { display: block !important; }
+}
