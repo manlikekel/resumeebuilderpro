@@ -4,13 +4,24 @@ import { ResumeRenderer } from "@/components/resume/ResumeRenderer";
 import { ResumeEditor } from "@/components/resume/ResumeEditor";
 import { CustomizationPanel } from "@/components/resume/CustomizationPanel";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Download, RotateCcw, ZoomIn, ZoomOut, Check, Cloud, CloudOff } from "lucide-react";
+import { ArrowLeft, RotateCcw, ZoomIn, ZoomOut, Check, Cloud, CloudOff } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import html2canvas from "html2canvas";
-import jsPDF from "jspdf";
 import { Separator } from "@/components/ui/separator";
 import { ImportResumeButton } from "@/components/resume/ImportResumeButton";
+import { AIAssistantPanel } from "@/components/resume/AIAssistantPanel";
+import { ResumeLibraryButton } from "@/components/resume/ResumeLibraryButton";
+import { ExportMenu } from "@/components/resume/ExportMenu";
 import { toast } from "sonner";
+import {
+  SavedResume,
+  createResume,
+  getCurrentId,
+  getResume,
+  listResumes,
+  migrateLegacyState,
+  setCurrentId,
+  upsertResume,
+} from "@/lib/resumeLibrary";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -29,134 +40,92 @@ const templates: TemplateId[] = [
   "gradient", "retro", "nordic", "infographic",
 ];
 
-const STORAGE_KEY = "resume-builder-state-v1";
-
-interface StoredState {
-  data: ResumeData;
-  customization: ResumeCustomization;
-  template: TemplateId;
-}
-
-const loadState = (): Partial<StoredState> | null => {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    return JSON.parse(raw);
-  } catch {
-    return null;
+const bootstrap = (): SavedResume => {
+  migrateLegacyState();
+  const currentId = getCurrentId();
+  if (currentId) {
+    const r = getResume(currentId);
+    if (r) return r;
   }
+  const existing = listResumes();
+  if (existing[0]) {
+    setCurrentId(existing[0].id);
+    return existing[0];
+  }
+  return createResume("My Resume");
 };
 
 const Builder = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const initial = loadState();
-  const initialTemplate = (searchParams.get("template") as TemplateId) || initial?.template || "classic";
+
+  const [current] = useState<SavedResume>(() => bootstrap());
+  const [currentId, setCurrentIdState] = useState<string>(current.id);
+  const [name, setName] = useState<string>(current.name);
+  const initialTemplate = (searchParams.get("template") as TemplateId) || current.template || "classic";
 
   const [selectedTemplate, setSelectedTemplate] = useState<TemplateId>(initialTemplate);
-  const [resumeData, setResumeData] = useState<ResumeData>(initial?.data ?? defaultResumeData);
-  const [customization, setCustomization] = useState<ResumeCustomization>(initial?.customization ?? defaultCustomization);
+  const [resumeData, setResumeData] = useState<ResumeData>(current.data);
+  const [customization, setCustomization] = useState<ResumeCustomization>(current.customization);
   const [zoom, setZoom] = useState(0.75);
   const [saveStatus, setSaveStatus] = useState<"saved" | "saving">("saved");
   const firstRender = useRef(true);
 
-  // Auto-save (debounced)
+  // Auto-save into the library entry
   useEffect(() => {
-    if (firstRender.current) {
-      firstRender.current = false;
-      return;
-    }
+    if (firstRender.current) { firstRender.current = false; return; }
     setSaveStatus("saving");
     const t = setTimeout(() => {
-      try {
-        localStorage.setItem(
-          STORAGE_KEY,
-          JSON.stringify({ data: resumeData, customization, template: selectedTemplate }),
-        );
-        setSaveStatus("saved");
-      } catch {
-        setSaveStatus("saved");
-      }
+      upsertResume({ id: currentId, name, data: resumeData, customization, template: selectedTemplate });
+      setSaveStatus("saved");
     }, 500);
     return () => clearTimeout(t);
-  }, [resumeData, customization, selectedTemplate]);
+  }, [resumeData, customization, selectedTemplate, currentId, name]);
+
+  const loadResume = (r: SavedResume) => {
+    setCurrentIdState(r.id);
+    setName(r.name);
+    setResumeData(r.data);
+    setCustomization(r.customization);
+    setSelectedTemplate(r.template);
+    firstRender.current = true;
+    toast.success(`Loaded "${r.name}"`);
+  };
 
   const clearAll = () => {
     setResumeData(defaultResumeData);
     setCustomization(defaultCustomization);
     setSelectedTemplate("classic");
-    localStorage.removeItem(STORAGE_KEY);
     toast.success("Resume cleared");
-  };
-
-  const exportToPDF = async () => {
-    const element = document.getElementById("resume-preview");
-    if (!element) return;
-    toast.loading("Generating PDF...", { id: "pdf" });
-
-    // Temporarily reset zoom for accurate export
-    const inner = element.firstElementChild as HTMLElement | null;
-    const prevTransform = inner?.style.transform;
-    if (inner) inner.style.transform = "none";
-
-    try {
-      const canvas = await html2canvas(element, { scale: 2, backgroundColor: "#ffffff" });
-      const imgData = canvas.toDataURL("image/png");
-
-      const pdf = new jsPDF("portrait", "mm", "a4");
-      const pdfWidth = pdf.internal.pageSize.getWidth();
-      const pdfPageHeight = pdf.internal.pageSize.getHeight();
-      const imgHeight = (canvas.height * pdfWidth) / canvas.width;
-
-      let heightLeft = imgHeight;
-      let position = 0;
-
-      pdf.addImage(imgData, "PNG", 0, position, pdfWidth, imgHeight);
-      heightLeft -= pdfPageHeight;
-
-      while (heightLeft > 0) {
-        position -= pdfPageHeight;
-        pdf.addPage();
-        pdf.addImage(imgData, "PNG", 0, position, pdfWidth, imgHeight);
-        heightLeft -= pdfPageHeight;
-      }
-
-      pdf.save(`${resumeData.personal.name || "Resume"}.pdf`);
-      toast.success("PDF exported", { id: "pdf" });
-    } catch (e) {
-      toast.error("Failed to export PDF", { id: "pdf" });
-    } finally {
-      if (inner) inner.style.transform = prevTransform || "";
-    }
   };
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      {/* Top toolbar */}
-      <div className="border-b border-border bg-card sticky top-0 z-20">
+      <div className="border-b border-border bg-card sticky top-0 z-20 no-print">
         <div className="container mx-auto px-6 py-3 flex flex-wrap gap-4 justify-between items-center">
           <div className="flex items-center gap-3">
             <Button variant="ghost" onClick={() => navigate("/")} className="gap-2">
-              <ArrowLeft className="h-4 w-4" />
-              Back
+              <ArrowLeft className="h-4 w-4" /> Back
             </Button>
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
               {saveStatus === "saved" ? (
-                <>
-                  <Cloud className="h-3.5 w-3.5 text-primary" />
-                  <span>Auto-saved</span>
-                </>
+                <><Cloud className="h-3.5 w-3.5 text-primary" /><span>Auto-saved</span></>
               ) : (
-                <>
-                  <CloudOff className="h-3.5 w-3.5 animate-pulse" />
-                  <span>Saving...</span>
-                </>
+                <><CloudOff className="h-3.5 w-3.5 animate-pulse" /><span>Saving...</span></>
               )}
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <div className="hidden md:flex items-center gap-1 mr-2 border border-border rounded-md p-1">
+          <div className="flex items-center gap-2 flex-wrap">
+            <ResumeLibraryButton
+              currentId={currentId}
+              currentName={name}
+              onLoad={loadResume}
+              onNew={loadResume}
+              onRenameCurrent={setName}
+            />
+
+            <div className="hidden md:flex items-center gap-1 border border-border rounded-md p-1">
               <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => setZoom((z) => Math.max(0.4, +(z - 0.1).toFixed(2)))}>
                 <ZoomOut className="h-3.5 w-3.5" />
               </Button>
@@ -167,9 +136,12 @@ const Builder = () => {
             </div>
 
             <ImportResumeButton onImported={setResumeData} />
+            <AIAssistantPanel
+              data={resumeData}
+              onApplySummary={(summary) => setResumeData({ ...resumeData, personal: { ...resumeData.personal, summary } })}
+            />
 
             <AlertDialog>
-
               <AlertDialogTrigger asChild>
                 <Button variant="outline" size="sm" className="gap-2">
                   <RotateCcw className="h-3.5 w-3.5" /> Clear
@@ -177,26 +149,22 @@ const Builder = () => {
               </AlertDialogTrigger>
               <AlertDialogContent>
                 <AlertDialogHeader>
-                  <AlertDialogTitle>Clear entire resume?</AlertDialogTitle>
+                  <AlertDialogTitle>Clear this resume?</AlertDialogTitle>
                   <AlertDialogDescription>
-                    This will erase all your resume data and reset customization. This cannot be undone.
+                    Erases all data and customization for "{name}". Cannot be undone.
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                   <AlertDialogCancel>Cancel</AlertDialogCancel>
-                  <AlertDialogAction onClick={clearAll}>Clear resume</AlertDialogAction>
+                  <AlertDialogAction onClick={clearAll}>Clear</AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>
             </AlertDialog>
 
-            <Button onClick={exportToPDF} className="gap-2 bg-gradient-primary">
-              <Download className="h-4 w-4" />
-              Export PDF
-            </Button>
+            <ExportMenu data={resumeData} />
           </div>
         </div>
 
-        {/* Template thumbnail strip */}
         <div className="border-t border-border bg-background/50">
           <div className="container mx-auto px-6 py-3 overflow-x-auto">
             <div className="flex gap-3 min-w-min">
@@ -206,27 +174,12 @@ const Builder = () => {
                   <button
                     key={t}
                     onClick={() => setSelectedTemplate(t)}
-                    className={`group relative shrink-0 rounded-md overflow-hidden border-2 transition-all ${
-                      active
-                        ? "border-primary shadow-glow"
-                        : "border-border hover:border-primary/50"
-                    }`}
+                    className={`group relative shrink-0 rounded-md overflow-hidden border-2 transition-all ${active ? "border-primary shadow-glow" : "border-border hover:border-primary/50"}`}
                     style={{ width: 90, height: 120 }}
                     title={templateNames[t]}
                   >
-                    <div
-                      className="absolute top-0 left-0 origin-top-left pointer-events-none bg-white"
-                      style={{
-                        width: 794,
-                        height: 1123,
-                        transform: `scale(${90 / 794})`,
-                      }}
-                    >
-                      <ResumeRenderer
-                        data={resumeData}
-                        templateId={t}
-                        customization={customization}
-                      />
+                    <div className="absolute top-0 left-0 origin-top-left pointer-events-none bg-white" style={{ width: 794, height: 1123, transform: `scale(${90 / 794})` }}>
+                      <ResumeRenderer data={resumeData} templateId={t} customization={customization} />
                     </div>
                     {active && (
                       <div className="absolute top-1 right-1 bg-primary text-primary-foreground rounded-full p-0.5 z-10">
@@ -246,34 +199,18 @@ const Builder = () => {
 
       <div className="container mx-auto p-6 flex-1">
         <div className="grid lg:grid-cols-2 gap-8">
-          <div className="bg-form-section rounded-lg p-6 shadow-card h-[calc(100vh-220px)] overflow-y-auto">
+          <div className="bg-form-section rounded-lg p-6 shadow-card h-[calc(100vh-220px)] overflow-y-auto no-print">
             <h2 className="text-xl font-semibold text-foreground mb-6">Resume Editor</h2>
             <CustomizationPanel customization={customization} onChange={setCustomization} />
             <Separator className="bg-border my-6" />
             <ResumeEditor data={resumeData} onChange={setResumeData} />
           </div>
 
-          <div className="bg-preview-bg rounded-lg p-6 shadow-paper overflow-auto h-[calc(100vh-220px)]">
+          <div className="bg-preview-bg rounded-lg p-6 shadow-paper overflow-auto h-[calc(100vh-220px)] print-area">
             <div className="flex justify-center">
-              <div
-                style={{
-                  width: 794 * zoom,
-                  height: "auto",
-                }}
-              >
-                <div
-                  style={{
-                    transform: `scale(${zoom})`,
-                    transformOrigin: "top left",
-                    width: 794,
-                  }}
-                  className="shadow-lg"
-                >
-                  <ResumeRenderer
-                    data={resumeData}
-                    templateId={selectedTemplate}
-                    customization={customization}
-                  />
+              <div style={{ width: 794 * zoom, height: "auto" }}>
+                <div style={{ transform: `scale(${zoom})`, transformOrigin: "top left", width: 794 }} className="shadow-lg">
+                  <ResumeRenderer data={resumeData} templateId={selectedTemplate} customization={customization} />
                 </div>
               </div>
             </div>
