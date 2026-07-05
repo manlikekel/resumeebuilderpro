@@ -9,7 +9,7 @@ import { saveAs } from "file-saver";
 import { toast } from "sonner";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
-import { getPrintMargin } from "@/lib/printSettings";
+import { getPrintMargins } from "@/lib/printSettings";
 
 interface Props {
   data: ResumeData;
@@ -27,9 +27,9 @@ export const ExportMenu = ({ data }: Props) => {
     // A4 dimensions
     const A4_W_MM = 210;
     const A4_H_MM = 297;
-    const MARGIN_MM = getPrintMargin();
-    const contentW_MM = A4_W_MM - MARGIN_MM * 2;
-    const contentH_MM = A4_H_MM - MARGIN_MM * 2;
+    const { x: MARGIN_X_MM, y: MARGIN_Y_MM } = getPrintMargins();
+    const contentW_MM = A4_W_MM - MARGIN_X_MM * 2;
+    const contentH_MM = A4_H_MM - MARGIN_Y_MM * 2;
 
     // 96 DPI CSS pixel equivalents
     const PX_PER_MM = 96 / 25.4;
@@ -102,7 +102,7 @@ export const ExportMenu = ({ data }: Props) => {
         const imgData = pageCanvas.toDataURL("image/png");
         const sliceHeightMm = sliceHeightPx / pxPerMm;
         if (pageIdx > 0) pdf.addPage();
-        pdf.addImage(imgData, "PNG", MARGIN_MM, MARGIN_MM, contentW_MM, sliceHeightMm, undefined, "FAST");
+        pdf.addImage(imgData, "PNG", MARGIN_X_MM, MARGIN_Y_MM, contentW_MM, sliceHeightMm, undefined, "FAST");
         renderedPx += sliceHeightPx;
         pageIdx += 1;
       }

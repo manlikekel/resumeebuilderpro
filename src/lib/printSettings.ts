@@ -1,18 +1,36 @@
 import { useSyncExternalStore } from "react";
 
-const KEY = "resume-print-margin-mm";
+const KEY_X = "resume-print-margin-x-mm";
+const KEY_Y = "resume-print-margin-y-mm";
+const LEGACY_KEY = "resume-print-margin-mm";
 const DEFAULT = 10;
+const MAX = 30;
 const listeners = new Set<() => void>();
-let value = load();
 
-function load(): number {
-  if (typeof window === "undefined") return DEFAULT;
-  const raw = window.localStorage.getItem(KEY);
-  const n = raw == null ? DEFAULT : Number(raw);
-  return Number.isFinite(n) ? Math.max(0, Math.min(30, n)) : DEFAULT;
+type Margins = { x: number; y: number };
+let value: Margins = load();
+
+function clamp(n: number) {
+  return Math.max(0, Math.min(MAX, Math.round(n)));
 }
 
-function applyStyle(v: number) {
+function readKey(key: string, fallback: number): number {
+  if (typeof window === "undefined") return fallback;
+  const raw = window.localStorage.getItem(key);
+  if (raw == null) return fallback;
+  const n = Number(raw);
+  return Number.isFinite(n) ? clamp(n) : fallback;
+}
+
+function load(): Margins {
+  const legacy = readKey(LEGACY_KEY, DEFAULT);
+  return {
+    x: readKey(KEY_X, legacy),
+    y: readKey(KEY_Y, legacy),
+  };
+}
+
+function applyStyle(v: Margins) {
   if (typeof document === "undefined") return;
   let el = document.getElementById("print-margin-style") as HTMLStyleElement | null;
   if (!el) {
@@ -20,18 +38,24 @@ function applyStyle(v: number) {
     el.id = "print-margin-style";
     document.head.appendChild(el);
   }
-  el.textContent = `@media print { @page { size: A4; margin: ${v}mm; } }`;
+  // @page margin: top right bottom left
+  el.textContent = `@media print { @page { size: A4; margin: ${v.y}mm ${v.x}mm; } }`;
 }
 
-export function getPrintMargin() {
+export function getPrintMargins(): Margins {
   return value;
 }
 
-export function setPrintMargin(v: number) {
-  value = Math.max(0, Math.min(30, Math.round(v)));
-  if (typeof window !== "undefined") {
-    window.localStorage.setItem(KEY, String(value));
-  }
+export function setPrintMarginX(n: number) {
+  value = { ...value, x: clamp(n) };
+  if (typeof window !== "undefined") window.localStorage.setItem(KEY_X, String(value.x));
+  applyStyle(value);
+  listeners.forEach((l) => l());
+}
+
+export function setPrintMarginY(n: number) {
+  value = { ...value, y: clamp(n) };
+  if (typeof window !== "undefined") window.localStorage.setItem(KEY_Y, String(value.y));
   applyStyle(value);
   listeners.forEach((l) => l());
 }
@@ -41,9 +65,9 @@ function subscribe(cb: () => void) {
   return () => listeners.delete(cb);
 }
 
-// Initialize @page style once on module load
 applyStyle(value);
 
-export function usePrintMargin() {
-  return useSyncExternalStore(subscribe, () => value, () => DEFAULT);
+const DEFAULT_VAL: Margins = { x: DEFAULT, y: DEFAULT };
+export function usePrintMargins(): Margins {
+  return useSyncExternalStore(subscribe, () => value, () => DEFAULT_VAL);
 }
