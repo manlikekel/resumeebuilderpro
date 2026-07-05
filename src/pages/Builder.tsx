@@ -9,6 +9,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
 import { Separator } from "@/components/ui/separator";
+import { ImportResumeButton } from "@/components/resume/ImportResumeButton";
 import { toast } from "sonner";
 import {
   AlertDialog,
