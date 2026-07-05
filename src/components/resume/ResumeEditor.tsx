@@ -376,28 +376,33 @@ export const ResumeEditor = ({ data, onChange }: Props) => {
           </Button>
         </div>
         <div className="space-y-3">
-          {data.skills.map((skill) => (
-            <div key={skill.id} className="flex items-center gap-3">
-              <Input
-                value={skill.name}
-                onChange={(e) => updateSkill(skill.id, "name", e.target.value)}
-                placeholder="Skill name"
-                className={`${inputClass} flex-1`}
-              />
-              <select
-                value={skill.level}
-                onChange={(e) => updateSkill(skill.id, "level", parseInt(e.target.value))}
-                className="h-10 rounded-md border border-border bg-form-input px-3 text-sm text-foreground"
-              >
-                {[1, 2, 3, 4, 5].map((l) => (
-                  <option key={l} value={l}>{"★".repeat(l)}{"☆".repeat(5 - l)}</option>
-                ))}
-              </select>
-              <Button variant="ghost" size="icon" onClick={() => removeSkill(skill.id)} className="h-8 w-8 text-destructive hover:text-destructive shrink-0">
-                <Trash2 className="h-4 w-4" />
-              </Button>
-            </div>
-          ))}
+          <SortableList
+            items={data.skills}
+            onReorder={(skills) => onChange({ ...data, skills })}
+            renderItem={(skill, _index, handle) => (
+              <div className="flex items-center gap-2">
+                {handle}
+                <Input
+                  value={skill.name}
+                  onChange={(e) => updateSkill(skill.id, "name", e.target.value)}
+                  placeholder="Skill name"
+                  className={`${inputClass} flex-1`}
+                />
+                <select
+                  value={skill.level}
+                  onChange={(e) => updateSkill(skill.id, "level", parseInt(e.target.value))}
+                  className="h-10 rounded-md border border-border bg-form-input px-3 text-sm text-foreground"
+                >
+                  {[1, 2, 3, 4, 5].map((l) => (
+                    <option key={l} value={l}>{"★".repeat(l)}{"☆".repeat(5 - l)}</option>
+                  ))}
+                </select>
+                <Button variant="ghost" size="icon" onClick={() => removeSkill(skill.id)} className="h-8 w-8 text-destructive hover:text-destructive shrink-0">
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+              </div>
+            )}
+          />
           {data.skills.length === 0 && (
             <p className="text-sm text-muted-foreground text-center py-4">No skills added yet. Click "Add Skill" to begin.</p>
           )}
