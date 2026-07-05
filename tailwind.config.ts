@@ -64,6 +64,7 @@ export default {
       },
       fontFamily: {
         sans: "var(--font-sans)",
+        serif: ["'Instrument Serif'", "Georgia", "serif"],
       },
       backgroundImage: {
         "gradient-primary": "var(--gradient-primary)",
