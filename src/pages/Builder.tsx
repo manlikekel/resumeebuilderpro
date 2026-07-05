@@ -11,6 +11,7 @@ import { ImportResumeButton } from "@/components/resume/ImportResumeButton";
 import { AIAssistantPanel } from "@/components/resume/AIAssistantPanel";
 import { ResumeLibraryButton } from "@/components/resume/ResumeLibraryButton";
 import { ExportMenu } from "@/components/resume/ExportMenu";
+import { PrintMarginControl } from "@/components/resume/PrintMarginControl";
 import { toast } from "sonner";
 import {
   SavedResume,
@@ -161,6 +162,7 @@ const Builder = () => {
               </AlertDialogContent>
             </AlertDialog>
 
+            <PrintMarginControl />
             <ExportMenu data={resumeData} />
           </div>
         </div>
