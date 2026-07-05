@@ -114,8 +114,8 @@
 }
 
 @media print {
-  @page { size: A4; margin: 10mm; }
-  html, body { background: #ffffff !important; }
+  @page { size: A4; margin: 0; }
+  html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
   .no-print { display: none !important; }
   /* Hide everything except the resume itself */
   body * { visibility: hidden !important; }
@@ -125,14 +125,20 @@
     left: 0 !important;
     top: 0 !important;
     width: 210mm !important;
+    height: 297mm !important;
+    overflow: hidden !important;
     transform: none !important;
     box-shadow: none !important;
     background: #ffffff !important;
+    page-break-after: avoid !important;
   }
   #resume-preview > * {
     transform: none !important;
-    width: 100% !important;
+    width: 210mm !important;
+    height: 297mm !important;
     box-shadow: none !important;
+    overflow: hidden !important;
   }
 }
+
 
