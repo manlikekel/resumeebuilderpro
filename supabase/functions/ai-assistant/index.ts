@@ -13,9 +13,9 @@ const reply = (body: unknown, status = 200) =>
 
 // ---- Usage limits (the same block is in both functions, so each can be deployed on its own) ----
 const limit = (name: string, fallback: number) => Number(Deno.env.get(name)) || fallback;
-const HOURLY = limit("AI_HOURLY_LIMIT", 40); // per visitor
-const DAILY = limit("AI_DAILY_LIMIT", 120); // per visitor
-const TOTAL_DAILY = limit("AI_TOTAL_DAILY_LIMIT", 500); // everyone together
+const HOURLY = limit("AI_HOURLY_LIMIT", 10); // per visitor
+const DAILY = limit("AI_DAILY_LIMIT", 20); // per visitor
+const TOTAL_DAILY = limit("AI_TOTAL_DAILY_LIMIT", 40); // everyone together
 const recent = new Map<string, number[]>();
 
 const visitorKey = async (req: Request) => {
@@ -68,7 +68,7 @@ const askAI = async (messages: unknown[], json: boolean): Promise<string> => {
   if (!res.ok) {
     console.error("AI gateway error:", res.status, await res.text());
     if (res.status === 429) throw new Fail("The AI is busy. Please try again in a moment.", 429);
-    if (res.status === 402) throw new Fail("The AI credits have run out for now.", 402);
+    if (res.status === 402) throw new Fail("The AI tools are out of credits for now. Everything else still works, including importing a file.", 402);
     throw new Fail("The AI couldn't answer. Please try again.", 502);
   }
   const data = await res.json();

@@ -127,6 +127,9 @@ const Builder = () => {
   const setData = useCallback((update: (d: ResumeData) => ResumeData, separate?: boolean) => set((d) => ({ ...d, data: update(d.data) }), separate), [set]);
   const setLetters = useCallback((update: (l: CoverLetter[]) => CoverLetter[], separate?: boolean) => set((d) => ({ ...d, letters: update(d.letters) }), separate), [set]);
 
+  const { importing, notice, dismissNotice, openImport, retryWithAi, importInput } = useResumeImport((data) =>
+    setData((d) => ({ ...data, personal: { ...data.personal, photo: data.personal.photo ?? d.personal.photo } }), true));
+
   const show = (r: SavedResume) => {
     saved.current = { id: r.id, name: r.name, doc: docOf(r) };
     // Same object references as `saved`, so opening a resume doesn't count as a change
@@ -137,7 +140,7 @@ const Builder = () => {
     setStatus("saved");
   };
 
-  const openResume = (r: SavedResume) => { flush(); show(r); setTab("content"); };
+  const openResume = (r: SavedResume) => { flush(); dismissNotice(); show(r); setTab("content"); };
 
   const saveCopy = (label: string, data: ResumeData) => {
     const copy = addResume({ name: `${name} - ${label}`, data, customization: doc.customization, template: doc.template, letters: [] });
@@ -154,9 +157,6 @@ const Builder = () => {
     set((d) => ({ ...d, data: emptyResumeData, customization: { ...d.customization, order: undefined, hidden: undefined } }), true);
     toast.success("Resume cleared", { action: { label: "Undo", onClick: undo } });
   };
-
-  const { importing, openImport, importInput } = useResumeImport((data) =>
-    setData((d) => ({ ...data, personal: { ...data.personal, photo: data.personal.photo ?? d.personal.photo } }), true));
 
   const deferred = useDeferredValue(doc);
   const empty = isEmptyResume(doc.data);
@@ -226,6 +226,17 @@ const Builder = () => {
           <main className={`flex-1 min-h-0 overflow-y-auto p-3 sm:p-4 ${tab === "preview" ? "hidden lg:block" : ""}`}>
             {shown === "content" ? (
               <>
+                {notice && (
+                  <div className="rounded-lg bg-accent p-5 mb-4" role="status">
+                    <p className="font-semibold">{notice.kind === "check" ? "Check your import" : "That file couldn't be read here"}</p>
+                    <p className="text-sm mt-1">{notice.message}</p>
+                    <div className="flex flex-wrap items-center gap-2 mt-4">
+                      <Button size="sm" onClick={dismissNotice}>{notice.kind === "check" ? "Looks right" : "Close"}</Button>
+                      <Button size="sm" variant="outline" onClick={retryWithAi} disabled={importing}>{importing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4 text-primary" />} Try with AI instead</Button>
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-3">The file was read on your device. Trying with AI sends the whole file to an AI service.</p>
+                  </div>
+                )}
                 {empty && (
                   <div className="rounded-lg bg-accent p-5 mb-4">
                     <p className="text-lg font-semibold tracking-tight">Start your resume</p>
@@ -237,7 +248,7 @@ const Builder = () => {
                     <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-sm font-semibold">
                       {examples.map((ex) => <button key={ex.id} type="button" onClick={() => loadExample(ex)} className="underline underline-offset-4 decoration-primary/40 hover:decoration-primary">{ex.label}</button>)}
                     </div>
-                    <p className="text-xs text-muted-foreground mt-4">Importing sends the whole file to an AI service to read it.</p>
+                    <p className="text-xs text-muted-foreground mt-4">Your file is read on this device and isn't uploaded.</p>
                   </div>
                 )}
                 <ResumeEditor key={id} data={doc.data} onChange={setData} />

@@ -220,10 +220,11 @@ export const renderPdf = async (p: Paged, title: string): Promise<PdfResult> => 
     const key = `${known}-${style}`.replace(/ /g, "");
     if (!registered.has(key)) {
       pdf.addFileToVFS(`${key}.ttf`, await fetchFont(fontUrl(known, style)!));
-      pdf.addFont(`${key}.ttf`, known.replace(/ /g, ""), style);
+      // The style goes in the font name, so software reading the PDF can tell bold text apart
+      pdf.addFont(`${key}.ttf`, key, "normal");
       registered.add(key);
     }
-    pdf.setFont(known.replace(/ /g, ""), style);
+    pdf.setFont(key, "normal");
   };
 
   const text = async (node: Text, cs: CSSStyleDeclaration, opacity: number) => {

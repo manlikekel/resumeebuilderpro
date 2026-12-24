@@ -20,7 +20,7 @@ const FEATURES = [
   ["Room for licences and ratings", "Engineers, nurses, drivers and pilots can list licence numbers, ratings and expiry dates in a section of their own."],
   ["The sections you need", "Add your own, such as national service or volunteering, and move them into the order that suits you. Choose A4 or US Letter."],
   ["Cover letters kept alongside", "Write or draft a letter for each application. It stays with the resume it belongs to."],
-  ["Import what you already have", "Bring in a PDF or Word file and carry on from there, rather than typing everything again."],
+  ["Import what you already have", "Bring in a PDF or Word file and carry on from there. It's read on your own device, not uploaded."],
 ] as const;
 
 const Mark = ({ className = "" }: { className?: string }) => <span className={`text-xl font-bold tracking-tight ${className}`}>Resumé</span>;
@@ -116,7 +116,7 @@ const Index = () => {
           <div className="mx-auto max-w-[1240px] px-5 sm:px-8 py-16 sm:py-20 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div>
               <h2 className="text-3xl font-semibold tracking-[-0.02em]">Your resumes stay in your browser</h2>
-              <p className="mt-3 max-w-[62ch] leading-relaxed text-muted-foreground">There's no account to make, and you can download a backup to keep or move to another device. If you choose to import a file or use the AI tools, that text is sent to an AI service to do the work.</p>
+              <p className="mt-3 max-w-[62ch] leading-relaxed text-muted-foreground">There's no account to make, and you can download a backup to keep or move to another device. Files you import are read on your device too. If you choose to use an AI tool, the text it needs is sent to an AI service.</p>
             </div>
             <Button size="lg" className="h-12 px-7 text-base font-semibold shrink-0" onClick={() => navigate("/builder")}>Open the builder</Button>
           </div>
