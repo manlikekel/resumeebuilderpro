@@ -1,4 +1,9 @@
-import { ResumeData, ResumeCustomization, TemplateId, defaultResumeData, defaultCustomization } from "@/types/resume";
+import {
+  CoverLetter, ResumeCustomization, ResumeData, TemplateId,
+  defaultCustomization, emptyResumeData, isTemplateId,
+} from "@/types/resume";
+import { newId } from "@/lib/id";
+import { normalizeResume } from "@/lib/normalizeResume";
 
 export interface SavedResume {
   id: string;
@@ -7,99 +12,101 @@ export interface SavedResume {
   data: ResumeData;
   customization: ResumeCustomization;
   template: TemplateId;
+  letters: CoverLetter[];
 }
+
+export type ResumeContent = Omit<SavedResume, "updatedAt">;
 
 const LIBRARY_KEY = "resume-library-v1";
 const CURRENT_KEY = "resume-current-id-v1";
+const LEGACY_KEY = "resume-builder-state-v1";
 
-const rid = () => Math.random().toString(36).slice(2, 10);
+const read = (key: string): string | null => {
+  try { return localStorage.getItem(key); } catch { return null; }
+};
+
+const clean = (r: Partial<SavedResume>): SavedResume => ({
+  id: r.id || newId(),
+  name: r.name || "Untitled Resume",
+  updatedAt: r.updatedAt || Date.now(),
+  data: normalizeResume(r.data),
+  customization: { ...defaultCustomization, ...r.customization },
+  template: isTemplateId(r.template) ? r.template : "classic",
+  letters: Array.isArray(r.letters) ? r.letters : [],
+});
 
 export const listResumes = (): SavedResume[] => {
   try {
-    const raw = localStorage.getItem(LIBRARY_KEY);
-    if (!raw) return [];
-    const arr = JSON.parse(raw) as SavedResume[];
-    return Array.isArray(arr) ? arr.sort((a, b) => b.updatedAt - a.updatedAt) : [];
+    const arr = JSON.parse(read(LIBRARY_KEY) || "[]");
+    return Array.isArray(arr) ? arr.map(clean).sort((a, b) => b.updatedAt - a.updatedAt) : [];
   } catch { return []; }
 };
 
-const writeAll = (arr: SavedResume[]) => {
-  localStorage.setItem(LIBRARY_KEY, JSON.stringify(arr));
+/** Returns false when the browser refuses the write (storage full or blocked). */
+const writeAll = (arr: SavedResume[]): boolean => {
+  try {
+    localStorage.setItem(LIBRARY_KEY, JSON.stringify(arr));
+    return true;
+  } catch { return false; }
 };
 
-export const getCurrentId = (): string | null => localStorage.getItem(CURRENT_KEY);
-export const setCurrentId = (id: string) => localStorage.setItem(CURRENT_KEY, id);
+export const getCurrentId = (): string | null => read(CURRENT_KEY);
+export const setCurrentId = (id: string) => {
+  try { localStorage.setItem(CURRENT_KEY, id); } catch { /* storage blocked: nothing to remember */ }
+};
 
-export const getResume = (id: string): SavedResume | undefined =>
-  listResumes().find((r) => r.id === id);
+export const getResume = (id: string): SavedResume | undefined => listResumes().find((r) => r.id === id);
 
-export const upsertResume = (r: Omit<SavedResume, "updatedAt"> & { updatedAt?: number }): SavedResume => {
-  const all = listResumes();
-  const idx = all.findIndex((x) => x.id === r.id);
-  const merged: SavedResume = { ...r, updatedAt: Date.now() };
-  if (idx >= 0) all[idx] = merged; else all.unshift(merged);
-  writeAll(all);
-  return merged;
+export const saveResume = (r: ResumeContent): boolean => {
+  const saved = { ...r, updatedAt: Date.now() };
+  return writeAll([saved, ...listResumes().filter((x) => x.id !== r.id)]);
+};
+
+/** Adds a resume without opening it. Returns null if it could not be stored. */
+export const addResume = (r: Partial<SavedResume> & { name: string }): SavedResume | null => {
+  const created = clean({ ...r, id: newId(), updatedAt: Date.now() });
+  return writeAll([created, ...listResumes()]) ? created : null;
 };
 
 export const createResume = (name: string): SavedResume => {
-  const r: SavedResume = {
-    id: rid(),
-    name: name || "Untitled Resume",
-    updatedAt: Date.now(),
-    data: defaultResumeData,
-    customization: defaultCustomization,
-    template: "classic",
-  };
-  const all = listResumes();
-  all.unshift(r);
-  writeAll(all);
+  const r = clean({ name, data: emptyResumeData });
+  writeAll([r, ...listResumes()]);
   setCurrentId(r.id);
   return r;
 };
 
 export const duplicateResume = (id: string): SavedResume | null => {
   const src = getResume(id);
-  if (!src) return null;
-  const copy: SavedResume = { ...src, id: rid(), name: `${src.name} (Copy)`, updatedAt: Date.now() };
+  return src ? addResume({ ...src, name: `${src.name} (Copy)` }) : null;
+};
+
+export const renameResume = (id: string, name: string): boolean =>
+  writeAll(listResumes().map((r) => (r.id === id ? { ...r, name, updatedAt: Date.now() } : r)));
+
+export const deleteResume = (id: string): boolean => {
+  const ok = writeAll(listResumes().filter((r) => r.id !== id));
+  if (ok && getCurrentId() === id) {
+    try { localStorage.removeItem(CURRENT_KEY); } catch { /* ignore */ }
+  }
+  return ok;
+};
+
+/** Opens the last used resume, the newest one, or a blank one. */
+export const openInitialResume = (): SavedResume => {
   const all = listResumes();
-  all.unshift(copy);
-  writeAll(all);
-  return copy;
-};
-
-export const renameResume = (id: string, name: string) => {
-  const all = listResumes();
-  const idx = all.findIndex((x) => x.id === id);
-  if (idx < 0) return;
-  all[idx] = { ...all[idx], name, updatedAt: Date.now() };
-  writeAll(all);
-};
-
-export const deleteResume = (id: string) => {
-  const all = listResumes().filter((x) => x.id !== id);
-  writeAll(all);
-  if (getCurrentId() === id) localStorage.removeItem(CURRENT_KEY);
-};
-
-// One-time migration from the old single-resume state key
-export const migrateLegacyState = (): SavedResume | null => {
-  try {
-    const legacy = localStorage.getItem("resume-builder-state-v1");
-    if (!legacy) return null;
-    const existing = listResumes();
-    if (existing.length > 0) return null;
-    const parsed = JSON.parse(legacy);
-    const r: SavedResume = {
-      id: rid(),
-      name: parsed?.data?.personal?.name ? `${parsed.data.personal.name}'s Resume` : "My Resume",
-      updatedAt: Date.now(),
-      data: parsed.data ?? defaultResumeData,
-      customization: parsed.customization ?? defaultCustomization,
-      template: parsed.template ?? "classic",
-    };
-    writeAll([r]);
-    setCurrentId(r.id);
-    return r;
-  } catch { return null; }
+  if (!all.length) {
+    try {
+      const legacy = JSON.parse(read(LEGACY_KEY) || "null");
+      if (legacy?.data) {
+        const r = clean({ ...legacy, id: undefined, name: legacy.data?.personal?.name ? `${legacy.data.personal.name}'s Resume` : "My Resume" });
+        writeAll([r]);
+        setCurrentId(r.id);
+        return r;
+      }
+    } catch { /* unreadable legacy data: start fresh */ }
+    return createResume("My Resume");
+  }
+  const r = all.find((x) => x.id === getCurrentId()) ?? all[0];
+  setCurrentId(r.id);
+  return r;
 };

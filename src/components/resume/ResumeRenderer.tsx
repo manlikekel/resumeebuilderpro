@@ -15,6 +15,7 @@ import { GradientTemplate } from "./templates/GradientTemplate";
 import { RetroTemplate } from "./templates/RetroTemplate";
 import { NordicTemplate } from "./templates/NordicTemplate";
 import { InfographicTemplate } from "./templates/InfographicTemplate";
+import { resolveFont } from "@/lib/resumeFonts";
 
 interface Props {
   data: ResumeData;
@@ -24,31 +25,36 @@ interface Props {
   id?: string;
 }
 
+const templates = {
+  classic: ClassicTemplate,
+  modern: ModernTemplate,
+  creative: CreativeTemplate,
+  minimal: MinimalTemplate,
+  executive: ExecutiveTemplate,
+  professional: ProfessionalTemplate,
+  elegant: ElegantTemplate,
+  tech: TechTemplate,
+  bold: BoldTemplate,
+  compact: CompactTemplate,
+  artistic: ArtisticTemplate,
+  academic: AcademicTemplate,
+  gradient: GradientTemplate,
+  retro: RetroTemplate,
+  nordic: NordicTemplate,
+  infographic: InfographicTemplate,
+};
+
 export const ResumeRenderer = ({ data, templateId, customization, className, id }: Props) => {
-  const templates = {
-    classic: ClassicTemplate,
-    modern: ModernTemplate,
-    creative: CreativeTemplate,
-    minimal: MinimalTemplate,
-    executive: ExecutiveTemplate,
-    professional: ProfessionalTemplate,
-    elegant: ElegantTemplate,
-    tech: TechTemplate,
-    bold: BoldTemplate,
-    compact: CompactTemplate,
-    artistic: ArtisticTemplate,
-    academic: AcademicTemplate,
-    gradient: GradientTemplate,
-    retro: RetroTemplate,
-    nordic: NordicTemplate,
-    infographic: InfographicTemplate,
+  const TemplateComponent = templates[templateId] ?? ClassicTemplate;
+  const style = customization && {
+    ...customization,
+    headingFont: resolveFont(customization.headingFont),
+    bodyFont: resolveFont(customization.bodyFont),
   };
 
-  const TemplateComponent = templates[templateId];
-
   return (
-    <div className={className} id={id}>
-      <TemplateComponent data={data} customization={customization} />
+    <div className={`resume-paper ${className ?? ""}`} id={id}>
+      <TemplateComponent data={data} customization={style} />
     </div>
   );
 };

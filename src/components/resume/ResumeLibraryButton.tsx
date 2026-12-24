@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -18,29 +18,32 @@ interface Props {
   currentId: string | null;
   currentName: string;
   onLoad: (r: SavedResume) => void;
-  onNew: (r: SavedResume) => void;
   onRenameCurrent: (name: string) => void;
+  /** Called before the list is read, so it includes the latest edits */
+  onBeforeOpen: () => void;
+  onDeletedCurrent: () => void;
 }
 
-export const ResumeLibraryButton = ({ currentId, currentName, onLoad, onNew, onRenameCurrent }: Props) => {
+export const ResumeLibraryButton = ({ currentId, currentName, onLoad, onRenameCurrent, onBeforeOpen, onDeletedCurrent }: Props) => {
   const [open, setOpen] = useState(false);
   const [resumes, setResumes] = useState<SavedResume[]>([]);
   const [newName, setNewName] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editValue, setEditValue] = useState("");
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const refresh = () => setResumes(listResumes());
 
-  useEffect(() => {
-    if (open) refresh();
-  }, [open]);
+  const toggle = (next: boolean) => {
+    if (next) { onBeforeOpen(); refresh(); }
+    setOpen(next);
+  };
 
   const handleNew = () => {
     const r = createResume(newName.trim() || "Untitled Resume");
     setNewName("");
-    onNew(r);
+    onLoad(r);
     setOpen(false);
-    toast.success("New resume created");
   };
 
   const handleLoad = (r: SavedResume) => {
@@ -51,14 +54,16 @@ export const ResumeLibraryButton = ({ currentId, currentName, onLoad, onNew, onR
 
   const handleDuplicate = (id: string) => {
     const copy = duplicateResume(id);
-    if (copy) { refresh(); toast.success("Duplicated"); }
+    if (copy) { refresh(); toast.success("Copy created"); }
+    else toast.error("There isn't enough browser storage for another copy.");
   };
 
   const handleDelete = (id: string) => {
-    if (!confirm("Delete this resume? This cannot be undone.")) return;
-    deleteResume(id);
+    if (!deleteResume(id)) return void toast.error("Couldn't delete it. Please try again.");
+    setDeletingId(null);
+    if (id === currentId) onDeletedCurrent();
     refresh();
-    toast.success("Deleted");
+    toast.success("Resume deleted");
   };
 
   const startRename = (r: SavedResume) => { setEditingId(r.id); setEditValue(r.name); };
@@ -70,17 +75,17 @@ export const ResumeLibraryButton = ({ currentId, currentName, onLoad, onNew, onR
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={toggle}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-2 max-w-[200px]">
+        <Button variant="outline" size="sm" className="gap-2 min-w-0 max-w-[130px] sm:max-w-[200px]">
           <FolderOpen className="h-3.5 w-3.5 shrink-0" />
           <span className="truncate">{currentName || "My Resumes"}</span>
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-xl">
         <DialogHeader>
-          <DialogTitle>My Resumes</DialogTitle>
-          <DialogDescription>Store multiple versions locally in this browser. Duplicate to A/B test formats or tailor for each role.</DialogDescription>
+          <DialogTitle>My resumes</DialogTitle>
+          <DialogDescription>Saved in this browser on this device only. Clearing your browser data deletes them.</DialogDescription>
         </DialogHeader>
 
         <div className="flex gap-2 items-center">
@@ -121,11 +126,18 @@ export const ResumeLibraryButton = ({ currentId, currentName, onLoad, onNew, onR
                     </>
                   )}
                 </div>
-                <Button variant="ghost" size="icon" onClick={() => startRename(r)} className="h-8 w-8"><Pencil className="h-3.5 w-3.5" /></Button>
-                <Button variant="ghost" size="icon" onClick={() => handleDuplicate(r.id)} className="h-8 w-8"><Copy className="h-3.5 w-3.5" /></Button>
-                <Button variant="ghost" size="icon" onClick={() => handleDelete(r.id)} className="h-8 w-8 text-destructive hover:text-destructive"><Trash2 className="h-3.5 w-3.5" /></Button>
-                {!active && (
-                  <Button size="sm" onClick={() => handleLoad(r)}>Open</Button>
+                {deletingId === r.id ? (
+                  <>
+                    <Button variant="destructive" size="sm" onClick={() => handleDelete(r.id)}>Delete for good</Button>
+                    <Button variant="ghost" size="sm" onClick={() => setDeletingId(null)}>Keep</Button>
+                  </>
+                ) : (
+                  <>
+                    <Button variant="ghost" size="icon" aria-label={`Rename ${r.name}`} onClick={() => startRename(r)} className="h-8 w-8"><Pencil className="h-3.5 w-3.5" /></Button>
+                    <Button variant="ghost" size="icon" aria-label={`Duplicate ${r.name}`} onClick={() => handleDuplicate(r.id)} className="h-8 w-8"><Copy className="h-3.5 w-3.5" /></Button>
+                    <Button variant="ghost" size="icon" aria-label={`Delete ${r.name}`} onClick={() => setDeletingId(r.id)} className="h-8 w-8 text-destructive hover:text-destructive"><Trash2 className="h-3.5 w-3.5" /></Button>
+                    {!active && <Button size="sm" onClick={() => handleLoad(r)}>Open</Button>}
+                  </>
                 )}
               </div>
             );

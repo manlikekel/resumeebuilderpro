@@ -1,73 +1,33 @@
-# Welcome to your Lovable project
+# Resumé, a free resume builder
 
-## Project info
+Fill in your details once, switch between 16 templates, and download a PDF with real, selectable text.
+Resumes are saved in the browser. There are no accounts.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
-
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Run it
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm install
+npm run dev     # local preview
+npm test        # unit tests
+npm run build
 ```
 
-**Edit a file directly in GitHub**
+## How it fits together
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+- `src/pages/Builder.tsx`: the builder, saving, and undo
+- `src/components/resume/templates/`: the 16 templates, with shared helpers in `shared.tsx`
+- `src/lib/paginate.ts`: splits a resume into A4 pages. The preview, print and PDF all use it.
+- `src/lib/pdf.ts`: draws those pages as a text-based PDF
+- `src/assets/fonts/`: the bundled fonts, so every device gives the same result
+- `supabase/functions/`: the AI features (import, writing, tailoring), through Lovable's AI gateway
 
-**Use GitHub Codespaces**
+## AI usage limits
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+`supabase/migrations/20261224160000_ai_usage_limits.sql` must be applied for the full limits to work.
+Until then the functions use a looser in-memory limit. Change the defaults with these function secrets:
 
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+| Secret | Default | Applies to |
+| --- | --- | --- |
+| `AI_HOURLY_LIMIT` | 40 | each visitor |
+| `AI_DAILY_LIMIT` | 120 | each visitor |
+| `AI_TOTAL_DAILY_LIMIT` | 500 | everyone together |

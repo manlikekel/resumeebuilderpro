@@ -1,5 +1,6 @@
 import { ResumeData, ResumeCustomization } from "@/types/resume";
-import { User, Briefcase, GraduationCap, Wrench, FolderGit, Award, Users } from "lucide-react";
+import { User, Briefcase, GraduationCap, Wrench, FolderGit, Award, BadgeCheck, Languages, Users } from "lucide-react";
+import { Bullets, certItems, dateRange, join, languageLine, licenceItems } from "./shared";
 
 interface Props {
   data: ResumeData;
@@ -7,11 +8,11 @@ interface Props {
 }
 
 export const AcademicTemplate = ({ data, customization }: Props) => {
-  const { personal, experience, education, skills, projects, certifications, references } = data;
+  const { personal, experience, education, skills, projects, certifications, references, licences, languages } = data;
   const tc = customization?.textColor || "#222";
   const bg = customization?.backgroundColor || "#fff";
-  const hf = customization?.headingFont || "'Times New Roman', 'Georgia', serif";
-  const bf = customization?.bodyFont || "'Times New Roman', 'Georgia', serif";
+  const hf = customization?.headingFont || "'Resume Tinos', serif";
+  const bf = customization?.bodyFont || "'Resume Tinos', serif";
   const borderColor = customization?.primaryColor || "#222";
 
   return (
@@ -25,6 +26,7 @@ export const AcademicTemplate = ({ data, customization }: Props) => {
           {personal.phone && <span>• {personal.phone}</span>}
           {personal.location && <span>• {personal.location}</span>}
           {personal.website && <span>• {personal.website}</span>}
+          {personal.linkedin && <span>• {personal.linkedin}</span>}
         </div>
       </div>
       <div style={{ height: "2px", backgroundColor: borderColor, marginBottom: "16px" }} />
@@ -32,9 +34,9 @@ export const AcademicTemplate = ({ data, customization }: Props) => {
       {personal.summary && (
         <div style={{ marginBottom: "18px" }}>
           <h2 style={{ fontFamily: hf, fontSize: "15px", fontWeight: "700", textTransform: "uppercase", marginBottom: "6px", display: "flex", alignItems: "center", gap: "6px" }}>
-            <User size={15} strokeWidth={2.5} /> Research Interests
+            <User size={15} strokeWidth={2.5} /> Profile
           </h2>
-          <p style={{ fontSize: "13px", lineHeight: "1.7", color: customization?.textColor ? tc : "#444" }}>{personal.summary}</p>
+          <Bullets text={personal.summary} style={{ fontSize: "13px", lineHeight: "1.7", color: customization?.textColor ? tc : "#444" }} />
         </div>
       )}
       {education.length > 0 && (
@@ -48,9 +50,9 @@ export const AcademicTemplate = ({ data, customization }: Props) => {
               <div>
                 <p style={{ fontSize: "14px", fontWeight: "700" }}>{edu.degree}{edu.field ? ` in ${edu.field}` : ""}</p>
                 <p style={{ fontSize: "13px", fontStyle: "italic", color: customization?.textColor ? tc : "#555" }}>{edu.school}</p>
-                {edu.gpa && <p style={{ fontSize: "12px", color: customization?.textColor ? tc : "#777" }}>GPA: {edu.gpa}</p>}
+                {edu.gpa && <p style={{ fontSize: "12px", color: customization?.textColor ? tc : "#666" }}>GPA: {edu.gpa}</p>}
               </div>
-              <span style={{ fontSize: "12px", color: customization?.textColor ? tc : "#888" }}>{edu.startDate} — {edu.endDate}</span>
+              <span style={{ fontSize: "12px", color: customization?.textColor ? tc : "#6b6b6b" }}>{dateRange(edu)}</span>
             </div>
           ))}
         </div>
@@ -68,9 +70,9 @@ export const AcademicTemplate = ({ data, customization }: Props) => {
                   <p style={{ fontSize: "14px", fontWeight: "700" }}>{exp.position}</p>
                   <p style={{ fontSize: "13px", fontStyle: "italic", color: customization?.textColor ? tc : "#555" }}>{exp.company}</p>
                 </div>
-                <span style={{ fontSize: "12px", color: customization?.textColor ? tc : "#888" }}>{exp.startDate} — {exp.current ? "Present" : exp.endDate}</span>
+                <span style={{ fontSize: "12px", color: customization?.textColor ? tc : "#6b6b6b" }}>{dateRange(exp)}</span>
               </div>
-              {exp.description && <p style={{ fontSize: "13px", lineHeight: "1.6", color: customization?.textColor ? tc : "#444", whiteSpace: "pre-line", marginTop: "4px" }}>{exp.description}</p>}
+              {exp.description && <Bullets text={exp.description} style={{ fontSize: "13px", lineHeight: "1.6", color: customization?.textColor ? tc : "#444", marginTop: "4px" }} />}
             </div>
           ))}
         </div>
@@ -83,7 +85,8 @@ export const AcademicTemplate = ({ data, customization }: Props) => {
           <div style={{ height: "1px", backgroundColor: `${borderColor}60`, marginBottom: "8px" }} />
           {projects.map((p) => (
             <div key={p.id} style={{ marginBottom: "8px" }}>
-              <p style={{ fontSize: "13px" }}><strong>{p.name}</strong> — {p.description}</p>
+              <p style={{ fontSize: "13px" }}><strong>{p.name}</strong>{p.description ? ` — ${p.description}` : ""}</p>
+              {p.technologies && <p style={{ fontSize: "12px", color: customization?.textColor ? tc : "#555" }}>{p.technologies}</p>}
               {p.url && <p style={{ fontSize: "12px", color: customization?.textColor ? tc : "#555", fontStyle: "italic" }}>{p.url}</p>}
             </div>
           ))}
@@ -98,21 +101,51 @@ export const AcademicTemplate = ({ data, customization }: Props) => {
           <p style={{ fontSize: "13px", lineHeight: "1.6", color: customization?.textColor ? tc : "#444" }}>{skills.map((s) => s.name).join(" • ")}</p>
         </div>
       )}
-      {certifications.length > 0 && (
+      {licences.length > 0 && (
         <div style={{ marginBottom: "18px" }}>
           <h2 style={{ fontFamily: hf, fontSize: "15px", fontWeight: "700", textTransform: "uppercase", marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
-            <Award size={15} strokeWidth={2.5} /> Certifications & Licenses
+            <BadgeCheck size={15} strokeWidth={2.5} /> Licences &amp; Ratings
           </h2>
           <div style={{ height: "1px", backgroundColor: `${borderColor}60`, marginBottom: "8px" }} />
-          {certifications.map((cert) => (
+          {licenceItems(licences).map((cert) => (
             <div key={cert.id} style={{ marginBottom: "8px", display: "flex", justifyContent: "space-between" }}>
               <div>
                 <p style={{ fontSize: "14px", fontWeight: "700" }}>{cert.name}</p>
                 <p style={{ fontSize: "13px", fontStyle: "italic", color: customization?.textColor ? tc : "#555" }}>{cert.issuer}</p>
+                {cert.credentialId && <p style={{ fontSize: "13px", fontStyle: "italic", color: customization?.textColor ? tc : "#555" }}>No. {cert.credentialId}</p>}
+                {cert.detail && <p style={{ fontSize: "13px", fontStyle: "italic", color: customization?.textColor ? tc : "#555" }}>{cert.detail}</p>}
               </div>
-              <span style={{ fontSize: "12px", color: customization?.textColor ? tc : "#888" }}>{cert.date}</span>
+              <span style={{ fontSize: "12px", color: customization?.textColor ? tc : "#6b6b6b" }}>{cert.date}</span>
             </div>
           ))}
+        </div>
+      )}
+      {certifications.length > 0 && (
+        <div style={{ marginBottom: "18px" }}>
+          <h2 style={{ fontFamily: hf, fontSize: "15px", fontWeight: "700", textTransform: "uppercase", marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <Award size={15} strokeWidth={2.5} /> Certifications
+          </h2>
+          <div style={{ height: "1px", backgroundColor: `${borderColor}60`, marginBottom: "8px" }} />
+          {certItems(certifications).map((cert) => (
+            <div key={cert.id} style={{ marginBottom: "8px", display: "flex", justifyContent: "space-between" }}>
+              <div>
+                <p style={{ fontSize: "14px", fontWeight: "700" }}>{cert.name}</p>
+                <p style={{ fontSize: "13px", fontStyle: "italic", color: customization?.textColor ? tc : "#555" }}>{cert.issuer}</p>
+                {cert.credentialId && <p style={{ fontSize: "13px", fontStyle: "italic", color: customization?.textColor ? tc : "#555" }}>No. {cert.credentialId}</p>}
+                {cert.detail && <p style={{ fontSize: "13px", fontStyle: "italic", color: customization?.textColor ? tc : "#555" }}>{cert.detail}</p>}
+              </div>
+              <span style={{ fontSize: "12px", color: customization?.textColor ? tc : "#6b6b6b" }}>{cert.date}</span>
+            </div>
+          ))}
+        </div>
+      )}
+      {languages.length > 0 && (
+        <div style={{ marginBottom: "18px" }}>
+          <h2 style={{ fontFamily: hf, fontSize: "15px", fontWeight: "700", textTransform: "uppercase", marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <Languages size={15} strokeWidth={2.5} /> Languages
+          </h2>
+          <div style={{ height: "1px", backgroundColor: `${borderColor}60`, marginBottom: "8px" }} />
+          <p style={{ fontSize: "13px", fontStyle: "italic", color: customization?.textColor ? tc : "#555" }}>{languageLine(languages)}</p>
         </div>
       )}
       {references.length > 0 && (
@@ -125,8 +158,8 @@ export const AcademicTemplate = ({ data, customization }: Props) => {
             {references.map((ref) => (
               <div key={ref.id}>
                 <p style={{ fontSize: "13px", fontWeight: "700" }}>{ref.name}</p>
-                <p style={{ fontSize: "13px", color: customization?.textColor ? tc : "#555" }}>{ref.title}{ref.company ? `, ${ref.company}` : ""}</p>
-                {ref.relationship && <p style={{ fontSize: "12px", color: customization?.textColor ? tc : "#777", fontStyle: "italic" }}>{ref.relationship}</p>}
+                <p style={{ fontSize: "13px", color: customization?.textColor ? tc : "#555" }}>{join([ref.title, ref.company], ", ")}</p>
+                {ref.relationship && <p style={{ fontSize: "12px", color: customization?.textColor ? tc : "#666", fontStyle: "italic" }}>{ref.relationship}</p>}
                 {ref.email && <p style={{ fontSize: "12px", color: customization?.textColor ? tc : "#666" }}>{ref.email}</p>}
                 {ref.phone && <p style={{ fontSize: "12px", color: customization?.textColor ? tc : "#666" }}>{ref.phone}</p>}
               </div>

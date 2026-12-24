@@ -1,8 +1,9 @@
 import { useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
-import { templateNames, templateDescriptions, TemplateId, defaultResumeData } from "@/types/resume";
+import { templateNames, templateDescriptions, TemplateId, sampleResumeData } from "@/types/resume";
+import { TemplateThumb } from "@/components/resume/TemplateThumb";
 import { ResumeRenderer } from "@/components/resume/ResumeRenderer";
-import { ArrowRight, Sparkles, Download, Palette, Wand2, ShieldCheck, Star } from "lucide-react";
+import { ArrowRight, Sparkles, Download, Palette, Wand2, ShieldCheck } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 type Category = "All" | "Modern" | "Classic" | "Creative" | "Minimal";
@@ -65,16 +66,16 @@ const Index = () => {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border/60 bg-card/40 text-xs text-muted-foreground mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-              16 premium templates · auto-saved · export in one click
+              16 templates · saves as you type · PDF, Word and print
             </div>
 
-            <h1 className="font-serif text-6xl md:text-7xl leading-[1.02] tracking-tight text-foreground mb-6">
-              A résumé that gets<br />
+            <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl leading-[1.02] tracking-tight text-foreground mb-6">
+              A résumé that gets<br className="hidden sm:block" />{" "}
               <span className="italic text-primary">read</span>, not skimmed.
             </h1>
 
             <p className="text-lg text-muted-foreground max-w-lg mb-10 leading-relaxed">
-              Editorial-quality templates crafted by designers. Type your story once, switch styles instantly, export a pixel-perfect PDF whenever you're ready.
+              Type your details once, switch between 16 designs, and download a PDF that people and hiring software can both read.
             </p>
 
             <div className="flex flex-wrap items-center gap-4">
@@ -86,43 +87,26 @@ const Index = () => {
               </a>
             </div>
 
-            <div className="flex items-center gap-6 mt-12 pt-8 border-t border-border/40">
-              <div className="flex -space-x-2">
-                {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className={`w-8 h-8 rounded-full border-2 border-background bg-gradient-to-br ${
-                    i === 1 ? "from-orange-400 to-red-500" :
-                    i === 2 ? "from-blue-400 to-indigo-600" :
-                    i === 3 ? "from-emerald-400 to-teal-600" :
-                    "from-purple-400 to-pink-500"
-                  }`} />
-                ))}
-              </div>
-              <div>
-                <div className="flex items-center gap-1 mb-0.5">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-3.5 w-3.5 fill-primary text-primary" />
-                  ))}
-                </div>
-                <p className="text-xs text-muted-foreground">Loved by 12,000+ job seekers</p>
-              </div>
-            </div>
+            <p className="mt-12 pt-6 border-t border-border/40 text-sm text-muted-foreground">
+              Free, with no account and no watermark. Your resumes are saved in your own browser.
+            </p>
           </div>
 
           {/* Floating template stack */}
           <div className="relative h-[560px] hidden lg:block">
             <div className="absolute top-4 right-16 w-[280px] shadow-2xl rounded-lg overflow-hidden rotate-6 origin-bottom-left ring-1 ring-border/40" style={{ height: 396 }}>
               <div style={{ transform: "scale(0.353)", transformOrigin: "top left", width: 794, height: 1123, background: "#fff" }}>
-                <ResumeRenderer data={defaultResumeData} templateId="executive" />
+                <ResumeRenderer data={sampleResumeData} templateId="executive" />
               </div>
             </div>
             <div className="absolute top-20 right-4 w-[280px] shadow-2xl rounded-lg overflow-hidden -rotate-3 ring-1 ring-border/40" style={{ height: 396 }}>
               <div style={{ transform: "scale(0.353)", transformOrigin: "top left", width: 794, height: 1123, background: "#fff" }}>
-                <ResumeRenderer data={defaultResumeData} templateId="modern" />
+                <ResumeRenderer data={sampleResumeData} templateId="modern" />
               </div>
             </div>
             <div className="absolute top-32 right-40 w-[280px] shadow-2xl rounded-lg overflow-hidden rotate-2 ring-1 ring-border/40" style={{ height: 396 }}>
               <div style={{ transform: "scale(0.353)", transformOrigin: "top left", width: 794, height: 1123, background: "#fff" }}>
-                <ResumeRenderer data={defaultResumeData} templateId="creative" />
+                <ResumeRenderer data={sampleResumeData} templateId="creative" />
               </div>
             </div>
           </div>
@@ -135,7 +119,7 @@ const Index = () => {
           {[
             { icon: Wand2, title: "Switch styles instantly", copy: "Type your info once, try all 16 templates without re-entering a thing." },
             { icon: Palette, title: "Colors & fonts, your call", copy: "Tune every accent, heading, and body font to match your personal brand." },
-            { icon: Download, title: "Pixel-perfect PDF", copy: "Multi-page A4 export at readable 12–14pt. Recruiter and ATS friendly." },
+            { icon: Download, title: "PDFs with real text", copy: "Text in your PDF can be selected and searched, so applicant tracking systems can read it." },
           ].map(({ icon: Icon, title, copy }) => (
             <div key={title} className="flex gap-4">
               <div className="shrink-0 w-11 h-11 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
@@ -183,19 +167,8 @@ const Index = () => {
               key={templateId}
               className="group relative rounded-xl overflow-hidden border border-border/60 bg-card hover:border-primary/50 transition-all duration-300"
             >
-              <div className="relative overflow-hidden bg-white" style={{ height: 340 }}>
-                <div
-                  style={{
-                    transform: "scale(0.35)",
-                    transformOrigin: "top left",
-                    width: 794,
-                    height: 1123,
-                    pointerEvents: "none",
-                  }}
-                  className="transition-transform duration-500 group-hover:scale-[0.37]"
-                >
-                  <ResumeRenderer data={defaultResumeData} templateId={templateId} />
-                </div>
+              <div className="relative">
+                <TemplateThumb data={sampleResumeData} templateId={templateId} ratio="210 / 200" />
                 <div className="absolute top-3 left-3 px-2 py-1 rounded-md bg-background/90 backdrop-blur text-[10px] font-medium uppercase tracking-wider text-muted-foreground border border-border/60">
                   {CATEGORY_LABEL[templateId]}
                 </div>
@@ -226,14 +199,14 @@ const Index = () => {
         <div className="container mx-auto px-6 py-20">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3">Three steps</p>
-            <h2 className="font-serif text-4xl md:text-5xl tracking-tight">From blank page to hired.</h2>
+            <h2 className="font-serif text-4xl md:text-5xl tracking-tight">From blank page to ready to send.</h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 relative">
             {[
-              { n: "01", title: "Fill in your story", copy: "Personal info, experience, education, projects, certifications, references. Auto-saved as you type." },
-              { n: "02", title: "Style it your way", copy: "Try any of 16 designs. Change accent color, heading font, body font — the preview updates live." },
-              { n: "03", title: "Export & apply", copy: "One click for a crisp, multi-page A4 PDF that reads well on any screen and any printer." },
+              { n: "01", title: "Fill in your story", copy: "Experience, education, licences, skills, languages and more. Or import a resume you already have." },
+              { n: "02", title: "Style it your way", copy: "Try any of 16 designs. Change the colours and fonts, and see the real pages as you go." },
+              { n: "03", title: "Export & apply", copy: "Tailor a copy to each job, add a cover letter, then download it as PDF or Word." },
             ].map((s) => (
               <div key={s.n} className="relative p-8 rounded-xl bg-background border border-border/60">
                 <div className="font-serif text-5xl italic text-primary/40 mb-4">{s.n}</div>
@@ -252,7 +225,7 @@ const Index = () => {
           Your next role deserves a résumé that earns the interview.
         </h2>
         <p className="text-muted-foreground max-w-lg mx-auto mb-8">
-          Free to use. No account required. Your data stays on your device.
+          No account needed. Your resumes stay in your browser. If you choose to import a file or use the AI tools, that text is sent to an AI service to do the work.
         </p>
         <Button onClick={() => navigate("/builder")} size="lg" className="bg-gradient-primary gap-2 h-12 px-8">
           Build my résumé <ArrowRight className="h-4 w-4" />

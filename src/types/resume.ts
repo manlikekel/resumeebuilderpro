@@ -71,17 +71,37 @@ export const defaultCustomization: ResumeCustomization = {
 };
 
 export const fontOptions = [
-  { label: 'Default', value: '' },
-  { label: 'Georgia', value: "'Georgia', serif" },
-  { label: 'Times New Roman', value: "'Times New Roman', serif" },
-  { label: 'Garamond', value: "'Garamond', serif" },
-  { label: 'Helvetica', value: "'Helvetica Neue', 'Helvetica', sans-serif" },
-  { label: 'Arial', value: "'Arial', sans-serif" },
-  { label: 'Verdana', value: "'Verdana', sans-serif" },
-  { label: 'Trebuchet MS', value: "'Trebuchet MS', sans-serif" },
-  { label: 'Courier New', value: "'Courier New', monospace" },
-  { label: 'Consolas', value: "'Consolas', monospace" },
+  { label: 'Template default', value: '' },
+  { label: 'Arial style (Arimo)', value: "'Resume Arimo', sans-serif" },
+  { label: 'Inter', value: "'Resume Inter', sans-serif" },
+  { label: 'Source Sans', value: "'Resume Source Sans', sans-serif" },
+  { label: 'Times style (Tinos)', value: "'Resume Tinos', serif" },
+  { label: 'Georgia style (Gelasio)', value: "'Resume Gelasio', serif" },
+  { label: 'Garamond', value: "'Resume EB Garamond', serif" },
+  { label: 'Courier style (Cousine)', value: "'Resume Cousine', monospace" },
 ];
+
+export interface Licence {
+  id: string;
+  name: string;
+  authority: string;
+  number: string;
+  ratings: string;
+  expiry: string;
+}
+
+export interface Language {
+  id: string;
+  name: string;
+  level: string;
+}
+
+export interface CoverLetter {
+  id: string;
+  title: string;
+  body: string;
+  updatedAt: number;
+}
 
 export interface Reference {
   id: string;
@@ -101,6 +121,8 @@ export interface ResumeData {
   projects: Project[];
   certifications: Certification[];
   references: Reference[];
+  licences: Licence[];
+  languages: Language[];
 }
 
 export type TemplateId = 'classic' | 'modern' | 'creative' | 'minimal' | 'executive' | 'professional' | 'elegant' | 'tech' | 'bold' | 'compact' | 'artistic' | 'academic' | 'gradient' | 'retro' | 'nordic' | 'infographic';
@@ -143,7 +165,7 @@ export const templateDescriptions: Record<TemplateId, string> = {
   infographic: 'Visual timeline with skill indicators',
 };
 
-export const defaultResumeData: ResumeData = {
+const defaultResumeData: ResumeData = {
   personal: {
     name: "Alex Johnson",
     title: "Senior Software Engineer",
@@ -222,4 +244,31 @@ export const defaultResumeData: ResumeData = {
     },
   ],
   references: [],
+  licences: [],
+  languages: [],
 };
+
+export const emptyResumeData: ResumeData = {
+  personal: { name: "", title: "", email: "", phone: "", location: "", website: "", linkedin: "", summary: "" },
+  experience: [],
+  education: [],
+  skills: [],
+  projects: [],
+  certifications: [],
+  references: [],
+  licences: [],
+  languages: [],
+};
+
+/** Clearly fake example, only ever shown in thumbnails or when the user asks for it. */
+export const sampleResumeData = defaultResumeData;
+
+export const templateIds = Object.keys(templateNames) as TemplateId[];
+
+export const isTemplateId = (v: unknown): v is TemplateId =>
+  typeof v === "string" && Object.prototype.hasOwnProperty.call(templateNames, v);
+
+export const isEmptyResume = (d: ResumeData): boolean =>
+  !Object.values(d.personal).some(Boolean) &&
+  ![d.experience, d.education, d.skills, d.projects, d.certifications, d.references, d.licences, d.languages].some((a) => a.length);
+

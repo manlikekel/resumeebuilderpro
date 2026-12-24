@@ -3,8 +3,8 @@ import { useSyncExternalStore } from "react";
 const KEY_X = "resume-print-margin-x-mm";
 const KEY_Y = "resume-print-margin-y-mm";
 const LEGACY_KEY = "resume-print-margin-mm";
-const DEFAULT = 10;
-const MAX = 30;
+const DEFAULT = 0;
+const MAX = 25;
 const listeners = new Set<() => void>();
 
 type Margins = { x: number; y: number };
@@ -30,33 +30,19 @@ function load(): Margins {
   };
 }
 
-function applyStyle(v: Margins) {
-  if (typeof document === "undefined") return;
-  let el = document.getElementById("print-margin-style") as HTMLStyleElement | null;
-  if (!el) {
-    el = document.createElement("style");
-    el.id = "print-margin-style";
-    document.head.appendChild(el);
-  }
-  // @page margin: top right bottom left
-  el.textContent = `@media print { @page { size: A4; margin: ${v.y}mm ${v.x}mm; } }`;
-}
-
 export function getPrintMargins(): Margins {
   return value;
 }
 
 export function setPrintMarginX(n: number) {
   value = { ...value, x: clamp(n) };
-  if (typeof window !== "undefined") window.localStorage.setItem(KEY_X, String(value.x));
-  applyStyle(value);
+  try { window.localStorage.setItem(KEY_X, String(value.x)); } catch { /* keep it for this session only */ }
   listeners.forEach((l) => l());
 }
 
 export function setPrintMarginY(n: number) {
   value = { ...value, y: clamp(n) };
-  if (typeof window !== "undefined") window.localStorage.setItem(KEY_Y, String(value.y));
-  applyStyle(value);
+  try { window.localStorage.setItem(KEY_Y, String(value.y)); } catch { /* keep it for this session only */ }
   listeners.forEach((l) => l());
 }
 
@@ -65,7 +51,6 @@ function subscribe(cb: () => void) {
   return () => listeners.delete(cb);
 }
 
-applyStyle(value);
 
 const DEFAULT_VAL: Margins = { x: DEFAULT, y: DEFAULT };
 export function usePrintMargins(): Margins {

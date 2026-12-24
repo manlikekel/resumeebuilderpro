@@ -1,5 +1,6 @@
 import { ResumeData, ResumeCustomization } from "@/types/resume";
-import { Briefcase, GraduationCap, Wrench, FolderGit, Award, Users } from "lucide-react";
+import { Briefcase, GraduationCap, Wrench, FolderGit, Award, BadgeCheck, Languages, Users } from "lucide-react";
+import { Bullets, certItems, dateRange, join, languageLine, licenceItems } from "./shared";
 
 interface Props {
   data: ResumeData;
@@ -7,12 +8,12 @@ interface Props {
 }
 
 export const GradientTemplate = ({ data, customization }: Props) => {
-  const { personal, experience, education, skills, projects, certifications, references } = data;
+  const { personal, experience, education, skills, projects, certifications, references, licences, languages } = data;
   const pc = customization?.primaryColor || "#667eea";
   const tc = customization?.textColor || "#333";
   const bg = customization?.backgroundColor || "#fff";
-  const hf = customization?.headingFont || "'Segoe UI', 'Roboto', sans-serif";
-  const bf = customization?.bodyFont || "'Segoe UI', 'Roboto', sans-serif";
+  const hf = customization?.headingFont || "'Resume Source Sans', sans-serif";
+  const bf = customization?.bodyFont || "'Resume Source Sans', sans-serif";
   const gradient = customization?.primaryColor ? `linear-gradient(135deg, ${pc} 0%, ${pc}cc 100%)` : "linear-gradient(135deg, #667eea 0%, #764ba2 100%)";
 
   return (
@@ -30,12 +31,13 @@ export const GradientTemplate = ({ data, customization }: Props) => {
           {personal.phone && <span>{personal.phone}</span>}
           {personal.location && <span>{personal.location}</span>}
           {personal.website && <span>{personal.website}</span>}
+          {personal.linkedin && <span>{personal.linkedin}</span>}
         </div>
       </div>
       <div style={{ padding: "28px 50px" }}>
         {personal.summary && (
           <div style={{ marginBottom: "22px" }}>
-            <p style={{ fontSize: "13px", lineHeight: "1.7", color: customization?.textColor ? tc : "#555" }}>{personal.summary}</p>
+            <Bullets text={personal.summary} style={{ fontSize: "13px", lineHeight: "1.7", color: customization?.textColor ? tc : "#555" }} />
           </div>
         )}
         {experience.length > 0 && (
@@ -48,10 +50,10 @@ export const GradientTemplate = ({ data, customization }: Props) => {
                 <div style={{ position: "absolute", left: 0, top: "4px", width: "6px", height: "6px", borderRadius: "50%", background: gradient }} />
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
                   <p style={{ fontSize: "14px", fontWeight: "600", color: tc }}>{exp.position}</p>
-                  <span style={{ fontSize: "12px", color: customization?.textColor ? tc : "#999" }}>{exp.startDate} — {exp.current ? "Present" : exp.endDate}</span>
+                  <span style={{ fontSize: "12px", color: customization?.textColor ? tc : "#737373" }}>{dateRange(exp)}</span>
                 </div>
                 <p style={{ fontSize: "13px", color: pc, marginBottom: "4px" }}>{exp.company}</p>
-                {exp.description && <p style={{ fontSize: "13px", lineHeight: "1.6", color: customization?.textColor ? tc : "#555", whiteSpace: "pre-line" }}>{exp.description}</p>}
+                {exp.description && <Bullets text={exp.description} style={{ fontSize: "13px", lineHeight: "1.6", color: customization?.textColor ? tc : "#555" }} />}
               </div>
             ))}
           </div>
@@ -66,8 +68,8 @@ export const GradientTemplate = ({ data, customization }: Props) => {
                 {education.map((edu) => (
                   <div key={edu.id} style={{ marginBottom: "10px" }}>
                     <p style={{ fontSize: "13px", fontWeight: "600", color: tc }}>{edu.school}</p>
-                    <p style={{ fontSize: "12px", color: customization?.textColor ? tc : "#555" }}>{edu.degree}{edu.field ? ` in ${edu.field}` : ""}</p>
-                    <p style={{ fontSize: "12px", color: customization?.textColor ? tc : "#999" }}>{edu.startDate} — {edu.endDate}</p>
+                    <p style={{ fontSize: "12px", color: customization?.textColor ? tc : "#555" }}>{edu.degree}{edu.field ? ` in ${edu.field}` : ""}{edu.gpa ? ` • GPA ${edu.gpa}` : ""}</p>
+                    <p style={{ fontSize: "12px", color: customization?.textColor ? tc : "#737373" }}>{dateRange(edu)}</p>
                   </div>
                 ))}
               </div>
@@ -80,7 +82,9 @@ export const GradientTemplate = ({ data, customization }: Props) => {
                 {projects.map((p) => (
                   <div key={p.id} style={{ marginBottom: "10px" }}>
                     <p style={{ fontSize: "13px", fontWeight: "600", color: tc }}>{p.name}</p>
-                    <p style={{ fontSize: "12px", color: customization?.textColor ? tc : "#555", lineHeight: "1.5" }}>{p.description}</p>
+                    {p.description && <Bullets text={p.description} style={{ fontSize: "12px", color: customization?.textColor ? tc : "#555", lineHeight: "1.5" }} />}
+                    {p.technologies && <p style={{ fontSize: "12px", color: customization?.textColor ? tc : "#555", lineHeight: "1.5", fontStyle: "italic" }}>{p.technologies}</p>}
+                    {p.url && <p style={{ fontSize: "12px", color: customization?.textColor ? tc : "#555", lineHeight: "1.5" }}>{p.url}</p>}
                   </div>
                 ))}
               </div>
@@ -102,17 +106,42 @@ export const GradientTemplate = ({ data, customization }: Props) => {
                 ))}
               </div>
             )}
+            {licences.length > 0 && (
+              <div style={{ marginTop: "18px" }}>
+                <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+                  <BadgeCheck size={14} strokeWidth={2.5} /> Licences &amp; Ratings
+                </h2>
+                {licenceItems(licences).map((cert) => (
+                  <div key={cert.id} style={{ marginBottom: "8px" }}>
+                    <p style={{ fontSize: "13px", fontWeight: "600", color: tc }}>{cert.name}</p>
+                    <p style={{ fontSize: "12px", color: pc }}>{join([cert.issuer, cert.date])}</p>
+                    {cert.credentialId && <p style={{ fontSize: "12px", color: pc }}>No. {cert.credentialId}</p>}
+                    {cert.detail && <p style={{ fontSize: "12px", color: pc }}>{cert.detail}</p>}
+                  </div>
+                ))}
+              </div>
+            )}
             {certifications.length > 0 && (
               <div style={{ marginTop: "18px" }}>
                 <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
                   <Award size={14} strokeWidth={2.5} /> Certifications
                 </h2>
-                {certifications.map((cert) => (
+                {certItems(certifications).map((cert) => (
                   <div key={cert.id} style={{ marginBottom: "8px" }}>
                     <p style={{ fontSize: "13px", fontWeight: "600", color: tc }}>{cert.name}</p>
-                    <p style={{ fontSize: "12px", color: pc }}>{cert.issuer} • {cert.date}</p>
+                    <p style={{ fontSize: "12px", color: pc }}>{join([cert.issuer, cert.date])}</p>
+                    {cert.credentialId && <p style={{ fontSize: "12px", color: pc }}>No. {cert.credentialId}</p>}
+                    {cert.detail && <p style={{ fontSize: "12px", color: pc }}>{cert.detail}</p>}
                   </div>
                 ))}
+              </div>
+            )}
+            {languages.length > 0 && (
+              <div style={{ marginTop: "18px" }}>
+                <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "1.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+                  <Languages size={14} strokeWidth={2.5} /> Languages
+                </h2>
+                <p style={{ fontSize: "12px", color: pc }}>{languageLine(languages)}</p>
               </div>
             )}
           </div>
@@ -126,8 +155,10 @@ export const GradientTemplate = ({ data, customization }: Props) => {
               {references.map((ref) => (
                 <div key={ref.id}>
                   <p style={{ fontSize: "13px", fontWeight: "600", color: tc }}>{ref.name}</p>
-                  <p style={{ fontSize: "12px", color: customization?.textColor ? tc : "#555" }}>{ref.title}{ref.company ? `, ${ref.company}` : ""}</p>
+                  <p style={{ fontSize: "12px", color: customization?.textColor ? tc : "#555" }}>{join([ref.title, ref.company], ", ")}</p>
                   {ref.email && <p style={{ fontSize: "12px", color: pc }}>{ref.email}</p>}
+                  {ref.relationship && <p style={{ fontSize: "12px", color: pc }}>{ref.relationship}</p>}
+                  {ref.phone && <p style={{ fontSize: "12px", color: pc }}>{ref.phone}</p>}
                 </div>
               ))}
             </div>

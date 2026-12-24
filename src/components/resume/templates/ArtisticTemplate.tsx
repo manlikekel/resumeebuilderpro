@@ -1,5 +1,6 @@
 import { ResumeData, ResumeCustomization } from "@/types/resume";
-import { User, Briefcase, GraduationCap, Wrench, FolderGit, Award, Users } from "lucide-react";
+import { User, Briefcase, GraduationCap, Wrench, FolderGit, Award, BadgeCheck, Languages, Users } from "lucide-react";
+import { Bullets, ContactIcon, certItems, dateRange, join, languageLine, licenceItems } from "./shared";
 
 interface Props {
   data: ResumeData;
@@ -7,12 +8,12 @@ interface Props {
 }
 
 export const ArtisticTemplate = ({ data, customization }: Props) => {
-  const { personal, experience, education, skills, projects, certifications, references } = data;
+  const { personal, experience, education, skills, projects, certifications, references, licences, languages } = data;
   const pc = customization?.primaryColor || "#6c3483";
   const tc = customization?.textColor || "#333";
   const bg = customization?.backgroundColor || "#fff";
-  const hf = customization?.headingFont || "'Trebuchet MS', 'Gill Sans', sans-serif";
-  const bf = customization?.bodyFont || "'Trebuchet MS', 'Gill Sans', sans-serif";
+  const hf = customization?.headingFont || "'Resume Source Sans', sans-serif";
+  const bf = customization?.bodyFont || "'Resume Source Sans', sans-serif";
   const accentLight = pc + "30";
 
   return (
@@ -22,10 +23,11 @@ export const ArtisticTemplate = ({ data, customization }: Props) => {
         <h1 style={{ fontFamily: hf, fontSize: "20px", fontWeight: "700", textAlign: "center", margin: "0 0 4px" }}>{personal.name || "Your Name"}</h1>
         {personal.title && <p style={{ fontSize: "12px", textAlign: "center", color: `${pc}80` !== pc ? "#d2b4de" : "rgba(255,255,255,0.7)", textTransform: "uppercase", letterSpacing: "1.5px", marginBottom: "20px" }}>{personal.title}</p>}
         <div style={{ fontSize: "12px", lineHeight: "1.8", color: "rgba(255,255,255,0.8)", marginBottom: "20px" }}>
-          {personal.email && <p>✉ {personal.email}</p>}
-          {personal.phone && <p>☎ {personal.phone}</p>}
-          {personal.location && <p>📍 {personal.location}</p>}
-          {personal.website && <p>🌐 {personal.website}</p>}
+          {personal.email && <p><ContactIcon kind="email" />{personal.email}</p>}
+          {personal.phone && <p><ContactIcon kind="phone" />{personal.phone}</p>}
+          {personal.location && <p><ContactIcon kind="location" />{personal.location}</p>}
+          {personal.website && <p><ContactIcon kind="website" />{personal.website}</p>}
+          {personal.linkedin && <p><ContactIcon kind="linkedin" />{personal.linkedin}</p>}
         </div>
         {skills.length > 0 && (
           <div style={{ marginBottom: "20px" }}>
@@ -50,8 +52,24 @@ export const ArtisticTemplate = ({ data, customization }: Props) => {
             {education.map((edu) => (
               <div key={edu.id} style={{ marginBottom: "10px" }}>
                 <p style={{ fontSize: "12px", fontWeight: "600" }}>{edu.school}</p>
-                <p style={{ fontSize: "12px", color: "rgba(255,255,255,0.6)" }}>{edu.degree}{edu.field ? ` in ${edu.field}` : ""}</p>
-                <p style={{ fontSize: "11px", color: "rgba(255,255,255,0.5)" }}>{edu.startDate} — {edu.endDate}</p>
+                <p style={{ fontSize: "12px", color: "rgba(255,255,255,0.6)" }}>{edu.degree}{edu.field ? ` in ${edu.field}` : ""}{edu.gpa ? ` • GPA ${edu.gpa}` : ""}</p>
+                <p style={{ fontSize: "11px", color: "rgba(255,255,255,0.5)" }}>{dateRange(edu)}</p>
+              </div>
+            ))}
+          </div>
+        )}
+        {licences.length > 0 && (
+          <div style={{ marginTop: "20px" }}>
+            <h2 style={{ fontFamily: hf, fontSize: "12px", textTransform: "uppercase", letterSpacing: "2px", marginBottom: "10px", color: "rgba(255,255,255,0.7)", display: "flex", alignItems: "center", gap: "6px" }}>
+              <BadgeCheck size={12} strokeWidth={2.5} /> Licences &amp; Ratings
+            </h2>
+            {licenceItems(licences).map((cert) => (
+              <div key={cert.id} style={{ marginBottom: "8px" }}>
+                <p style={{ fontSize: "12px", fontWeight: "600" }}>{cert.name}</p>
+                <p style={{ fontSize: "11px", color: "rgba(255,255,255,0.6)" }}>{cert.issuer}</p>
+                <p style={{ fontSize: "11px", color: "rgba(255,255,255,0.5)" }}>{cert.date}</p>
+                {cert.credentialId && <p style={{ fontSize: "11px", color: "rgba(255,255,255,0.6)" }}>No. {cert.credentialId}</p>}
+                {cert.detail && <p style={{ fontSize: "11px", color: "rgba(255,255,255,0.6)" }}>{cert.detail}</p>}
               </div>
             ))}
           </div>
@@ -61,13 +79,23 @@ export const ArtisticTemplate = ({ data, customization }: Props) => {
             <h2 style={{ fontFamily: hf, fontSize: "12px", textTransform: "uppercase", letterSpacing: "2px", marginBottom: "10px", color: "rgba(255,255,255,0.7)", display: "flex", alignItems: "center", gap: "6px" }}>
               <Award size={12} strokeWidth={2.5} /> Certifications
             </h2>
-            {certifications.map((cert) => (
+            {certItems(certifications).map((cert) => (
               <div key={cert.id} style={{ marginBottom: "8px" }}>
                 <p style={{ fontSize: "12px", fontWeight: "600" }}>{cert.name}</p>
                 <p style={{ fontSize: "11px", color: "rgba(255,255,255,0.6)" }}>{cert.issuer}</p>
                 <p style={{ fontSize: "11px", color: "rgba(255,255,255,0.5)" }}>{cert.date}</p>
+                {cert.credentialId && <p style={{ fontSize: "11px", color: "rgba(255,255,255,0.6)" }}>No. {cert.credentialId}</p>}
+                {cert.detail && <p style={{ fontSize: "11px", color: "rgba(255,255,255,0.6)" }}>{cert.detail}</p>}
               </div>
             ))}
+          </div>
+        )}
+        {languages.length > 0 && (
+          <div style={{ marginTop: "20px" }}>
+            <h2 style={{ fontFamily: hf, fontSize: "12px", textTransform: "uppercase", letterSpacing: "2px", marginBottom: "10px", color: "rgba(255,255,255,0.7)", display: "flex", alignItems: "center", gap: "6px" }}>
+              <Languages size={12} strokeWidth={2.5} /> Languages
+            </h2>
+            <p style={{ fontSize: "11px", color: "rgba(255,255,255,0.6)" }}>{languageLine(languages)}</p>
           </div>
         )}
       </div>
@@ -77,7 +105,7 @@ export const ArtisticTemplate = ({ data, customization }: Props) => {
             <h2 style={{ fontFamily: hf, fontSize: "14px", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
               <User size={14} strokeWidth={2.5} /> About Me
             </h2>
-            <p style={{ fontSize: "13px", lineHeight: "1.7", color: customization?.textColor ? tc : "#555" }}>{personal.summary}</p>
+            <Bullets text={personal.summary} style={{ fontSize: "13px", lineHeight: "1.7", color: customization?.textColor ? tc : "#555" }} />
           </div>
         )}
         {experience.length > 0 && (
@@ -89,10 +117,10 @@ export const ArtisticTemplate = ({ data, customization }: Props) => {
               <div key={exp.id} style={{ marginBottom: "16px", paddingLeft: "14px", borderLeft: `3px solid ${accentLight}` }}>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
                   <p style={{ fontSize: "14px", fontWeight: "600", color: tc }}>{exp.position}</p>
-                  <span style={{ fontSize: "12px", color: customization?.textColor ? tc : "#999" }}>{exp.startDate} — {exp.current ? "Present" : exp.endDate}</span>
+                  <span style={{ fontSize: "12px", color: customization?.textColor ? tc : "#737373" }}>{dateRange(exp)}</span>
                 </div>
                 <p style={{ fontSize: "13px", color: pc, marginBottom: "4px" }}>{exp.company}</p>
-                {exp.description && <p style={{ fontSize: "13px", lineHeight: "1.6", color: customization?.textColor ? tc : "#555", whiteSpace: "pre-line" }}>{exp.description}</p>}
+                {exp.description && <Bullets text={exp.description} style={{ fontSize: "13px", lineHeight: "1.6", color: customization?.textColor ? tc : "#555" }} />}
               </div>
             ))}
           </div>
@@ -105,7 +133,8 @@ export const ArtisticTemplate = ({ data, customization }: Props) => {
             {projects.map((p) => (
               <div key={p.id} style={{ marginBottom: "12px", padding: "10px", backgroundColor: `${pc}10`, borderRadius: "6px" }}>
                 <p style={{ fontSize: "13px", fontWeight: "600", color: pc }}>{p.name}</p>
-                <p style={{ fontSize: "12px", color: customization?.textColor ? tc : "#555", lineHeight: "1.5" }}>{p.description}</p>
+                {p.description && <Bullets text={p.description} style={{ fontSize: "12px", color: customization?.textColor ? tc : "#555", lineHeight: "1.5" }} />}
+                {p.url && <p style={{ fontSize: "12px", color: customization?.textColor ? tc : "#555", lineHeight: "1.5" }}>{p.url}</p>}
                 {p.technologies && <p style={{ fontSize: "12px", color: pc, marginTop: "2px" }}>{p.technologies}</p>}
               </div>
             ))}
@@ -119,8 +148,10 @@ export const ArtisticTemplate = ({ data, customization }: Props) => {
             {references.map((ref) => (
               <div key={ref.id} style={{ marginBottom: "12px", padding: "10px", backgroundColor: `${pc}10`, borderRadius: "6px" }}>
                 <p style={{ fontSize: "13px", fontWeight: "600", color: pc }}>{ref.name}</p>
-                <p style={{ fontSize: "12px", color: customization?.textColor ? tc : "#555" }}>{ref.title}{ref.company ? `, ${ref.company}` : ""}</p>
+                <p style={{ fontSize: "12px", color: customization?.textColor ? tc : "#555" }}>{join([ref.title, ref.company], ", ")}</p>
                 {ref.email && <p style={{ fontSize: "12px", color: pc }}>{ref.email}</p>}
+                {ref.relationship && <p style={{ fontSize: "12px", color: pc }}>{ref.relationship}</p>}
+                {ref.phone && <p style={{ fontSize: "12px", color: pc }}>{ref.phone}</p>}
               </div>
             ))}
           </div>
