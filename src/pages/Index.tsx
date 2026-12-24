@@ -1,8 +1,9 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { sampleResumeData } from "@/data/examples";
 import { TemplateThumb } from "@/components/resume/TemplateThumb";
-import { TemplateId, newTemplates, sampleResumeData, templateDescriptions, templateIds, templateNames } from "@/types/resume";
+import { TemplateId, newTemplates, templateDescriptions, templateIds, templateNames } from "@/types/resume";
 
 const GROUPS = {
   All: templateIds,
@@ -17,6 +18,7 @@ const FEATURES = [
   ["A PDF that hiring software can read", "The text in your PDF is real text, so applicant tracking systems can read it. The preview shows the exact pages you'll send."],
   ["A version for every job", "Paste a job advert and get suggested wording based only on what you've written. You approve each change, and it's saved as a separate copy."],
   ["Room for licences and ratings", "Engineers, nurses, drivers and pilots can list licence numbers, ratings and expiry dates in a section of their own."],
+  ["The sections you need", "Add your own, such as national service or volunteering, and move them into the order that suits you. Choose A4 or US Letter."],
   ["Cover letters kept alongside", "Write or draft a letter for each application. It stays with the resume it belongs to."],
   ["Import what you already have", "Bring in a PDF or Word file and carry on from there, rather than typing everything again."],
 ] as const;
@@ -30,7 +32,7 @@ const Index = () => {
   const [group, setGroup] = useState<Group>("All");
   const shownName = useDeferredValue(name);
   const heroData = useMemo(
-    () => (shownName.trim() ? { ...sampleResumeData, personal: { ...sampleResumeData.personal, name: shownName, email: "you@example.com", linkedin: "", website: "" } } : sampleResumeData),
+    () => (shownName.trim() ? { ...sampleResumeData, personal: { ...sampleResumeData.personal, name: shownName, email: "you@example.com", linkedin: "" } } : sampleResumeData),
     [shownName],
   );
   const start = (e?: React.FormEvent) => {
@@ -114,7 +116,7 @@ const Index = () => {
           <div className="mx-auto max-w-[1240px] px-5 sm:px-8 py-16 sm:py-20 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div>
               <h2 className="text-3xl font-semibold tracking-[-0.02em]">Your resumes stay in your browser</h2>
-              <p className="mt-3 max-w-[62ch] leading-relaxed text-muted-foreground">There's no account to make. If you choose to import a file or use the AI tools, that text is sent to an AI service to do the work.</p>
+              <p className="mt-3 max-w-[62ch] leading-relaxed text-muted-foreground">There's no account to make, and you can download a backup to keep or move to another device. If you choose to import a file or use the AI tools, that text is sent to an AI service to do the work.</p>
             </div>
             <Button size="lg" className="h-12 px-7 text-base font-semibold shrink-0" onClick={() => navigate("/builder")}>Open the builder</Button>
           </div>

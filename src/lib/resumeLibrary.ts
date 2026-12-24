@@ -25,7 +25,7 @@ const read = (key: string): string | null => {
   try { return localStorage.getItem(key); } catch { return null; }
 };
 
-const clean = (r: Partial<SavedResume>): SavedResume => ({
+export const clean = (r: Partial<SavedResume>): SavedResume => ({
   id: r.id || newId(),
   name: r.name || "Untitled Resume",
   updatedAt: r.updatedAt || Date.now(),
@@ -43,7 +43,7 @@ export const listResumes = (): SavedResume[] => {
 };
 
 /** Returns false when the browser refuses the write (storage full or blocked). */
-const writeAll = (arr: SavedResume[]): boolean => {
+export const writeAll = (arr: SavedResume[]): boolean => {
   try {
     localStorage.setItem(LIBRARY_KEY, JSON.stringify(arr));
     return true;

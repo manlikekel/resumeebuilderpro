@@ -18,7 +18,7 @@ export const AtlasTemplate = ({ data, customization: c }: { data: ResumeData; cu
           <div style={{ width: "56px", height: "4px", backgroundColor: main.accent, marginTop: "16px" }} />
         </div>
         {sections(data, main, ["summary", "experience", "projects", "references"]).map((s) => (
-          <div key={s.key} style={{ marginBottom: "10px" }}><h2 style={h2}>{s.title}</h2><div>{s.body}</div></div>
+          <div key={s.key} data-section={s.key} style={{ marginBottom: "10px" }}><h2 style={h2}>{s.title}</h2><div>{s.body}</div></div>
         ))}
       </div>
       <div style={{ width: "244px", flexShrink: 0, boxSizing: "border-box", backgroundColor: `${main.accent}12`, padding: "52px 28px 40px" }}>
@@ -30,7 +30,7 @@ export const AtlasTemplate = ({ data, customization: c }: { data: ResumeData; cu
           </div>
         )}
         {sections(data, side, ["licences", "skills", "education", "certifications", "languages"], { skillLines: true }).map((s) => (
-          <div key={s.key} style={{ marginBottom: "10px" }}><h2 style={h2}>{s.title}</h2><div>{s.body}</div></div>
+          <div key={s.key} data-section={s.key} style={{ marginBottom: "10px" }}><h2 style={h2}>{s.title}</h2><div>{s.body}</div></div>
         ))}
       </div>
     </div>

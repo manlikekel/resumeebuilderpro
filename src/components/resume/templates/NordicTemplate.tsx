@@ -1,5 +1,5 @@
 import { ResumeData, ResumeCustomization } from "@/types/resume";
-import { Briefcase, GraduationCap, Wrench, FolderGit, Award, BadgeCheck, Languages, Users } from "lucide-react";
+import { Briefcase, GraduationCap, Wrench, FolderGit, Award, BadgeCheck, Languages, ListPlus, Users } from "lucide-react";
 import { Bullets, certItems, dateRange, join, languageLine, licenceItems } from "./shared";
 
 interface Props {
@@ -8,7 +8,7 @@ interface Props {
 }
 
 export const NordicTemplate = ({ data, customization }: Props) => {
-  const { personal, experience, education, skills, projects, certifications, references, licences, languages } = data;
+  const { personal, experience, education, skills, projects, certifications, references, licences, languages, custom } = data;
   const pc = customization?.primaryColor || "#3498db";
   const tc = customization?.textColor || "#2c3e50";
   const bg = customization?.backgroundColor || "#f9fafb";
@@ -36,12 +36,12 @@ export const NordicTemplate = ({ data, customization }: Props) => {
       </div>
 
       {personal.summary && (
-        <div style={{ marginBottom: "28px" }}>
+        <div data-section="summary" style={{ marginBottom: "28px" }}>
           <Bullets text={personal.summary} style={{ fontSize: "13px", lineHeight: "1.8", color: customization?.textColor ? tc : "#5b686a", fontWeight: "300" }} />
         </div>
       )}
       {experience.length > 0 && (
-        <div style={{ marginBottom: "28px" }}>
+        <div data-section="experience" style={{ marginBottom: "28px" }}>
           <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "14px", display: "flex", alignItems: "center", gap: "6px" }}>
             <Briefcase size={13} strokeWidth={2.5} /> Experience
           </h2>
@@ -60,7 +60,7 @@ export const NordicTemplate = ({ data, customization }: Props) => {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px" }}>
         <div>
           {education.length > 0 && (
-            <div style={{ marginBottom: "24px" }}>
+            <div data-section="education" style={{ marginBottom: "24px" }}>
               <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
                 <GraduationCap size={13} strokeWidth={2.5} /> Education
               </h2>
@@ -74,7 +74,7 @@ export const NordicTemplate = ({ data, customization }: Props) => {
             </div>
           )}
           {projects.length > 0 && (
-            <div>
+            <div data-section="projects">
               <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
                 <FolderGit size={13} strokeWidth={2.5} /> Projects
               </h2>
@@ -91,7 +91,7 @@ export const NordicTemplate = ({ data, customization }: Props) => {
         </div>
         <div>
           {skills.length > 0 && (
-            <div>
+            <div data-section="skills">
               <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
                 <Wrench size={13} strokeWidth={2.5} /> Skills
               </h2>
@@ -109,7 +109,7 @@ export const NordicTemplate = ({ data, customization }: Props) => {
           )}
         </div>
         {licences.length > 0 && (
-          <div style={{ marginTop: "24px" }}>
+          <div data-section="licences" style={{ marginTop: "24px" }}>
             <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
               <BadgeCheck size={13} strokeWidth={2.5} /> Licences &amp; Ratings
             </h2>
@@ -124,7 +124,7 @@ export const NordicTemplate = ({ data, customization }: Props) => {
           </div>
         )}
         {certifications.length > 0 && (
-          <div style={{ marginTop: "24px" }}>
+          <div data-section="certifications" style={{ marginTop: "24px" }}>
             <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
               <Award size={13} strokeWidth={2.5} /> Certifications
             </h2>
@@ -139,7 +139,7 @@ export const NordicTemplate = ({ data, customization }: Props) => {
           </div>
         )}
         {languages.length > 0 && (
-          <div style={{ marginTop: "24px" }}>
+          <div data-section="languages" style={{ marginTop: "24px" }}>
             <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
               <Languages size={13} strokeWidth={2.5} /> Languages
             </h2>
@@ -147,8 +147,16 @@ export const NordicTemplate = ({ data, customization }: Props) => {
           </div>
         )}
       </div>
+      {custom.map((s) => (
+        <div key={s.id} data-section={`custom:${s.id}`} style={{ marginTop: "28px" }}>
+          <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <ListPlus size={13} strokeWidth={2.5} /> {s.title}
+          </h2>
+          <Bullets text={s.text} style={{ fontSize: "13px", lineHeight: "1.7", color: customization?.textColor ? tc : "#5b686a", fontWeight: "300" }} />
+        </div>
+      ))}
       {references.length > 0 && (
-        <div style={{ marginTop: "28px" }}>
+        <div data-section="references" style={{ marginTop: "28px" }}>
           <h2 style={{ fontFamily: hf, fontSize: "13px", fontWeight: "600", textTransform: "uppercase", letterSpacing: "3px", color: pc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
             <Users size={13} strokeWidth={2.5} /> References
           </h2>

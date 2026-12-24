@@ -38,7 +38,7 @@ export const CustomizationPanel = ({ customization, onChange }: Props) => {
   };
 
   const reset = () => {
-    onChange({ primaryColor: '', textColor: '', backgroundColor: '', headingFont: '', bodyFont: '' });
+    onChange({ ...customization, primaryColor: '', textColor: '', backgroundColor: '', headingFont: '', bodyFont: '' });
   };
 
   return (

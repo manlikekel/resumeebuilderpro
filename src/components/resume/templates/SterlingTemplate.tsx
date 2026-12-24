@@ -17,7 +17,7 @@ export const SterlingTemplate = ({ data, customization: c }: { data: ResumeData;
         </div>
       </div>
       {sections(data, look, ["summary", "experience", "education", "licences", "certifications", "skills", "projects", "languages", "references"]).map((s) => (
-        <div key={s.key} style={{ marginBottom: "8px" }}>
+        <div key={s.key} data-section={s.key} style={{ marginBottom: "8px" }}>
           <h2 style={{ fontFamily: heading, fontSize: "20px", fontWeight: 400, color: look.accent, lineHeight: 1.3, marginBottom: "6px" }}>{s.title}</h2>
           <div>{s.body}</div>
         </div>

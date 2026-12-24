@@ -1,5 +1,5 @@
 import { ResumeData, ResumeCustomization } from "@/types/resume";
-import { Briefcase, GraduationCap, Wrench, FolderGit, Award, BadgeCheck, Languages, Users } from "lucide-react";
+import { Briefcase, GraduationCap, Wrench, FolderGit, Award, BadgeCheck, Languages, ListPlus, Users } from "lucide-react";
 import { Bullets, ContactIcon, certItems, dateRange, join, languageLine, licenceItems } from "./shared";
 
 interface Props {
@@ -8,7 +8,7 @@ interface Props {
 }
 
 export const InfographicTemplate = ({ data, customization }: Props) => {
-  const { personal, experience, education, skills, projects, certifications, references, licences, languages } = data;
+  const { personal, experience, education, skills, projects, certifications, references, licences, languages, custom } = data;
   const pc = customization?.primaryColor || "#e94560";
   const tc = customization?.textColor || "#333";
   const bg = customization?.backgroundColor || "#fff";
@@ -30,7 +30,7 @@ export const InfographicTemplate = ({ data, customization }: Props) => {
           {personal.linkedin && <p><ContactIcon kind="linkedin" />{personal.linkedin}</p>}
         </div>
         {skills.length > 0 && (
-          <div style={{ marginBottom: "20px" }}>
+          <div data-section="skills" style={{ marginBottom: "20px" }}>
             <h2 style={{ fontFamily: hf, fontSize: "12px", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "4px" }}>
               <Wrench size={12} strokeWidth={2.5} /> Skills
             </h2>
@@ -43,7 +43,7 @@ export const InfographicTemplate = ({ data, customization }: Props) => {
           </div>
         )}
         {education.length > 0 && (
-          <div>
+          <div data-section="education">
             <h2 style={{ fontFamily: hf, fontSize: "12px", textTransform: "uppercase", letterSpacing: "2px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "4px" }}>
               <GraduationCap size={12} strokeWidth={2.5} /> Education
             </h2>
@@ -59,12 +59,12 @@ export const InfographicTemplate = ({ data, customization }: Props) => {
       </div>
       <div style={{ flex: 1, padding: "36px 30px" }}>
         {personal.summary && (
-          <div style={{ marginBottom: "24px", padding: "14px 16px", backgroundColor: `${bg}`, borderRadius: "8px", borderLeft: `4px solid ${pc}` }}>
+          <div data-section="summary" style={{ marginBottom: "24px", padding: "14px 16px", backgroundColor: `${bg}`, borderRadius: "8px", borderLeft: `4px solid ${pc}` }}>
             <Bullets text={personal.summary} style={{ fontSize: "13px", lineHeight: "1.7", color: customization?.textColor ? tc : "#555" }} />
           </div>
         )}
         {experience.length > 0 && (
-          <div style={{ marginBottom: "24px" }}>
+          <div data-section="experience" style={{ marginBottom: "24px" }}>
             <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: tc, marginBottom: "14px", display: "flex", alignItems: "center", gap: "6px" }}>
               <Briefcase size={14} strokeWidth={2.5} /> Experience
             </h2>
@@ -87,7 +87,7 @@ export const InfographicTemplate = ({ data, customization }: Props) => {
           </div>
         )}
         {projects.length > 0 && (
-          <div>
+          <div data-section="projects">
             <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: tc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
               <FolderGit size={14} strokeWidth={2.5} /> Projects
             </h2>
@@ -104,7 +104,7 @@ export const InfographicTemplate = ({ data, customization }: Props) => {
           </div>
         )}
         {licences.length > 0 && (
-          <div style={{ marginTop: "24px" }}>
+          <div data-section="licences" style={{ marginTop: "24px" }}>
             <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: tc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
               <BadgeCheck size={14} strokeWidth={2.5} /> Licences &amp; Ratings
             </h2>
@@ -122,7 +122,7 @@ export const InfographicTemplate = ({ data, customization }: Props) => {
           </div>
         )}
         {certifications.length > 0 && (
-          <div style={{ marginTop: "24px" }}>
+          <div data-section="certifications" style={{ marginTop: "24px" }}>
             <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: tc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
               <Award size={14} strokeWidth={2.5} /> Certifications
             </h2>
@@ -140,15 +140,23 @@ export const InfographicTemplate = ({ data, customization }: Props) => {
           </div>
         )}
         {languages.length > 0 && (
-          <div style={{ marginTop: "24px" }}>
+          <div data-section="languages" style={{ marginTop: "24px" }}>
             <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: tc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
               <Languages size={14} strokeWidth={2.5} /> Languages
             </h2>
             <p style={{ fontSize: "12px", color: pc }}>{languageLine(languages)}</p>
           </div>
         )}
+        {custom.map((s) => (
+          <div key={s.id} data-section={`custom:${s.id}`} style={{ marginTop: "24px" }}>
+            <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: tc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <ListPlus size={14} strokeWidth={2.5} /> {s.title}
+            </h2>
+            <Bullets text={s.text} style={{ fontSize: "12px", lineHeight: "1.6", color: customization?.textColor ? tc : "#666" }} />
+          </div>
+        ))}
         {references.length > 0 && (
-          <div style={{ marginTop: "24px" }}>
+          <div data-section="references" style={{ marginTop: "24px" }}>
             <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2px", color: tc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
               <Users size={14} strokeWidth={2.5} /> References
             </h2>

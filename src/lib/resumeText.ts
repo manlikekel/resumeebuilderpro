@@ -1,9 +1,13 @@
 import { ResumeData } from "@/types/resume";
+import { completeOrder, sortSections } from "@/lib/sections";
 
 // Convert resume data to plain readable text (great for ATS + as AI input)
-export const resumeToPlainText = (d: ResumeData, opts: { forAI?: boolean } = {}): string => {
+export const resumeToPlainText = (d: ResumeData, opts: { forAI?: boolean; order?: string[] } = {}): string => {
   const p = d.personal;
-  const lines: string[] = [];
+  let lines: string[] = [];
+  const header = lines;
+  const parts: { key: string; content: string[] }[] = [];
+  const section = (key: string) => { lines = []; parts.push({ key, content: lines }); };
   if (p.name) lines.push(p.name.toUpperCase());
   if (p.title) lines.push(p.title);
   const contact = [p.email, p.phone, p.location, p.website, p.linkedin].filter(Boolean).join(" | ");
@@ -12,12 +16,14 @@ export const resumeToPlainText = (d: ResumeData, opts: { forAI?: boolean } = {})
   lines.push("");
 
   if (p.summary) {
+    section("summary");
     lines.push("PROFESSIONAL SUMMARY");
     lines.push(p.summary);
     lines.push("");
   }
 
   if (d.experience.length) {
+    section("experience");
     lines.push("PROFESSIONAL EXPERIENCE");
     d.experience.forEach((e) => {
       lines.push(`${e.position}${e.company ? ` — ${e.company}` : ""}`);
@@ -29,6 +35,7 @@ export const resumeToPlainText = (d: ResumeData, opts: { forAI?: boolean } = {})
   }
 
   if (d.education.length) {
+    section("education");
     lines.push("EDUCATION");
     d.education.forEach((e) => {
       lines.push(`${e.degree}${e.field ? `, ${e.field}` : ""}`);
@@ -39,6 +46,7 @@ export const resumeToPlainText = (d: ResumeData, opts: { forAI?: boolean } = {})
   }
 
   if (d.skills.length) {
+    section("skills");
     lines.push("SKILLS");
     const byCat: Record<string, string[]> = {};
     d.skills.forEach((s) => {
@@ -50,6 +58,7 @@ export const resumeToPlainText = (d: ResumeData, opts: { forAI?: boolean } = {})
   }
 
   if (d.projects.length) {
+    section("projects");
     lines.push("PROJECTS");
     d.projects.forEach((p) => {
       lines.push(p.name);
@@ -61,6 +70,7 @@ export const resumeToPlainText = (d: ResumeData, opts: { forAI?: boolean } = {})
   }
 
   if (d.licences.length) {
+    section("licences");
     lines.push("LICENCES & RATINGS");
     d.licences.forEach((l) => {
       lines.push([l.name, l.authority, l.number && !opts.forAI && `No. ${l.number}`, l.expiry && `Valid to ${l.expiry}`].filter(Boolean).join(" — "));
@@ -70,6 +80,7 @@ export const resumeToPlainText = (d: ResumeData, opts: { forAI?: boolean } = {})
   }
 
   if (d.certifications.length) {
+    section("certifications");
     lines.push("CERTIFICATIONS");
     d.certifications.forEach((c) => {
       lines.push(`${c.name}${c.issuer ? ` — ${c.issuer}` : ""}${c.date ? ` (${c.date})` : ""}${c.credentialId && !opts.forAI ? ` — No. ${c.credentialId}` : ""}`);
@@ -78,12 +89,19 @@ export const resumeToPlainText = (d: ResumeData, opts: { forAI?: boolean } = {})
   }
 
   if (d.languages.length) {
+    section("languages");
     lines.push("LANGUAGES");
     lines.push(d.languages.map((l) => (l.level ? `${l.name} (${l.level})` : l.name)).join(", "));
     lines.push("");
   }
 
+  d.custom.forEach((c) => {
+    section(`custom:${c.id}`);
+    lines.push(c.title.toUpperCase(), c.text, "");
+  });
+
   if (d.references.length && !opts.forAI) {
+    section("references");
     lines.push("REFERENCES");
     d.references.forEach((r) => {
       lines.push(`${r.name}${r.title ? `, ${r.title}` : ""}${r.company ? `, ${r.company}` : ""}`);
@@ -93,5 +111,5 @@ export const resumeToPlainText = (d: ResumeData, opts: { forAI?: boolean } = {})
     });
   }
 
-  return lines.join("\n");
+  return [...header, ...sortSections(parts, (x) => x.key, completeOrder(opts.order, d)).flatMap((x) => x.content)].join("\n").trim();
 };

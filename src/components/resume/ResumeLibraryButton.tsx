@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { FolderOpen, Plus, Copy, Trash2, Check, Pencil } from "lucide-react";
+import { DatabaseBackup, FolderOpen, Upload, Plus, Copy, Trash2, Check, Pencil } from "lucide-react";
 import { toast } from "sonner";
+import { makeBackup, restoreBackup } from "@/lib/backup";
 import {
   SavedResume,
   listResumes,
@@ -66,6 +67,25 @@ export const ResumeLibraryButton = ({ currentId, currentName, onLoad, onRenameCu
     toast.success("Resume deleted");
   };
 
+  const backupInput = useRef<HTMLInputElement>(null);
+  const downloadBackup = async () => {
+    const { saveAs } = await import("file-saver");
+    saveAs(new Blob([makeBackup()], { type: "application/json" }), `resume-backup-${new Date().toISOString().slice(0, 10)}.json`);
+    toast.success("Backup downloaded", { description: "It holds all your resumes and cover letters, so keep it somewhere private." });
+  };
+  const restore = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      const { added, same } = restoreBackup(await file.text());
+      refresh();
+      const count = `${added} ${added === 1 ? "resume" : "resumes"} restored`;
+      if (added) toast.success(count, { description: same ? `${same} already here, so left as they were.` : undefined });
+      else toast.info("Everything in that backup is already here");
+    } catch (err) { toast.error((err as Error).message); }
+  };
+
   const startRename = (r: SavedResume) => { setEditingId(r.id); setEditValue(r.name); };
   const commitRename = (id: string) => {
     renameResume(id, editValue.trim() || "Untitled Resume");
@@ -85,7 +105,7 @@ export const ResumeLibraryButton = ({ currentId, currentName, onLoad, onRenameCu
       <DialogContent className="max-w-xl">
         <DialogHeader>
           <DialogTitle>My resumes</DialogTitle>
-          <DialogDescription>Saved in this browser on this device only. Clearing your browser data deletes them.</DialogDescription>
+          <DialogDescription>Saved in this browser only. Clearing your browser data deletes them, so download a backup now and then.</DialogDescription>
         </DialogHeader>
 
         <div className="flex gap-2 items-center">
@@ -144,8 +164,13 @@ export const ResumeLibraryButton = ({ currentId, currentName, onLoad, onRenameCu
           })}
         </div>
 
-        <DialogFooter>
-          <Button variant="outline" onClick={() => setOpen(false)}>Close</Button>
+        <DialogFooter className="gap-2 sm:justify-between sm:space-x-0">
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" size="sm" onClick={downloadBackup}><DatabaseBackup className="h-4 w-4" /> Download backup</Button>
+            <Button variant="outline" size="sm" onClick={() => backupInput.current?.click()}><Upload className="h-4 w-4" /> Restore</Button>
+            <input ref={backupInput} type="file" accept=".json,application/json" onChange={restore} className="hidden" aria-label="Backup file" />
+          </div>
+          <Button variant="ghost" size="sm" onClick={() => setOpen(false)}>Close</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

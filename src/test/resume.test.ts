@@ -1,5 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { emptyResumeData, isEmptyResume, isTemplateId, sampleResumeData } from "@/types/resume";
+import { emptyResumeData, isEmptyResume, isTemplateId } from "@/types/resume";
+import { examples, sampleResumeData } from "@/data/examples";
+import { makeBackup, restoreBackup } from "@/lib/backup";
+import { completeOrder, filledSections, sortSections, visibleData } from "@/lib/sections";
 import { normalizeResume } from "@/lib/normalizeResume";
 import { createResume, deleteResume, duplicateResume, getResume, listResumes, openInitialResume, saveResume } from "@/lib/resumeLibrary";
 import { resumeToPlainText } from "@/lib/resumeText";
@@ -42,7 +45,7 @@ describe("library", () => {
 
   it("moves over the original single resume", () => {
     localStorage.setItem("resume-builder-state-v1", JSON.stringify({ data: sampleResumeData, template: "modern" }));
-    expect(openInitialResume()).toMatchObject({ name: "Alex Johnson's Resume", template: "modern" });
+    expect(openInitialResume()).toMatchObject({ name: "Amina Bello's Resume", template: "modern" });
   });
 
   it("saves, copies and deletes", () => {
@@ -78,11 +81,11 @@ describe("text and edits", () => {
   });
 
   it("tailoring changes wording and order, never drops anything", () => {
-    const out = applyTailoring(d, { summary: "", experience: [{ id: "exp-1", description: "• New" }], skillOrder: ["s8"], gaps: [] });
+    const out = applyTailoring(d, { summary: "", experience: [{ id: "ex1", description: "• New" }], skillOrder: ["Working-Human factors"], gaps: [] });
     expect(out.personal.summary).toBe(d.personal.summary);
     expect(out.experience.map((e) => e.id)).toEqual(d.experience.map((e) => e.id));
     expect(out.experience[0].description).toBe("• New");
-    expect(out.skills[0].id).toBe("s8");
+    expect(out.skills[0].id).toBe("Working-Human factors");
     expect(out.skills).toHaveLength(d.skills.length);
   });
 
@@ -95,5 +98,56 @@ describe("text and edits", () => {
   it("makes safe file names", () => {
     expect(safeFilename('A/B: "C"')).toBe("A B C");
     expect(safeFilename("///")).toBe("Resume");
+  });
+});
+
+describe("sections", () => {
+  const d = examples.find((e) => e.id === "graduate")!.data;
+
+  it("orders the known sections and keeps new ones", () => {
+    expect(sortSections(["a", "b", "c"], (x) => x, ["c", "b", "a"])).toEqual(["c", "b", "a"]);
+    const full = completeOrder(["education", "experience", "references"], d)!;
+    expect(full[0]).toBe("summary");
+    expect(full.indexOf("custom:service")).toBeGreaterThan(full.indexOf("education"));
+    expect(filledSections(d).every((k) => full.includes(k))).toBe(true);
+    expect(filledSections(d)).toContain("custom:service");
+    const t = resumeToPlainText(d, { order: ["custom:service", "education", "experience"] });
+    expect(t.indexOf("NATIONAL SERVICE")).toBeLessThan(t.indexOf("EDUCATION"));
+    expect(t.indexOf("EDUCATION")).toBeLessThan(t.indexOf("PROFESSIONAL EXPERIENCE"));
+  });
+
+  it("hides sections without losing them", () => {
+    const v = visibleData(d, ["education", "summary", "custom:service"]);
+    expect(v.education).toEqual([]);
+    expect(v.personal.summary).toBe("");
+    expect(v.custom).toHaveLength(1);
+    expect(d.education).toHaveLength(1);
+  });
+});
+
+describe("backup", () => {
+  it("restores everything after the browser is cleared, once", () => {
+    const r = createResume("Mine");
+    saveResume({ ...r, data: sampleResumeData, letters: [{ id: "l", title: "Acme", body: "Dear", updatedAt: 1 }] });
+    const file = makeBackup();
+    expect(restoreBackup(file)).toEqual({ added: 0, same: 1 });
+    localStorage.clear();
+    expect(restoreBackup(file)).toEqual({ added: 1, same: 0 });
+    expect(getResume(r.id)).toMatchObject({ name: "Mine", letters: [{ body: "Dear" }], data: { personal: { name: "Amina Bello" } } });
+  });
+
+  it("never replaces newer work with an older backup", () => {
+    const r = createResume("Mine");
+    const file = makeBackup();
+    saveResume({ ...r, data: sampleResumeData });
+    expect(restoreBackup(file).added).toBe(1);
+    expect(getResume(r.id)?.data.personal.name).toBe("Amina Bello");
+    expect(listResumes().map((x) => x.name).sort()).toEqual(["Mine", "Mine (from backup)"]);
+  });
+
+  it("rejects other files", () => {
+    expect(() => restoreBackup("hello")).toThrow("backup");
+    expect(() => restoreBackup("null")).toThrow("backup");
+    expect(() => restoreBackup("{}")).toThrow("backup");
   });
 });

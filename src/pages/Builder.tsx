@@ -3,15 +3,17 @@ import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import {
   AlertTriangle, ArrowLeft, Check, Eraser, Eye, FileUp, Loader2, Mail, MoreHorizontal, Palette,
-  Moon, PencilLine, Redo2, Sparkles, Sun, Undo2, UserRound, ZoomIn, ZoomOut,
+  Moon, PencilLine, Redo2, Sparkles, Sun, Undo2, ZoomIn, ZoomOut,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import {
   CoverLetter, ResumeCustomization, ResumeData, TemplateId,
-  emptyResumeData, isEmptyResume, isTemplateId, sampleResumeData,
+  emptyResumeData, isEmptyResume, isTemplateId,
 } from "@/types/resume";
 import { SavedResume, addResume, createResume, openInitialResume, saveResume, setCurrentId } from "@/lib/resumeLibrary";
+import { Example, examples } from "@/data/examples";
+import { PAPER } from "@/lib/paginate";
 import { enablePrint } from "@/lib/exportResume";
 import { useTheme } from "@/hooks/useTheme";
 import { useHistory } from "@/hooks/useHistory";
@@ -54,7 +56,7 @@ const Builder = () => {
   const [status, setStatus] = useState<SaveStatus>("saved");
   const [tab, setTab] = useState<Tab>("content");
   const [zoom, setZoom] = useState<number | "fit">("fit");
-  const [layout, setLayout] = useState({ pages: 1, scale: 0.75 });
+  const [layout, setLayout] = useState({ pages: 1, scale: 0.75, textScale: 1 });
   const [aiOpen, setAiOpen] = useState(false);
   const [lettersOpen, setLettersOpen] = useState(false);
 
@@ -108,7 +110,7 @@ const Builder = () => {
 
   // Used once, so a refresh doesn't undo a later template change
   useEffect(() => { if (params.has("template") || location.state) setParams({}, { replace: true, state: null }); }, [params, setParams, location.state]);
-  useEffect(() => enablePrint(), []);
+  useEffect(() => enablePrint(() => latest.current.customization), []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -145,8 +147,11 @@ const Builder = () => {
     return true;
   };
 
+  const loadExample = (ex: Example) =>
+    set((d) => ({ ...d, data: ex.data, customization: { ...d.customization, order: undefined, hidden: undefined, ...ex.customization } }), true);
+
   const clear = () => {
-    setData(() => emptyResumeData, true);
+    set((d) => ({ ...d, data: emptyResumeData, customization: { ...d.customization, order: undefined, hidden: undefined } }), true);
     toast.success("Resume cleared", { action: { label: "Undo", onClick: undo } });
   };
 
@@ -196,13 +201,12 @@ const Builder = () => {
               <DropdownMenuItem className="gap-2 lg:hidden" onClick={() => setAiOpen(true)}><Sparkles className="h-4 w-4" /> AI tools</DropdownMenuItem>
               <DropdownMenuItem className="gap-2 lg:hidden" onClick={() => setLettersOpen(true)}><Mail className="h-4 w-4" /> Cover letters</DropdownMenuItem>
               <DropdownMenuSeparator className="lg:hidden" />
-              <DropdownMenuItem className="gap-2" disabled={!empty} onClick={() => setData(() => sampleResumeData, true)}><UserRound className="h-4 w-4" /> Fill with an example</DropdownMenuItem>
               <DropdownMenuItem className="gap-2" disabled={empty} onClick={clear}><Eraser className="h-4 w-4" /> Clear everything</DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem className="gap-2" onClick={toggleTheme}>{dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />} {dark ? "Light mode" : "Dark mode"}</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-          <ExportMenu data={doc.data} />
+          <ExportMenu data={doc.data} customization={doc.customization} />
         </div>
       </header>
 
@@ -228,7 +232,10 @@ const Builder = () => {
                     <p className="text-sm mt-1 mb-4">Bring in one you already have, or fill in the form below.</p>
                     <div className="flex flex-wrap gap-2">
                       <Button size="sm" onClick={openImport} disabled={importing}>{importing ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileUp className="h-4 w-4" />} Import PDF or Word</Button>
-                      <Button size="sm" variant="outline" onClick={() => setData(() => sampleResumeData, true)}>See an example</Button>
+                    </div>
+                    <p className="text-sm mt-4 mb-1.5">Or start from an example and change it to yours:</p>
+                    <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-sm font-semibold">
+                      {examples.map((ex) => <button key={ex.id} type="button" onClick={() => loadExample(ex)} className="underline underline-offset-4 decoration-primary/40 hover:decoration-primary">{ex.label}</button>)}
                     </div>
                     <p className="text-xs text-muted-foreground mt-4">Importing sends the whole file to an AI service to read it.</p>
                   </div>
@@ -237,7 +244,7 @@ const Builder = () => {
               </>
             ) : (
               <DesignPanel
-                data={deferred.data} template={doc.template} customization={doc.customization}
+                data={deferred.data} template={doc.template} customization={doc.customization} layout={layout}
                 onTemplate={(template) => set((d) => (d.template === template ? d : { ...d, template }), true)}
                 onCustomize={(customization) => set((d) => ({ ...d, customization }))}
               />
@@ -247,7 +254,7 @@ const Builder = () => {
 
         <section className={`min-h-0 flex-1 flex-col bg-preview-bg ${tab === "preview" ? "flex" : "hidden lg:flex"}`} aria-label="Preview">
           <div className="shrink-0 flex items-center justify-between px-4 h-[45px] border-b border-border bg-card text-sm text-muted-foreground">
-            <span>{layout.pages} {layout.pages === 1 ? "page" : "pages"}, A4</span>
+            <span>{layout.pages} {layout.pages === 1 ? "page" : "pages"}, {PAPER[doc.customization.paper ?? "a4"].name}</span>
             <div className="flex items-center gap-1">
               <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => step(-0.1)} aria-label="Zoom out"><ZoomOut className="h-3.5 w-3.5" /></Button>
               <button type="button" className="w-20 text-center hover:text-foreground" onClick={() => setZoom("fit")} title="Fit to width">{zoom === "fit" ? "Fit" : `${Math.round(layout.scale * 100)}%`}</button>
@@ -261,7 +268,7 @@ const Builder = () => {
       </div>
 
       <AiToolsDialog open={aiOpen} onOpenChange={setAiOpen} data={doc.data} onChange={setData} onSaveCopy={saveCopy} />
-      <CoverLettersDialog key={id} open={lettersOpen} onOpenChange={setLettersOpen} data={doc.data} letters={doc.letters} onChange={setLetters} />
+      <CoverLettersDialog key={id} open={lettersOpen} onOpenChange={setLettersOpen} data={doc.data} letters={doc.letters} paper={doc.customization.paper} onChange={setLetters} />
     </div>
   );
 };

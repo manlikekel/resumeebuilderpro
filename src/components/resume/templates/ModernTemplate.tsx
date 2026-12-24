@@ -1,5 +1,5 @@
 import { ResumeData, ResumeCustomization } from "@/types/resume";
-import { User, Briefcase, GraduationCap, Wrench, FolderGit, Award, BadgeCheck, Languages, Users } from "lucide-react";
+import { User, Briefcase, GraduationCap, Wrench, FolderGit, Award, BadgeCheck, Languages, ListPlus, Users } from "lucide-react";
 import { Bullets, certItems, dateRange, join, languageLine, licenceItems } from "./shared";
 
 interface Props {
@@ -8,7 +8,7 @@ interface Props {
 }
 
 export const ModernTemplate = ({ data, customization }: Props) => {
-  const { personal, experience, education, skills, projects, certifications, references, licences, languages } = data;
+  const { personal, experience, education, skills, projects, certifications, references, licences, languages, custom } = data;
   const pc = customization?.primaryColor || "#5b9bd5";
   const tc = customization?.textColor || "#1a1a1a";
   const bg = customization?.backgroundColor || "#ffffff";
@@ -35,7 +35,7 @@ export const ModernTemplate = ({ data, customization }: Props) => {
           ))}
         </div>
         {skills.length > 0 && (
-          <div>
+          <div data-section="skills">
             <h2 style={{ fontFamily: hf, fontSize: "12px", textTransform: "uppercase", letterSpacing: "2px", color: sidebarAccent, marginBottom: "12px", borderBottom: "1px solid rgba(255,255,255,0.1)", paddingBottom: "6px", display: "flex", alignItems: "center", gap: "6px" }}>
               <Wrench size={12} strokeWidth={2.5} /> Skills
             </h2>
@@ -53,7 +53,7 @@ export const ModernTemplate = ({ data, customization }: Props) => {
 
       <div style={{ flex: 1, padding: "40px 36px" }}>
         {personal.summary && (
-          <div style={{ marginBottom: "24px" }}>
+          <div data-section="summary" style={{ marginBottom: "24px" }}>
             <h2 style={{ fontFamily: hf, fontSize: "15px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "10px", display: "flex", alignItems: "center", gap: "8px" }}>
               <User size={15} strokeWidth={2.5} /> Profile
             </h2>
@@ -62,7 +62,7 @@ export const ModernTemplate = ({ data, customization }: Props) => {
         )}
 
         {experience.length > 0 && (
-          <div style={{ marginBottom: "24px" }}>
+          <div data-section="experience" style={{ marginBottom: "24px" }}>
             <h2 style={{ fontFamily: hf, fontSize: "15px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "14px", display: "flex", alignItems: "center", gap: "8px" }}>
               <Briefcase size={15} strokeWidth={2.5} /> Experience
             </h2>
@@ -82,7 +82,7 @@ export const ModernTemplate = ({ data, customization }: Props) => {
         )}
 
         {education.length > 0 && (
-          <div style={{ marginBottom: "24px" }}>
+          <div data-section="education" style={{ marginBottom: "24px" }}>
             <h2 style={{ fontFamily: hf, fontSize: "15px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "14px", display: "flex", alignItems: "center", gap: "8px" }}>
               <GraduationCap size={15} strokeWidth={2.5} /> Education
             </h2>
@@ -99,7 +99,7 @@ export const ModernTemplate = ({ data, customization }: Props) => {
         )}
 
         {projects.length > 0 && (
-          <div style={{ marginBottom: "24px" }}>
+          <div data-section="projects" style={{ marginBottom: "24px" }}>
             <h2 style={{ fontFamily: hf, fontSize: "15px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "14px", display: "flex", alignItems: "center", gap: "8px" }}>
               <FolderGit size={15} strokeWidth={2.5} /> Projects
             </h2>
@@ -117,7 +117,7 @@ export const ModernTemplate = ({ data, customization }: Props) => {
         )}
 
         {licences.length > 0 && (
-          <div style={{ marginBottom: "24px" }}>
+          <div data-section="licences" style={{ marginBottom: "24px" }}>
             <h2 style={{ fontFamily: hf, fontSize: "15px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "14px", display: "flex", alignItems: "center", gap: "8px" }}>
               <BadgeCheck size={15} strokeWidth={2.5} /> Licences &amp; Ratings
             </h2>
@@ -132,7 +132,7 @@ export const ModernTemplate = ({ data, customization }: Props) => {
           </div>
         )}
         {certifications.length > 0 && (
-          <div style={{ marginBottom: "24px" }}>
+          <div data-section="certifications" style={{ marginBottom: "24px" }}>
             <h2 style={{ fontFamily: hf, fontSize: "15px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "14px", display: "flex", alignItems: "center", gap: "8px" }}>
               <Award size={15} strokeWidth={2.5} /> Certifications
             </h2>
@@ -147,7 +147,7 @@ export const ModernTemplate = ({ data, customization }: Props) => {
           </div>
         )}
         {languages.length > 0 && (
-          <div style={{ marginBottom: "24px" }}>
+          <div data-section="languages" style={{ marginBottom: "24px" }}>
             <h2 style={{ fontFamily: hf, fontSize: "15px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "14px", display: "flex", alignItems: "center", gap: "8px" }}>
               <Languages size={15} strokeWidth={2.5} /> Languages
             </h2>
@@ -155,8 +155,16 @@ export const ModernTemplate = ({ data, customization }: Props) => {
           </div>
         )}
 
+        {custom.map((s) => (
+          <div key={s.id} data-section={`custom:${s.id}`}>
+            <h2 style={{ fontFamily: hf, fontSize: "15px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "14px", display: "flex", alignItems: "center", gap: "8px" }}>
+              <ListPlus size={15} strokeWidth={2.5} /> {s.title}
+            </h2>
+            <Bullets text={s.text} style={{ fontSize: "13px", lineHeight: "1.6", color: customization?.textColor ? tc : "#555", marginTop: "6px" }} />
+          </div>
+        ))}
         {references.length > 0 && (
-          <div>
+          <div data-section="references">
             <h2 style={{ fontFamily: hf, fontSize: "15px", fontWeight: "700", color: sidebarBg, textTransform: "uppercase", letterSpacing: "1px", borderLeft: `3px solid ${sidebarBg}`, paddingLeft: "10px", marginBottom: "14px", display: "flex", alignItems: "center", gap: "8px" }}>
               <Users size={15} strokeWidth={2.5} /> References
             </h2>

@@ -19,7 +19,7 @@ export const FlagshipTemplate = ({ data, customization: c }: { data: ResumeData;
         <Photo src={p.photo} size={92} radius="6px" />
       </div>
       {sections(data, look, ["summary", "experience", "licences", "education", "skills", "certifications", "projects", "languages", "references"]).map((s) => (
-        <div key={s.key} style={{ display: "grid", gridTemplateColumns: "128px minmax(0, 1fr)", columnGap: "28px", borderTop: `1px solid ${look.accent}40`, paddingTop: "14px", marginBottom: "6px" }}>
+        <div key={s.key} data-section={s.key} style={{ display: "grid", gridTemplateColumns: "128px minmax(0, 1fr)", columnGap: "28px", borderTop: `1px solid ${look.accent}40`, paddingTop: "14px", marginBottom: "6px" }}>
           <h2 style={{ fontFamily: heading, fontSize: "13px", fontWeight: 700, color: look.accent, lineHeight: 1.5 }}>{s.title}</h2>
           <div>{s.body}</div>
         </div>

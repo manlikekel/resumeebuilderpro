@@ -144,9 +144,13 @@ export const sections = (data: ResumeData, look: Look, order: SectionKey[], opts
     languages: () => <LanguageText data={data} look={look} />,
     references: () => <ReferenceList data={data} look={look} columns={opts.refColumns} />,
   };
-  return order
-    .filter((k) => (k === "summary" ? data.personal.summary.trim() : data[k].length))
-    .map((k) => ({ key: k, title: TITLES[k], body: body[k]() }));
+  return order.flatMap((k): { key: string; title: string; body: ReactNode }[] => {
+    const filled = k === "summary" ? data.personal.summary.trim() : data[k].length;
+    const own = filled ? [{ key: k, title: TITLES[k], body: body[k]() }] : [];
+    if (k !== "references") return own;
+    const custom = data.custom.map((s) => ({ key: `custom:${s.id}`, title: s.title, body: <Text text={s.text} look={look} style={{ marginBottom: 14 }} /> }));
+    return [...custom, ...own];
+  });
 };
 
 export const contactItems = (data: ResumeData) => {

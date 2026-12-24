@@ -1,15 +1,30 @@
 /**
- * Splits a rendered resume into A4 pages without cutting through text.
+ * Splits a rendered resume into pages without cutting through text.
  * The result ("master") is one tall element whose page N starts at N * pageHeight;
  * the preview, print and the PDF are all produced from it.
  */
-export const PAGE_W = 794;
-export const PAGE_H = 1122.5;
-const PX_PER_MM = PAGE_W / 210;
+export type Paper = "a4" | "letter";
+export const PAPER: Record<Paper, { name: string; w: number; h: number; css: string }> = {
+  a4: { name: "A4", w: 794, h: 1122.52, css: "210mm 297mm" },
+  letter: { name: "US Letter", w: 816, h: 1056, css: "8.5in 11in" },
+};
+const PX_PER_MM = 96 / 25.4;
+/** Any smaller and body text drops below about 8pt, which is hard to read on paper. */
+const MIN_SCALE = 0.82;
+
+export interface PageOptions {
+  margins: { x: number; y: number };
+  paper?: Paper;
+  /** Shrink the content, within reason, so it fits on one page */
+  onePage?: boolean;
+}
 
 export interface Paged {
   root: HTMLElement;
   pages: number;
+  paper: Paper;
+  /** 1 unless shrunk to fit one page. All sizes in `root` are before scaling. */
+  scale: number;
   width: number;
   height: number;
   offsetX: number;
@@ -30,21 +45,31 @@ const isRow = (el: Element) => {
   return cs.display === "grid" || (cs.display === "flex" && cs.flexDirection.startsWith("row"));
 };
 
-export const paginate = (source: HTMLElement, margins: { x: number; y: number }): Paged => {
+export const paginate = (source: HTMLElement, { margins, paper = "a4", onePage = false }: PageOptions): Paged => {
+  const page = PAPER[paper];
   const offsetX = margins.x * PX_PER_MM;
   const offsetY = margins.y * PX_PER_MM;
-  const width = PAGE_W - offsetX * 2;
-  const height = PAGE_H - offsetY * 2;
+  const fullWidth = page.w - offsetX * 2;
+  const fullHeight = page.h - offsetY * 2;
+  let scale = 1;
+  let width = fullWidth;
+  let height = fullHeight;
   // Breathing space where content meets a page break
   const pad = Math.max(12, 40 - offsetY);
 
   const host = document.createElement("div");
   host.className = "resume-paper";
   host.setAttribute("aria-hidden", "true");
-  host.style.cssText = `position:absolute;left:-20000px;top:0;width:${width}px;visibility:hidden;pointer-events:none`;
+  host.style.cssText = `position:absolute;left:-20000px;top:0;visibility:hidden;pointer-events:none`;
   const root = source.cloneNode(true) as HTMLElement;
-  root.style.width = `${width}px`;
-  root.style.minHeight = `${height}px`;
+  const setScale = (s: number) => {
+    scale = s;
+    width = fullWidth / s;
+    height = fullHeight / s;
+    host.style.width = root.style.width = `${width}px`;
+    root.style.minHeight = `${height}px`;
+  };
+  setScale(1);
   host.appendChild(root);
   document.body.appendChild(host);
 
@@ -84,6 +109,8 @@ export const paginate = (source: HTMLElement, margins: { x: number; y: number })
     const line = el.parentElement?.querySelector(".resume-lines > p");
     const toFirstLine = line ? rect(line).b - rect(el).b : 0;
     const toNext = rect(next).b - rect(el).b;
+    // A short entry moves as one piece, so its heading has to go with all of it
+    if (heading && rect(next).h <= 110 && toNext < 200) return toNext;
     return toFirstLine > 0 && toFirstLine < 160 ? toFirstLine : !heading ? 24 : toNext < 160 ? toNext : 72;
   };
 
@@ -92,7 +119,11 @@ export const paginate = (source: HTMLElement, margins: { x: number; y: number })
       return !fits(el, keep) && rect(el).h + keep < height - pad * 2;
     }
     const c = kids(el);
-    if (isRow(el)) return c.some((k) => leadFails(k, 0));
+    if (isRow(el)) {
+      // Only the first row leads; later rows can move to the next page on their own
+      const lead = rect(el).t + 40;
+      return c.some((k) => rect(k).t < lead && leadFails(k, 0));
+    }
     return leadFails(c[0], keepAfter(c[0], true, c[1]));
   };
 
@@ -110,31 +141,41 @@ export const paginate = (source: HTMLElement, margins: { x: number; y: number })
     });
   };
 
-  if (rect(root).h > height + 1) kids(root).forEach((c) => visit(c, 0));
+  const contentEnd = () => {
+    let end = 0;
+    root.querySelectorAll("*").forEach((el) => {
+      if (el.children.length === 0 && (el.textContent?.trim() || el.tagName === "IMG")) end = Math.max(end, rect(el).b);
+    });
+    return end;
+  };
 
-  let end = 0;
-  root.querySelectorAll("*").forEach((el) => {
-    if (el.children.length === 0 && (el.textContent?.trim() || el.tagName === "IMG")) end = Math.max(end, rect(el).b);
-  });
-  const pages = Math.max(1, Math.ceil((end + 4) / height));
+  if (onePage) {
+    for (let s = 1; s >= MIN_SCALE - 0.001 && contentEnd() > height - 20; s -= 0.02) setScale(s);
+    // Too long even at the smallest readable size: better two normal pages than one tiny one
+    if (contentEnd() > height - 20) setScale(1);
+  }
+
+  if (contentEnd() > height - 20) kids(root).forEach((c) => visit(c, 0));
+
+  const pages = Math.max(1, Math.ceil((contentEnd() + 4) / height));
   // Fix the height so sidebars and backgrounds run to the foot of the last page
   root.style.height = `${pages * height}px`;
   root.style.minHeight = "0";
   root.style.overflow = "hidden";
 
-  return { root, pages, width, height, offsetX, offsetY, dispose: () => host.remove() };
+  return { root, pages, paper, scale, width, height, offsetX, offsetY, dispose: () => host.remove() };
 };
 
-/** Builds one A4 sheet per page from a paginated resume. */
+/** Builds one sheet per page from a paginated resume. */
 export const buildSheets = (p: Paged): HTMLElement[] =>
   Array.from({ length: p.pages }, (_, i) => {
     const sheet = document.createElement("div");
     sheet.className = "resume-paper resume-sheet";
-    sheet.style.cssText = `position:relative;width:${PAGE_W}px;height:${PAGE_H}px;background:#fff;overflow:hidden`;
+    sheet.style.cssText = `position:relative;width:${PAPER[p.paper].w}px;height:${PAPER[p.paper].h}px;background:#fff;overflow:hidden`;
     const area = document.createElement("div");
-    area.style.cssText = `position:absolute;left:${p.offsetX}px;top:${p.offsetY}px;width:${p.width}px;height:${p.height}px;overflow:hidden`;
+    area.style.cssText = `position:absolute;left:${p.offsetX}px;top:${p.offsetY}px;width:${p.width * p.scale}px;height:${p.height * p.scale}px;overflow:hidden`;
     const shift = document.createElement("div");
-    shift.style.cssText = `position:absolute;left:0;top:${-i * p.height}px;width:${p.width}px`;
+    shift.style.cssText = `position:absolute;left:0;top:${-i * p.height * p.scale}px;width:${p.width}px;transform:scale(${p.scale});transform-origin:0 0`;
     shift.appendChild(p.root.cloneNode(true));
     area.appendChild(shift);
     sheet.appendChild(area);

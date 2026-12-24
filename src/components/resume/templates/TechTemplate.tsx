@@ -1,5 +1,5 @@
 import { ResumeData, ResumeCustomization } from "@/types/resume";
-import { Briefcase, GraduationCap, Wrench, FolderGit, Award, BadgeCheck, Languages, Users } from "lucide-react";
+import { Briefcase, GraduationCap, Wrench, FolderGit, Award, BadgeCheck, Languages, ListPlus, Users } from "lucide-react";
 import { Bullets, certItems, dateRange, join, languageLine, licenceItems } from "./shared";
 
 interface Props {
@@ -8,7 +8,7 @@ interface Props {
 }
 
 export const TechTemplate = ({ data, customization }: Props) => {
-  const { personal, experience, education, skills, projects, certifications, references, licences, languages } = data;
+  const { personal, experience, education, skills, projects, certifications, references, licences, languages, custom } = data;
   const pc = customization?.primaryColor || "#3fb950";
   const tc = customization?.textColor || "#e0e0e0";
   const bg = customization?.backgroundColor || "#0d1117";
@@ -43,12 +43,12 @@ export const TechTemplate = ({ data, customization }: Props) => {
 
       <div style={{ padding: "24px 40px" }}>
         {personal.summary && (
-          <div style={{ marginBottom: "20px", padding: "12px 16px", backgroundColor: `${bg}ee`, borderLeft: `3px solid ${pc}`, borderRadius: "4px" }}>
+          <div data-section="summary" style={{ marginBottom: "20px", padding: "12px 16px", backgroundColor: `${bg}ee`, borderLeft: `3px solid ${pc}`, borderRadius: "4px" }}>
             <Bullets text={personal.summary} style={{ fontSize: "13px", lineHeight: "1.7", color: customization?.textColor ? tc : "#c9d1d9" }} />
           </div>
         )}
         {skills.length > 0 && (
-          <div style={{ marginBottom: "20px" }}>
+          <div data-section="skills" style={{ marginBottom: "20px" }}>
             <h2 style={{ fontSize: "13px", color: pc, marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
               <Wrench size={13} strokeWidth={2.5} /> ## tech_stack
             </h2>
@@ -60,7 +60,7 @@ export const TechTemplate = ({ data, customization }: Props) => {
           </div>
         )}
         {experience.length > 0 && (
-          <div style={{ marginBottom: "20px" }}>
+          <div data-section="experience" style={{ marginBottom: "20px" }}>
             <h2 style={{ fontSize: "13px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
               <Briefcase size={13} strokeWidth={2.5} /> ## experience
             </h2>
@@ -79,7 +79,7 @@ export const TechTemplate = ({ data, customization }: Props) => {
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "24px" }}>
           <div>
             {education.length > 0 && (
-              <div>
+              <div data-section="education">
                 <h2 style={{ fontSize: "13px", color: pc, marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
                   <GraduationCap size={13} strokeWidth={2.5} /> ## education
                 </h2>
@@ -95,7 +95,7 @@ export const TechTemplate = ({ data, customization }: Props) => {
           </div>
           <div>
             {projects.length > 0 && (
-              <div>
+              <div data-section="projects">
                 <h2 style={{ fontSize: "13px", color: pc, marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
                   <FolderGit size={13} strokeWidth={2.5} /> ## projects
                 </h2>
@@ -112,7 +112,7 @@ export const TechTemplate = ({ data, customization }: Props) => {
           </div>
         </div>
         {licences.length > 0 && (
-          <div style={{ marginTop: "16px" }}>
+          <div data-section="licences" style={{ marginTop: "16px" }}>
             <h2 style={{ fontSize: "13px", color: pc, marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
               <BadgeCheck size={13} strokeWidth={2.5} /> ## licences &amp; ratings
             </h2>
@@ -127,7 +127,7 @@ export const TechTemplate = ({ data, customization }: Props) => {
           </div>
         )}
         {certifications.length > 0 && (
-          <div style={{ marginTop: "16px" }}>
+          <div data-section="certifications" style={{ marginTop: "16px" }}>
             <h2 style={{ fontSize: "13px", color: pc, marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
               <Award size={13} strokeWidth={2.5} /> ## certifications
             </h2>
@@ -142,15 +142,23 @@ export const TechTemplate = ({ data, customization }: Props) => {
           </div>
         )}
         {languages.length > 0 && (
-          <div style={{ marginTop: "16px" }}>
+          <div data-section="languages" style={{ marginTop: "16px" }}>
             <h2 style={{ fontSize: "13px", color: pc, marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
               <Languages size={13} strokeWidth={2.5} /> ## languages
             </h2>
             <p style={{ fontSize: "12px", color: accent2 }}>{languageLine(languages)}</p>
           </div>
         )}
+        {custom.map((s) => (
+          <div key={s.id} data-section={`custom:${s.id}`} style={{ marginTop: "16px" }}>
+            <h2 style={{ fontSize: "13px", color: pc, marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <ListPlus size={13} strokeWidth={2.5} /> ## {s.title}
+            </h2>
+            <Bullets text={s.text} style={{ fontSize: "13px", lineHeight: "1.6", color: customization?.textColor ? tc : "#8b949e" }} />
+          </div>
+        ))}
         {references.length > 0 && (
-          <div style={{ marginTop: "16px" }}>
+          <div data-section="references" style={{ marginTop: "16px" }}>
             <h2 style={{ fontSize: "13px", color: pc, marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
               <Users size={13} strokeWidth={2.5} /> ## references
             </h2>

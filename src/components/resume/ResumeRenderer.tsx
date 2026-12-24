@@ -20,6 +20,9 @@ import { RetroTemplate } from "./templates/RetroTemplate";
 import { NordicTemplate } from "./templates/NordicTemplate";
 import { InfographicTemplate } from "./templates/InfographicTemplate";
 import { resolveFont } from "@/lib/resumeFonts";
+import { completeOrder, visibleData } from "@/lib/sections";
+import { newTemplates } from "@/types/resume";
+import { arrangeSections } from "./arrangeSections";
 
 interface Props {
   data: ResumeData;
@@ -53,7 +56,8 @@ const templates = {
 };
 
 export const ResumeRenderer = ({ data, templateId, customization, className, id }: Props) => {
-  const TemplateComponent = templates[templateId] ?? ClassicTemplate;
+  // Templates are plain functions without hooks, so their output can be rearranged before it renders
+  const template = templates[templateId] ?? ClassicTemplate;
   const style = customization && {
     ...customization,
     headingFont: resolveFont(customization.headingFont),
@@ -62,7 +66,7 @@ export const ResumeRenderer = ({ data, templateId, customization, className, id 
 
   return (
     <div className={`resume-paper ${className ?? ""}`} id={id}>
-      <TemplateComponent data={data} customization={style} />
+      {arrangeSections(template({ data: visibleData(data, customization?.hidden), customization: style }), completeOrder(customization?.order, data), !newTemplates.includes(templateId))}
     </div>
   );
 };

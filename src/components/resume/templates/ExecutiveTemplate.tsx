@@ -1,5 +1,5 @@
 import { ResumeData, ResumeCustomization } from "@/types/resume";
-import { User, Briefcase, GraduationCap, Wrench, FolderGit, Award, BadgeCheck, Languages, Users } from "lucide-react";
+import { User, Briefcase, GraduationCap, Wrench, FolderGit, Award, BadgeCheck, Languages, ListPlus, Users } from "lucide-react";
 import { Bullets, certItems, dateRange, join, languageLine, licenceItems } from "./shared";
 
 interface Props {
@@ -8,7 +8,7 @@ interface Props {
 }
 
 export const ExecutiveTemplate = ({ data, customization }: Props) => {
-  const { personal, experience, education, skills, projects, certifications, references, licences, languages } = data;
+  const { personal, experience, education, skills, projects, certifications, references, licences, languages, custom } = data;
   const pc = customization?.primaryColor || "#d4af37";
   const tc = customization?.textColor || "#1a1a1a";
   const bg = customization?.backgroundColor || "#ffffff";
@@ -38,7 +38,7 @@ export const ExecutiveTemplate = ({ data, customization }: Props) => {
 
       <div style={{ padding: "36px 56px" }}>
         {personal.summary && (
-          <div style={{ marginBottom: "28px" }}>
+          <div data-section="summary" style={{ marginBottom: "28px" }}>
             <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
               <User size={14} strokeWidth={2.5} /> Executive Summary
             </h2>
@@ -50,7 +50,7 @@ export const ExecutiveTemplate = ({ data, customization }: Props) => {
         <div style={{ display: "grid", gridTemplateColumns: "1.5fr 1fr", gap: "36px" }}>
           <div>
             {experience.length > 0 && (
-              <>
+              <div data-section="experience">
             <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
               <Briefcase size={14} strokeWidth={2.5} /> Professional Experience
             </h2>
@@ -65,10 +65,10 @@ export const ExecutiveTemplate = ({ data, customization }: Props) => {
                 {exp.description && <Bullets text={exp.description} style={{ fontSize: "13px", lineHeight: "1.6", color: customization?.textColor ? tc : "#555" }} />}
               </div>
             ))}
-              </>
+              </div>
             )}
             {projects.length > 0 && (
-              <div style={{ marginTop: "20px" }}>
+              <div data-section="projects" style={{ marginTop: "20px" }}>
                 <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
                   <FolderGit size={14} strokeWidth={2.5} /> Key Projects
                 </h2>
@@ -86,7 +86,7 @@ export const ExecutiveTemplate = ({ data, customization }: Props) => {
           </div>
           <div>
             {education.length > 0 && (
-              <div style={{ marginBottom: "24px" }}>
+              <div data-section="education" style={{ marginBottom: "24px" }}>
                 <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
                   <GraduationCap size={14} strokeWidth={2.5} /> Education
                 </h2>
@@ -102,7 +102,7 @@ export const ExecutiveTemplate = ({ data, customization }: Props) => {
               </div>
             )}
             {skills.length > 0 && (
-              <div>
+              <div data-section="skills">
                 <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
                   <Wrench size={14} strokeWidth={2.5} /> Core Competencies
                 </h2>
@@ -115,7 +115,7 @@ export const ExecutiveTemplate = ({ data, customization }: Props) => {
               </div>
             )}
             {licences.length > 0 && (
-              <div style={{ marginTop: "20px" }}>
+              <div data-section="licences" style={{ marginTop: "20px" }}>
                 <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
                   <BadgeCheck size={14} strokeWidth={2.5} /> Licences &amp; Ratings
                 </h2>
@@ -131,7 +131,7 @@ export const ExecutiveTemplate = ({ data, customization }: Props) => {
               </div>
             )}
             {certifications.length > 0 && (
-              <div style={{ marginTop: "20px" }}>
+              <div data-section="certifications" style={{ marginTop: "20px" }}>
                 <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
                   <Award size={14} strokeWidth={2.5} /> Certifications
                 </h2>
@@ -147,7 +147,7 @@ export const ExecutiveTemplate = ({ data, customization }: Props) => {
               </div>
             )}
             {languages.length > 0 && (
-              <div style={{ marginTop: "20px" }}>
+              <div data-section="languages" style={{ marginTop: "20px" }}>
                 <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
                   <Languages size={14} strokeWidth={2.5} /> Languages
                 </h2>
@@ -157,8 +157,17 @@ export const ExecutiveTemplate = ({ data, customization }: Props) => {
             )}
           </div>
         </div>
+        {custom.map((s) => (
+          <div key={s.id} data-section={`custom:${s.id}`} style={{ marginTop: "24px" }}>
+            <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <ListPlus size={14} strokeWidth={2.5} /> {s.title}
+            </h2>
+            <div style={{ height: "1px", backgroundColor: "#e2e8f0", marginBottom: "16px" }} />
+            <Bullets text={s.text} style={{ fontSize: "13px", lineHeight: "1.6", color: customization?.textColor ? tc : "#555" }} />
+          </div>
+        ))}
         {references.length > 0 && (
-          <div style={{ marginTop: "24px" }}>
+          <div data-section="references" style={{ marginTop: "24px" }}>
             <h2 style={{ fontFamily: hf, fontSize: "14px", fontWeight: "700", textTransform: "uppercase", letterSpacing: "2.5px", color: pc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
               <Users size={14} strokeWidth={2.5} /> References
             </h2>

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import {
-  Award, BadgeCheck, Briefcase, Camera, FolderOpen, GraduationCap, Languages as LanguagesIcon,
+  Award, BadgeCheck, ListPlus, Briefcase, Camera, FolderOpen, GraduationCap, Languages as LanguagesIcon,
   LucideIcon, Plus, Trash2, User, Users, Zap,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -120,6 +120,14 @@ const LISTS = {
       { key: "level", label: "Level", options: ["Native", "Fluent", "Professional", "Intermediate", "Basic"] },
     ],
   },
+  custom: {
+    title: "Your own sections", one: "section", icon: ListPlus,
+    blank: { title: "", text: "" },
+    fields: [
+      { key: "title", label: "Heading", placeholder: "e.g. Volunteering, Awards, National service", wide: true },
+      { key: "text", label: "Content (one point per line)", multiline: true, placeholder: "• Start each line with • for a bullet point" },
+    ],
+  },
   references: {
     title: "References", one: "reference", icon: Users,
     blank: { name: "", title: "", company: "", email: "", phone: "", relationship: "" },
@@ -195,7 +203,7 @@ export const ResumeEditor = ({ data, onChange }: Props) => {
           items={items}
           onReorder={(x) => reorder(list, x)}
           renderItem={(item, i, handle) =>
-            card(list, item.id, item.name || item.school || `${cfg.one[0].toUpperCase()}${cfg.one.slice(1)} ${i + 1}`, handle, (
+            card(list, item.id, item.name || item.school || item.title || `${cfg.one[0].toUpperCase()}${cfg.one.slice(1)} ${i + 1}`, handle, (
               <div className="grid sm:grid-cols-2 gap-3">
                 {(cfg.fields as FieldDef[]).map((f) => (
                   <Field key={f.key} def={f} value={item[f.key] ?? ""} onChange={(v) => setItem(list, item.id, { [f.key]: v })} />
@@ -318,6 +326,7 @@ export const ResumeEditor = ({ data, onChange }: Props) => {
       {listSection("projects")}
       {listSection("certifications")}
       {listSection("languages")}
+      {listSection("custom")}
       {listSection("references")}
     </Accordion>
   );

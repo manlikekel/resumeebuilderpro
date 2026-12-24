@@ -18,6 +18,7 @@ const mapText = (d: ResumeData, f: (s: string) => string): ResumeData => ({
   personal: { ...d.personal, title: f(d.personal.title), summary: f(d.personal.summary) },
   experience: d.experience.map((e) => ({ ...e, position: f(e.position), description: f(e.description) })),
   projects: d.projects.map((p) => ({ ...p, name: f(p.name), description: f(p.description) })),
+  custom: d.custom.map((c) => ({ ...c, title: f(c.title), text: f(c.text) })),
   skills: d.skills.map((s) => ({ ...s, name: f(s.name) })),
 });
 

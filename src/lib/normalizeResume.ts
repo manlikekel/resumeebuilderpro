@@ -31,5 +31,6 @@ export const normalizeResume = (input: unknown): ResumeData => {
     references: list(d.references, ["name", "title", "company", "email", "phone", "relationship"]),
     licences: list(d.licences, ["name", "authority", "number", "ratings", "expiry"]),
     languages: list(d.languages, ["name", "level"]),
+    custom: list(d.custom, ["title", "text"]),
   };
 };

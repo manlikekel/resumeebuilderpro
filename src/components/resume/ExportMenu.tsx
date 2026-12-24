@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Download, FileText, FileType, Loader2, Printer, FileDown } from "lucide-react";
-import { ResumeData } from "@/types/resume";
+import { ResumeCustomization, ResumeData } from "@/types/resume";
+import { visibleData } from "@/lib/sections";
 import { resumeToPlainText } from "@/lib/resumeText";
 import { exportPdf } from "@/lib/exportResume";
 import { safeFilename } from "@/lib/filename";
@@ -17,7 +18,9 @@ export const warnMissing = (missing: string[]) => {
   }
 };
 
-export const ExportMenu = ({ data }: { data: ResumeData }) => {
+export const ExportMenu = ({ data: all, customization }: { data: ResumeData; customization: ResumeCustomization }) => {
+  const { order, paper, onePage, hidden } = customization;
+  const data = visibleData(all, hidden);
   const [busy, setBusy] = useState(false);
   const name = data.personal.name || "Resume";
 
@@ -41,16 +44,16 @@ export const ExportMenu = ({ data }: { data: ResumeData }) => {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
-        <DropdownMenuItem onClick={() => run("PDF", async () => warnMissing(await exportPdf(name)))} className="gap-2">
+        <DropdownMenuItem onClick={() => run("PDF", async () => warnMissing(await exportPdf(name, { paper, onePage })))} className="gap-2">
           <FileDown className="h-4 w-4" /> PDF
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => run("Word file", async () => (await import("@/lib/resumeDocx")).exportResumeToDocx(data))} className="gap-2">
+        <DropdownMenuItem onClick={() => run("Word file", async () => (await import("@/lib/resumeDocx")).exportResumeToDocx(data, { order, paper }))} className="gap-2">
           <FileType className="h-4 w-4" /> Word (.docx)
         </DropdownMenuItem>
         <DropdownMenuItem
           onClick={() => run("Text file", async () => {
             const { saveAs } = await import("file-saver");
-            saveAs(new Blob([resumeToPlainText(data)], { type: "text/plain;charset=utf-8" }), `${safeFilename(name)}.txt`);
+            saveAs(new Blob([resumeToPlainText(data, { order })], { type: "text/plain;charset=utf-8" }), `${safeFilename(name)}.txt`);
           })}
           className="gap-2"
         >

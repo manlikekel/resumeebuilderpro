@@ -19,10 +19,11 @@ interface Props {
   onOpenChange: (open: boolean) => void;
   data: ResumeData;
   letters: CoverLetter[];
+  paper?: "a4" | "letter";
   onChange: (update: (l: CoverLetter[]) => CoverLetter[], separate?: boolean) => void;
 }
 
-export const CoverLettersDialog = ({ open, onOpenChange, data, letters, onChange }: Props) => {
+export const CoverLettersDialog = ({ open, onOpenChange, data, letters, paper, onChange }: Props) => {
   const [id, setId] = useState<string | null>(null);
   const [job, setJob] = useState("");
   const [busy, setBusy] = useState(false);
@@ -101,10 +102,10 @@ export const CoverLettersDialog = ({ open, onOpenChange, data, letters, onChange
             </div>
             <div className="flex flex-wrap gap-2">
               <Button disabled={busy || !letter.body.trim()} onClick={() => attempt(async () => {
-                if (page.current) warnMissing(await elementToPdf(page.current, filename, { x: 0, y: 0 }));
+                if (page.current) warnMissing(await elementToPdf(page.current, filename, { margins: { x: 0, y: 0 }, paper }));
               }, "Couldn't create the PDF")}><FileDown className="h-4 w-4" /> PDF</Button>
               <Button variant="outline" disabled={busy || !letter.body.trim()} onClick={() => attempt(async () => {
-                await (await import("@/lib/resumeDocx")).exportLetterToDocx(letter.body, p.name, `${filename}.docx`);
+                await (await import("@/lib/resumeDocx")).exportLetterToDocx(letter.body, p.name, `${filename}.docx`, paper);
               }, "Couldn't create the Word file")}><FileType className="h-4 w-4" /> Word</Button>
               <Button variant="outline" disabled={!letter.body.trim()} onClick={() => navigator.clipboard.writeText(letter.body).then(
                 () => toast.success("Copied"), () => toast.error("Couldn't copy. Select the text and copy it instead."),

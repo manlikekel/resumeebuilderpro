@@ -1,12 +1,12 @@
 import { jsPDF } from "jspdf";
 import { FontStyle, fontUrl } from "@/lib/resumeFonts";
-import { PAGE_W, Paged } from "@/lib/paginate";
+import { Paged } from "@/lib/paginate";
 
 /**
  * Draws a paginated resume as a real PDF: selectable text, shapes and links,
  * so applicant tracking systems can read it. Only photos, icons and gradients are images.
  */
-const PT = 595.28 / PAGE_W;
+const PT = 0.75;
 
 interface Color { r: number; g: number; b: number; a: number }
 interface Box { x: number; y: number; w: number; h: number }
@@ -63,7 +63,9 @@ const drawGradient = (ctx: CanvasRenderingContext2D, css: string, w: number, h: 
 export interface PdfResult { blob: Blob; missing: string[] }
 
 export const renderPdf = async (p: Paged, title: string): Promise<PdfResult> => {
-  const pdf = new jsPDF({ unit: "pt", format: "a4", compress: true });
+  // Layout pixels to points, including any shrinking to fit one page
+  const S = PT * p.scale;
+  const pdf = new jsPDF({ unit: "pt", format: p.paper, compress: true });
   pdf.setProperties({ title });
   for (let i = 1; i < p.pages; i++) pdf.addPage();
 
@@ -75,8 +77,8 @@ export const renderPdf = async (p: Paged, title: string): Promise<PdfResult> => 
 
   const boxOf = (r: DOMRect): Box => ({ x: r.left - origin.left, y: r.top - origin.top, w: r.width, h: r.height });
   const pageOf = (y: number) => Math.min(p.pages - 1, Math.max(0, Math.floor(y / p.height)));
-  const X = (x: number) => (x + p.offsetX) * PT;
-  const Y = (y: number, k: number) => (y - k * p.height + p.offsetY) * PT;
+  const X = (x: number) => x * S + p.offsetX * PT;
+  const Y = (y: number, k: number) => (y - k * p.height) * S + p.offsetY * PT;
 
   const alpha = (a: number, draw: () => void) => {
     if (a >= 0.999) return draw();
@@ -102,9 +104,9 @@ export const renderPdf = async (p: Paged, title: string): Promise<PdfResult> => 
     perPage(b, (cut, k) =>
       alpha(c.a * opacity, () => {
         pdf.setFillColor(c.r, c.g, c.b);
-        const r = cut.h === b.h ? Math.min(radius, b.w / 2, b.h / 2) * PT : 0;
-        if (r > 0) pdf.roundedRect(X(cut.x), Y(cut.y, k), cut.w * PT, cut.h * PT, r, r, "F");
-        else pdf.rect(X(cut.x), Y(cut.y, k), cut.w * PT, cut.h * PT, "F");
+        const r = cut.h === b.h ? Math.min(radius, b.w / 2, b.h / 2) * S : 0;
+        if (r > 0) pdf.roundedRect(X(cut.x), Y(cut.y, k), cut.w * S, cut.h * S, r, r, "F");
+        else pdf.rect(X(cut.x), Y(cut.y, k), cut.w * S, cut.h * S, "F");
       }));
   };
 
@@ -126,9 +128,9 @@ export const renderPdf = async (p: Paged, title: string): Promise<PdfResult> => 
       pdf.setPage(k + 1);
       alpha(T.c.a * opacity, () => {
         pdf.setDrawColor(T.c.r, T.c.g, T.c.b);
-        pdf.setLineWidth(T.w * PT);
-        const r = Math.min(radius, b.w / 2) * PT;
-        pdf.roundedRect(X(b.x + T.w / 2), Y(b.y + T.w / 2, k), (b.w - T.w) * PT, (b.h - T.w) * PT, r, r, "S");
+        pdf.setLineWidth(T.w * S);
+        const r = Math.min(radius, b.w / 2) * S;
+        pdf.roundedRect(X(b.x + T.w / 2), Y(b.y + T.w / 2, k), (b.w - T.w) * S, (b.h - T.w) * S, r, r, "S");
       });
       return;
     }
@@ -167,7 +169,7 @@ export const renderPdf = async (p: Paged, title: string): Promise<PdfResult> => 
   const place = (data: string, b: Box, format: "PNG" | "JPEG") => {
     const k = pageOf(b.y);
     pdf.setPage(k + 1);
-    pdf.addImage(data, format, X(b.x), Y(b.y, k), b.w * PT, b.h * PT, undefined, "FAST");
+    pdf.addImage(data, format, X(b.x), Y(b.y, k), b.w * S, b.h * S, undefined, "FAST");
   };
 
   const gradient = (css: string, b: Box, radius: number) => {
@@ -178,7 +180,7 @@ export const renderPdf = async (p: Paged, title: string): Promise<PdfResult> => 
       part.width = full.width;
       part.height = Math.max(1, Math.round(cut.h * scale));
       part.getContext("2d")!.drawImage(full, 0, -Math.round((cut.y - b.y) * scale));
-      pdf.addImage(part.toDataURL("image/png"), "PNG", X(cut.x), Y(cut.y, k), cut.w * PT, cut.h * PT, undefined, "FAST");
+      pdf.addImage(part.toDataURL("image/png"), "PNG", X(cut.x), Y(cut.y, k), cut.w * S, cut.h * S, undefined, "FAST");
     });
   };
 
@@ -249,7 +251,7 @@ export const renderPdf = async (p: Paged, title: string): Promise<PdfResult> => 
     const size = parseFloat(cs.fontSize);
     const color = parseColor(cs.color);
     await setFont(cs);
-    pdf.setFontSize(size * PT);
+    pdf.setFontSize(size * S);
     measure.font = `${cs.fontStyle} ${Number(cs.fontWeight) >= 600 ? 700 : 400} ${size}px ${cs.fontFamily}`;
     const ascent = measure.measureText("H").fontBoundingBoxAscent;
     const glyphs = pdf.getFont().metadata as unknown as FontData;
@@ -278,7 +280,7 @@ export const renderPdf = async (p: Paged, title: string): Promise<PdfResult> => 
       pdf.setPage(k + 1);
       alpha(color.a * opacity, () => {
         pdf.setTextColor(color.r, color.g, color.b);
-        pdf.text(s, X(ln.l - origin.left), Y(y + ascent, k), Math.abs(charSpace) > 0.005 ? { charSpace: charSpace * PT } : {});
+        pdf.text(s, X(ln.l - origin.left), Y(y + ascent, k), Math.abs(charSpace) > 0.005 ? { charSpace: charSpace * S } : {});
         for (const m of marks) {
           const base = glyph(s[m.at]), mark = glyph(m.ch), x = glyph("x");
           if (!base || !mark || !x) continue;
@@ -292,7 +294,7 @@ export const renderPdf = async (p: Paged, title: string): Promise<PdfResult> => 
       const url = /^\S+@\S+\.\w+$/.test(s.trim()) ? `mailto:${s.trim()}`
         : /^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(s.trim()) && lines.length === 1
           ? s.trim().startsWith("http") ? s.trim() : `https://${s.trim()}` : null;
-      if (url) pdf.link(X(ln.l - origin.left), Y(y, k), target * PT, (ln.b - ln.t) * PT, { url: cs.textTransform === "uppercase" ? url.toLowerCase() : url });
+      if (url) pdf.link(X(ln.l - origin.left), Y(y, k), target * S, (ln.b - ln.t) * S, { url: cs.textTransform === "uppercase" ? url.toLowerCase() : url });
     }
   };
 

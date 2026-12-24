@@ -70,6 +70,7 @@ export const tailorResume = async (d: ResumeData, jobDescription: string): Promi
       certifications: d.certifications.map(({ name, issuer, date }) => ({ name, issuer, date })),
       licences: d.licences.map(({ name, authority, ratings }) => ({ name, authority, ratings })),
       languages: d.languages,
+      other: d.custom.map(({ title, text }) => ({ title, text })),
     },
   });
   const known = new Set(d.experience.map((e) => e.id));

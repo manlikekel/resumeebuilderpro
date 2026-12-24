@@ -104,10 +104,11 @@
 #print-root { display: none; }
 
 @media print {
-  @page { size: A4; margin: 0; }
+  /* Paper size is set in exportResume.ts */
+  @page { margin: 0; }
   body.has-resume > *:not(#print-root) { display: none !important; }
   body.has-resume { background: #fff !important; margin: 0; }
-  body.has-resume #print-root { display: block; width: 210mm; overflow: hidden; }
+  body.has-resume #print-root { display: block; overflow: hidden; }
   #print-root .resume-sheet {
     box-shadow: none;
     break-after: page;

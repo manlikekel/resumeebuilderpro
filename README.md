@@ -17,6 +17,9 @@ npm run build
 - `src/pages/Builder.tsx`: the builder, saving, and undo
 - `src/components/resume/templates/`: the 20 templates. The four newest are built from `kit.tsx`; shared helpers are in `shared.tsx`
 - `src/lib/paginate.ts`: splits a resume into A4 pages. The preview, print and PDF all use it.
+- `src/lib/sections.ts` and `src/components/resume/arrangeSections.ts`: section order, hiding and custom sections
+- `src/lib/backup.ts`: backup and restore
+- `src/data/examples.ts`: the example resumes
 - `src/lib/pdf.ts`: draws those pages as a text-based PDF
 - `src/assets/fonts/`: the bundled fonts, so every device gives the same result
 - `supabase/functions/`: the AI features (import, writing, tailoring), through Lovable's AI gateway

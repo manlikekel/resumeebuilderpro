@@ -1,5 +1,5 @@
 import { ResumeData, ResumeCustomization } from "@/types/resume";
-import { Briefcase, GraduationCap, Wrench, FolderGit, Award, BadgeCheck, Languages, Users } from "lucide-react";
+import { Briefcase, GraduationCap, Wrench, FolderGit, Award, BadgeCheck, Languages, ListPlus, Users } from "lucide-react";
 import { Bullets, certItems, dateRange, join, languageLine, licenceItems } from "./shared";
 
 interface Props {
@@ -8,7 +8,7 @@ interface Props {
 }
 
 export const BoldTemplate = ({ data, customization }: Props) => {
-  const { personal, experience, education, skills, projects, certifications, references, licences, languages } = data;
+  const { personal, experience, education, skills, projects, certifications, references, licences, languages, custom } = data;
   const pc = customization?.primaryColor || "#ff3e3e";
   const tc = customization?.textColor || "#111";
   const bg = customization?.backgroundColor || "#fff";
@@ -35,12 +35,12 @@ export const BoldTemplate = ({ data, customization }: Props) => {
       </div>
       <div style={{ padding: "28px 50px", fontFamily: bf }}>
         {personal.summary && (
-          <div style={{ marginBottom: "24px", borderLeft: `4px solid ${pc}`, paddingLeft: "16px" }}>
+          <div data-section="summary" style={{ marginBottom: "24px", borderLeft: `4px solid ${pc}`, paddingLeft: "16px" }}>
             <Bullets text={personal.summary} style={{ fontSize: "13px", lineHeight: "1.7", color: customization?.textColor ? tc : "#444" }} />
           </div>
         )}
         {experience.length > 0 && (
-          <div style={{ marginBottom: "24px" }}>
+          <div data-section="experience" style={{ marginBottom: "24px" }}>
             <h2 style={{ fontFamily: hf, fontSize: "18px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "12px", display: "flex", alignItems: "center", gap: "8px" }}>
               <Briefcase size={18} strokeWidth={3} /> Experience
             </h2>
@@ -57,7 +57,7 @@ export const BoldTemplate = ({ data, customization }: Props) => {
           </div>
         )}
         {skills.length > 0 && (
-          <div style={{ marginBottom: "24px" }}>
+          <div data-section="skills" style={{ marginBottom: "24px" }}>
             <h2 style={{ fontFamily: hf, fontSize: "18px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "8px" }}>
               <Wrench size={18} strokeWidth={3} /> Skills
             </h2>
@@ -71,7 +71,7 @@ export const BoldTemplate = ({ data, customization }: Props) => {
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "24px" }}>
           <div>
             {education.length > 0 && (
-              <div>
+              <div data-section="education">
                 <h2 style={{ fontFamily: hf, fontSize: "18px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "8px" }}>
                   <GraduationCap size={18} strokeWidth={3} /> Education
                 </h2>
@@ -87,7 +87,7 @@ export const BoldTemplate = ({ data, customization }: Props) => {
           </div>
           <div>
             {projects.length > 0 && (
-              <div>
+              <div data-section="projects">
                 <h2 style={{ fontFamily: hf, fontSize: "18px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "8px" }}>
                   <FolderGit size={18} strokeWidth={3} /> Projects
                 </h2>
@@ -104,7 +104,7 @@ export const BoldTemplate = ({ data, customization }: Props) => {
           </div>
         </div>
         {licences.length > 0 && (
-          <div style={{ marginTop: "24px" }}>
+          <div data-section="licences" style={{ marginTop: "24px" }}>
             <h2 style={{ fontFamily: hf, fontSize: "18px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "8px" }}>
               <BadgeCheck size={18} strokeWidth={3} /> Licences &amp; Ratings
             </h2>
@@ -119,7 +119,7 @@ export const BoldTemplate = ({ data, customization }: Props) => {
           </div>
         )}
         {certifications.length > 0 && (
-          <div style={{ marginTop: "24px" }}>
+          <div data-section="certifications" style={{ marginTop: "24px" }}>
             <h2 style={{ fontFamily: hf, fontSize: "18px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "8px" }}>
               <Award size={18} strokeWidth={3} /> Certifications
             </h2>
@@ -134,15 +134,23 @@ export const BoldTemplate = ({ data, customization }: Props) => {
           </div>
         )}
         {languages.length > 0 && (
-          <div style={{ marginTop: "24px" }}>
+          <div data-section="languages" style={{ marginTop: "24px" }}>
             <h2 style={{ fontFamily: hf, fontSize: "18px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "8px" }}>
               <Languages size={18} strokeWidth={3} /> Languages
             </h2>
             <p style={{ fontSize: "12px", color: pc, fontWeight: "600" }}>{languageLine(languages)}</p>
           </div>
         )}
+        {custom.map((s) => (
+          <div key={s.id} data-section={`custom:${s.id}`} style={{ marginTop: "24px" }}>
+            <h2 style={{ fontFamily: hf, fontSize: "18px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "8px" }}>
+              <ListPlus size={18} strokeWidth={3} /> {s.title}
+            </h2>
+            <Bullets text={s.text} style={{ fontSize: "13px", lineHeight: "1.6", color: customization?.textColor ? tc : "#555" }} />
+          </div>
+        ))}
         {references.length > 0 && (
-          <div style={{ marginTop: "24px" }}>
+          <div data-section="references" style={{ marginTop: "24px" }}>
             <h2 style={{ fontFamily: hf, fontSize: "18px", fontWeight: "900", textTransform: "uppercase", color: tc, marginBottom: "10px", display: "flex", alignItems: "center", gap: "8px" }}>
               <Users size={18} strokeWidth={3} /> References
             </h2>

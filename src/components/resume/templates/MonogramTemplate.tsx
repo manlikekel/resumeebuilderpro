@@ -16,7 +16,7 @@ export const MonogramTemplate = ({ data, customization: c }: { data: ResumeData;
   const pairs = sections(data, { ...look, stacked: true }, ["licences", "education", "skills", "certifications", "projects", "languages"], { refColumns: 1 });
   const refs = sections(data, look, ["references"]);
   const h2 = { fontFamily: heading, fontSize: "17px", fontWeight: 700, lineHeight: 1.3, borderBottom: `2px solid ${look.accent}`, paddingBottom: "5px", marginBottom: "10px" } as const;
-  const block = (s: (typeof wide)[number]) => <div key={s.key} style={{ marginBottom: "10px" }}><h2 style={h2}>{s.title}</h2><div>{s.body}</div></div>;
+  const block = (s: (typeof wide)[number]) => <div key={s.key} data-section={s.key} style={{ marginBottom: "10px" }}><h2 style={h2}>{s.title}</h2><div>{s.body}</div></div>;
   const left = pairs.filter((_, i) => i % 2 === 0);
   const right = pairs.filter((_, i) => i % 2 === 1);
   return (
