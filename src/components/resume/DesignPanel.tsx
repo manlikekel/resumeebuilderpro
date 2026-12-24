@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { Check } from "lucide-react";
-import { ResumeCustomization, ResumeData, TemplateId, isEmptyResume, sampleResumeData, templateIds, templateNames } from "@/types/resume";
+import { ResumeCustomization, ResumeData, TemplateId, isEmptyResume, sampleResumeData, newTemplates, templateIds, templateNames } from "@/types/resume";
 import { Slider } from "@/components/ui/slider";
 import { setPrintMarginX, setPrintMarginY, usePrintMargins } from "@/lib/printSettings";
 import { TemplateThumb } from "./TemplateThumb";
@@ -27,10 +27,13 @@ export const DesignPanel = ({ data, template, customization, onTemplate, onCusto
           {templateIds.map((t) => (
             <button
               key={t} type="button" onClick={() => onTemplate(t)} aria-pressed={template === t}
-              className={`relative rounded-md overflow-hidden border-2 text-left transition-colors ${template === t ? "border-primary" : "border-border hover:border-primary/50"}`}
+              className={`relative rounded overflow-hidden border-2 text-left transition-colors ${template === t ? "border-primary" : "border-border hover:border-primary/50"}`}
             >
               <TemplateThumb data={shown} templateId={t} customization={customization} />
-              <span className="block bg-card px-2 py-1.5 text-xs font-medium truncate">{templateNames[t]}</span>
+              <span className="flex justify-between gap-1 border-t border-border bg-card px-2 py-1.5 text-xs font-medium">
+                <span className="truncate">{templateNames[t]}</span>
+                {newTemplates.includes(t) && <span className="text-primary">New</span>}
+              </span>
               {template === t && <span className="absolute top-1 right-1 bg-primary text-primary-foreground rounded-full p-0.5"><Check className="h-3 w-3" /></span>}
             </button>
           ))}

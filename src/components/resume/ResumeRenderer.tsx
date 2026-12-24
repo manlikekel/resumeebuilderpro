@@ -1,4 +1,8 @@
 import { ResumeData, ResumeCustomization, TemplateId } from "@/types/resume";
+import { AtlasTemplate } from "./templates/AtlasTemplate";
+import { SterlingTemplate } from "./templates/SterlingTemplate";
+import { FlagshipTemplate } from "./templates/FlagshipTemplate";
+import { MonogramTemplate } from "./templates/MonogramTemplate";
 import { ClassicTemplate } from "./templates/ClassicTemplate";
 import { ModernTemplate } from "./templates/ModernTemplate";
 import { CreativeTemplate } from "./templates/CreativeTemplate";
@@ -26,6 +30,10 @@ interface Props {
 }
 
 const templates = {
+  flagship: FlagshipTemplate,
+  sterling: SterlingTemplate,
+  atlas: AtlasTemplate,
+  monogram: MonogramTemplate,
   classic: ClassicTemplate,
   modern: ModernTemplate,
   creative: CreativeTemplate,

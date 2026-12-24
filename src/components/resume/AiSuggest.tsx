@@ -33,7 +33,7 @@ export const AiSuggest = ({ label, disabled, disabledHint, run, onApply }: Props
         {disabled && disabledHint && <span className="text-xs text-muted-foreground">{disabledHint}</span>}
       </div>
       {text && (
-        <div className="rounded-md border border-primary/40 bg-primary/5 p-3 space-y-3" role="status">
+        <div className="rounded-md border-l-2 border-primary bg-accent/60 p-3 space-y-3" role="status">
           <p className="whitespace-pre-wrap text-sm">{text}</p>
           <div className="flex gap-2">
             <Button type="button" size="sm" onClick={() => { onApply(text); setText(""); }}>Use this</Button>

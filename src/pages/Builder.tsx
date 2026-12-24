@@ -1,9 +1,9 @@
 import { useCallback, useDeferredValue, useEffect, useRef, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import {
   AlertTriangle, ArrowLeft, Check, Eraser, Eye, FileUp, Loader2, Mail, MoreHorizontal, Palette,
-  PencilLine, Redo2, Sparkles, Undo2, UserRound, ZoomIn, ZoomOut,
+  Moon, PencilLine, Redo2, Sparkles, Sun, Undo2, UserRound, ZoomIn, ZoomOut,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -11,8 +11,9 @@ import {
   CoverLetter, ResumeCustomization, ResumeData, TemplateId,
   emptyResumeData, isEmptyResume, isTemplateId, sampleResumeData,
 } from "@/types/resume";
-import { SavedResume, addResume, openInitialResume, saveResume, setCurrentId } from "@/lib/resumeLibrary";
+import { SavedResume, addResume, createResume, openInitialResume, saveResume, setCurrentId } from "@/lib/resumeLibrary";
 import { enablePrint } from "@/lib/exportResume";
+import { useTheme } from "@/hooks/useTheme";
 import { useHistory } from "@/hooks/useHistory";
 import { ResumeEditor } from "@/components/resume/ResumeEditor";
 import { DesignPanel } from "@/components/resume/DesignPanel";
@@ -32,7 +33,18 @@ const docOf = ({ data, customization, template, letters }: SavedResume): Doc => 
 const Builder = () => {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
-  const [first] = useState(openInitialResume);
+  const location = useLocation();
+  const { dark, toggleTheme } = useTheme();
+  // The name typed on the homepage starts a resume; one already in progress is never overwritten
+  const [first] = useState(() => {
+    const typed = (location.state as { name?: string } | null)?.name?.trim();
+    const opened = openInitialResume();
+    if (!typed) return opened;
+    const target = isEmptyResume(opened.data) ? opened : createResume(`${typed}'s resume`);
+    const named = { ...target, data: { ...target.data, personal: { ...target.data.personal, name: typed } } };
+    saveResume(named);
+    return named;
+  });
   const [id, setId] = useState(first.id);
   const [name, setName] = useState(first.name);
   const { value: doc, set, undo, redo, reset, canUndo, canRedo } = useHistory<Doc>(() => {
@@ -95,7 +107,7 @@ const Builder = () => {
   }, [flush]);
 
   // Used once, so a refresh doesn't undo a later template change
-  useEffect(() => { if (params.has("template")) setParams({}, { replace: true }); }, [params, setParams]);
+  useEffect(() => { if (params.has("template") || location.state) setParams({}, { replace: true, state: null }); }, [params, setParams, location.state]);
   useEffect(() => enablePrint(), []);
 
   useEffect(() => {
@@ -186,6 +198,8 @@ const Builder = () => {
               <DropdownMenuSeparator className="lg:hidden" />
               <DropdownMenuItem className="gap-2" disabled={!empty} onClick={() => setData(() => sampleResumeData, true)}><UserRound className="h-4 w-4" /> Fill with an example</DropdownMenuItem>
               <DropdownMenuItem className="gap-2" disabled={empty} onClick={clear}><Eraser className="h-4 w-4" /> Clear everything</DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem className="gap-2" onClick={toggleTheme}>{dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />} {dark ? "Light mode" : "Dark mode"}</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
           <ExportMenu data={doc.data} />
@@ -194,12 +208,12 @@ const Builder = () => {
 
       <div className="flex-1 min-h-0 lg:grid lg:grid-cols-[minmax(420px,5fr)_6fr] flex flex-col">
         <div className="lg:flex lg:flex-col lg:min-h-0 lg:border-r border-border contents">
-          <nav className="shrink-0 border-b border-border p-2 grid grid-cols-3 lg:grid-cols-2 gap-1" aria-label="Builder sections">
+          <nav className="shrink-0 border-b border-border bg-card px-4 flex justify-around lg:justify-start lg:gap-7" aria-label="Builder sections">
             {tabs.map(({ id: t, label, icon: Icon }) => (
               <button
                 key={t} type="button" onClick={() => setTab(t)}
                 aria-current={(tab === t || (tab === "preview" && t === "content")) ? "page" : undefined}
-                className={`flex items-center justify-center gap-2 rounded-md py-2 text-sm font-medium transition-colors ${t === "preview" ? "lg:hidden" : ""} ${tab === t ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground"} ${tab === "preview" && t === "content" ? "lg:bg-muted lg:text-foreground" : ""}`}
+                className={`flex items-center gap-2 border-b-2 py-3 text-sm font-semibold transition-colors ${t === "preview" ? "lg:hidden" : ""} ${tab === t ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"} ${tab === "preview" && t === "content" ? "lg:border-primary lg:text-foreground" : ""}`}
               >
                 <Icon className="h-4 w-4" /> {label}
               </button>
@@ -209,14 +223,14 @@ const Builder = () => {
             {shown === "content" ? (
               <>
                 {empty && (
-                  <div className="rounded-lg border border-primary/40 bg-primary/5 p-4 mb-3">
-                    <p className="font-semibold">Start your resume</p>
-                    <p className="text-sm text-muted-foreground mt-1 mb-3">Bring in one you already have, or fill in the form below.</p>
+                  <div className="rounded-lg bg-accent p-5 mb-4">
+                    <p className="text-lg font-semibold tracking-tight">Start your resume</p>
+                    <p className="text-sm mt-1 mb-4">Bring in one you already have, or fill in the form below.</p>
                     <div className="flex flex-wrap gap-2">
                       <Button size="sm" onClick={openImport} disabled={importing}>{importing ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileUp className="h-4 w-4" />} Import PDF or Word</Button>
                       <Button size="sm" variant="outline" onClick={() => setData(() => sampleResumeData, true)}>See an example</Button>
                     </div>
-                    <p className="text-xs text-muted-foreground mt-3">Importing sends the whole file to an AI service to read it.</p>
+                    <p className="text-xs text-muted-foreground mt-4">Importing sends the whole file to an AI service to read it.</p>
                   </div>
                 )}
                 <ResumeEditor key={id} data={doc.data} onChange={setData} />
@@ -232,7 +246,7 @@ const Builder = () => {
         </div>
 
         <section className={`min-h-0 flex-1 flex-col bg-preview-bg ${tab === "preview" ? "flex" : "hidden lg:flex"}`} aria-label="Preview">
-          <div className="shrink-0 flex items-center justify-between px-4 py-1.5 border-b border-border text-xs text-muted-foreground">
+          <div className="shrink-0 flex items-center justify-between px-4 h-[45px] border-b border-border bg-card text-sm text-muted-foreground">
             <span>{layout.pages} {layout.pages === 1 ? "page" : "pages"}, A4</span>
             <div className="flex items-center gap-1">
               <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => step(-0.1)} aria-label="Zoom out"><ZoomOut className="h-3.5 w-3.5" /></Button>
@@ -240,7 +254,7 @@ const Builder = () => {
               <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => step(0.1)} aria-label="Zoom in"><ZoomIn className="h-3.5 w-3.5" /></Button>
             </div>
           </div>
-          <div className="flex-1 min-h-0 overflow-auto p-3 sm:p-6">
+          <div className="flex-1 min-h-0 overflow-auto p-3 sm:p-8">
             <PagedPreview data={deferred.data} templateId={deferred.template} customization={deferred.customization} zoom={zoom} onLayout={setLayout} />
           </div>
         </section>

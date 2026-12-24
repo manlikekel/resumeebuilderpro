@@ -69,7 +69,7 @@ export const addResume = (r: Partial<SavedResume> & { name: string }): SavedResu
 };
 
 export const createResume = (name: string): SavedResume => {
-  const r = clean({ name, data: emptyResumeData });
+  const r = clean({ name, data: emptyResumeData, template: "flagship" });
   writeAll([r, ...listResumes()]);
   setCurrentId(r.id);
   return r;

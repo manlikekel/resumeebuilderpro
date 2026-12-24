@@ -3,7 +3,7 @@ import { resolveFont } from "@/lib/resumeFonts";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Palette, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 
 interface Props {
   customization: ResumeCustomization;
@@ -21,7 +21,7 @@ const presetColors = [
   { label: "Warm", primary: "#b45309", text: "#3e2723", bg: "#fffbeb" },
 ];
 
-const inputClass = "bg-form-input border-border";
+const inputClass = "bg-form-input border-input";
 
 export const CustomizationPanel = ({ customization, onChange }: Props) => {
   const update = (field: keyof ResumeCustomization, value: string) => {
@@ -45,8 +45,7 @@ export const CustomizationPanel = ({ customization, onChange }: Props) => {
     <section>
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <Palette className="h-4 w-4 text-primary" />
-          <h3 className="font-semibold">Colours and fonts</h3>
+                    <h3 className="font-semibold">Colours and fonts</h3>
         </div>
         <Button variant="outline" size="sm" onClick={reset} className="gap-1">
           <RotateCcw className="h-3.5 w-3.5" /> Reset
@@ -139,7 +138,7 @@ export const CustomizationPanel = ({ customization, onChange }: Props) => {
           <select
             value={resolveFont(customization.headingFont)}
             onChange={(e) => update("headingFont", e.target.value)}
-            className="w-full h-9 rounded-md border border-border bg-form-input px-3 text-sm text-foreground"
+            className="w-full h-9 rounded-md border border-input bg-form-input px-3 text-sm text-foreground"
           >
             {fontOptions.map((f) => (
               <option key={f.label} value={f.value}>{f.label}</option>
@@ -151,7 +150,7 @@ export const CustomizationPanel = ({ customization, onChange }: Props) => {
           <select
             value={resolveFont(customization.bodyFont)}
             onChange={(e) => update("bodyFont", e.target.value)}
-            className="w-full h-9 rounded-md border border-border bg-form-input px-3 text-sm text-foreground"
+            className="w-full h-9 rounded-md border border-input bg-form-input px-3 text-sm text-foreground"
           >
             {fontOptions.map((f) => (
               <option key={f.label} value={f.value}>{f.label}</option>

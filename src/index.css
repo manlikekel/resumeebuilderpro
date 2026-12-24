@@ -1,116 +1,92 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("./assets/ui/schibsted-grotesk-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("./assets/ui/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Dark Premium Resume Builder Theme */
-
+/* Stationer's palette: pine ink, porcelain, white paper on a desk */
 @layer base {
   :root {
-    /* Core app UI - Premium dark theme */
-    --background: 224 16% 8%;
-    --foreground: 210 20% 94%;
-    
-    --card: 222 16% 11%;
-    --card-foreground: 210 20% 94%;
-    
-    --popover: 222 16% 11%;
-    --popover-foreground: 210 20% 94%;
-    
-    --primary: 213 94% 63%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    
-    --secondary: 220 16% 17%;
-    --secondary-foreground: 210 20% 94%;
-    
-    --muted: 220 16% 15%;
-    --muted-foreground: 215 16% 52%;
-    
-    --accent: 213 94% 68%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
-    
-    --border: 220 16% 20%;
-    --input: 220 16% 15%;
-    --ring: 213 94% 63%;
-    
-    --radius: 0.75rem;
-    
-    /* Custom tokens */
-    --gradient-primary: linear-gradient(135deg, hsl(213, 94%, 58%) 0%, hsl(245, 80%, 65%) 100%);
-    --shadow-glow: 0 0 40px -10px hsl(213 94% 63% / 0.3);
-    --shadow-card: 0 4px 24px -4px rgba(0, 0, 0, 0.4);
-    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-    
-    /* Resume preview area */
-    --preview-bg: 210 16% 12%;
-    --paper-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.6);
-    
-    /* Form sections */
-    --form-section: 220 16% 14%;
-    --form-input: 220 16% 16%;
-    
-    /* Template specific colors - these will be used in templates */
-    --template-classic-bg: 0 0% 100%;
-    --template-modern-sidebar: 220 35% 25%;
-    --template-creative-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    --template-minimal-accent: 220 10% 88%;
-    --template-executive-header: 220 25% 15%;
-    --template-executive-gold: 45 85% 58%;
-    
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --background: 150 14% 96%;
+    --foreground: 160 24% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 160 24% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 24% 10%;
+    --primary: 164 58% 19%;
+    --primary-foreground: 150 30% 97%;
+    --secondary: 150 12% 91%;
+    --secondary-foreground: 160 24% 12%;
+    --muted: 150 13% 92%;
+    --muted-foreground: 160 9% 36%;
+    --accent: 156 28% 90%;
+    --accent-foreground: 164 58% 15%;
+    --destructive: 4 68% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 150 11% 84%;
+    --input: 150 10% 76%;
+    --ring: 164 58% 28%;
+    --preview-bg: 155 10% 85%;
+    --form-section: 150 16% 97%;
+    --form-input: 0 0% 100%;
+    --radius: 0.5rem;
+    --pine: 164 58% 14%;
+    --paper-shadow: 0 1px 2px hsl(164 40% 12% / 0.14), 0 14px 34px -14px hsl(164 40% 12% / 0.38);
+    --font-sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: light;
   }
 
   .dark {
-    /* We want the app to always use the dark theme */
-    --background: 224 16% 8%;
-    --foreground: 210 20% 94%;
-    --card: 222 16% 11%;
-    --card-foreground: 210 20% 94%;
-    --popover: 222 16% 11%;
-    --popover-foreground: 210 20% 94%;
-    --primary: 213 94% 63%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 220 16% 17%;
-    --secondary-foreground: 210 20% 94%;
-    --muted: 220 16% 15%;
-    --muted-foreground: 215 16% 52%;
-    --accent: 213 94% 68%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 220 16% 20%;
-    --input: 220 16% 15%;
-    --ring: 213 94% 63%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --background: 164 22% 8%;
+    --foreground: 150 16% 93%;
+    --card: 163 20% 10.5%;
+    --card-foreground: 150 16% 93%;
+    --popover: 163 20% 12%;
+    --popover-foreground: 150 16% 93%;
+    --primary: 156 42% 72%;
+    --primary-foreground: 164 60% 9%;
+    --secondary: 162 15% 17%;
+    --secondary-foreground: 150 16% 93%;
+    --muted: 162 16% 15%;
+    --muted-foreground: 155 9% 63%;
+    --accent: 160 22% 18%;
+    --accent-foreground: 150 30% 92%;
+    --destructive: 4 76% 66%;
+    --destructive-foreground: 164 60% 9%;
+    --border: 161 14% 20%;
+    --input: 161 13% 28%;
+    --ring: 156 42% 60%;
+    --preview-bg: 164 20% 5.5%;
+    --form-section: 163 19% 9%;
+    --form-input: 164 20% 7.5%;
+    --paper-shadow: 0 18px 44px -16px rgb(0 0 0 / 0.7);
+    color-scheme: dark;
   }
-}
 
-@layer base {
-  * {
-    @apply border-border;
-  }
+  * { @apply border-border; }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
   }
+
+  h1, h2, h3 { text-wrap: balance; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 
 /* The resume itself: identical metrics on screen, in print and in the PDF */
@@ -124,6 +100,7 @@
 }
 .resume-paper p, .resume-paper span { overflow-wrap: break-word; }
 
+.resume-sheet { box-shadow: var(--paper-shadow); }
 #print-root { display: none; }
 
 @media print {
@@ -132,6 +109,7 @@
   body.has-resume { background: #fff !important; margin: 0; }
   body.has-resume #print-root { display: block; width: 210mm; overflow: hidden; }
   #print-root .resume-sheet {
+    box-shadow: none;
     break-after: page;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;

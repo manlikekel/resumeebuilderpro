@@ -36,7 +36,7 @@ export const ExportMenu = ({ data }: { data: ResumeData }) => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button size="sm" className="gap-2 bg-gradient-primary" disabled={busy}>
+        <Button size="sm" className="gap-2" disabled={busy}>
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />} Export
         </Button>
       </DropdownMenuTrigger>

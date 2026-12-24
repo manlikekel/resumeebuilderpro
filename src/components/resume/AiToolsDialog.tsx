@@ -149,8 +149,8 @@ export const AiToolsDialog = ({ open, onOpenChange, data, onChange, onSaveCopy }
                     <span className="text-4xl font-semibold tabular-nums">{ats.score}</span>
                     <span className="text-sm text-muted-foreground">out of 100. An AI estimate, not a real employer's score.</span>
                   </div>
-                  <Chips title="Found in your resume" items={ats.matchedKeywords} tone="border-emerald-500/40 text-emerald-400" />
-                  <Chips title="Missing" items={ats.missingKeywords} tone="border-amber-500/40 text-amber-400" />
+                  <Chips title="Found in your resume" items={ats.matchedKeywords} tone="border-primary/30 text-primary" />
+                  <Chips title="Missing" items={ats.missingKeywords} tone="border-amber-700/40 text-amber-800 dark:text-amber-300" />
                   <Points title="Strengths" items={ats.strengths} />
                   <Points title="What to improve" items={ats.improvements} />
                 </div>
@@ -159,7 +159,7 @@ export const AiToolsDialog = ({ open, onOpenChange, data, onChange, onSaveCopy }
 
             <TabsContent value="grammar" className="space-y-4 pt-2">
               <Go busy={busy} onClick={() => run(async () => setIssues(await checkGrammar(resumeToPlainText(data, { forAI: true }))))}>Check my resume</Go>
-              {issues?.length === 0 && <p className="flex items-center gap-2 text-sm"><Check className="h-4 w-4 text-emerald-400" /> No problems found.</p>}
+              {issues?.length === 0 && <p className="flex items-center gap-2 text-sm"><Check className="h-4 w-4 text-primary" /> No problems found.</p>}
               {issues?.map((it) => (
                 <div key={it.original} className="rounded-md border border-border p-3 text-sm space-y-2">
                   <p><span className="line-through text-muted-foreground">{it.original}</span></p>

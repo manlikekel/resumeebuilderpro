@@ -125,9 +125,13 @@ export interface ResumeData {
   languages: Language[];
 }
 
-export type TemplateId = 'classic' | 'modern' | 'creative' | 'minimal' | 'executive' | 'professional' | 'elegant' | 'tech' | 'bold' | 'compact' | 'artistic' | 'academic' | 'gradient' | 'retro' | 'nordic' | 'infographic';
+export type TemplateId = 'flagship' | 'sterling' | 'atlas' | 'monogram' | 'classic' | 'modern' | 'creative' | 'minimal' | 'executive' | 'professional' | 'elegant' | 'tech' | 'bold' | 'compact' | 'artistic' | 'academic' | 'gradient' | 'retro' | 'nordic' | 'infographic';
 
 export const templateNames: Record<TemplateId, string> = {
+  flagship: 'Flagship',
+  sterling: 'Sterling',
+  atlas: 'Atlas',
+  monogram: 'Monogram',
   classic: 'Classic',
   modern: 'Modern',
   creative: 'Creative',
@@ -147,6 +151,10 @@ export const templateNames: Record<TemplateId, string> = {
 };
 
 export const templateDescriptions: Record<TemplateId, string> = {
+  flagship: 'Section names in a left rail, one clear reading column',
+  sterling: 'Centred serif letterhead between fine rules',
+  atlas: 'Work history first, quick facts in a pale side column',
+  monogram: 'Your initials or photo in a solid block',
   classic: 'Traditional black & white with clean typography',
   modern: 'Two-column layout with dark sidebar',
   creative: 'Bold gradient header with modern styling',
@@ -262,6 +270,8 @@ export const emptyResumeData: ResumeData = {
 
 /** Clearly fake example, only ever shown in thumbnails or when the user asks for it. */
 export const sampleResumeData = defaultResumeData;
+
+export const newTemplates: TemplateId[] = ['flagship', 'sterling', 'atlas', 'monogram'];
 
 export const templateIds = Object.keys(templateNames) as TemplateId[];
 

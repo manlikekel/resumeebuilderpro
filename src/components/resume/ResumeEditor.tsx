@@ -28,8 +28,8 @@ type Item<K extends ListKey> = ResumeData[K][number];
 
 interface FieldDef { key: string; label: string; placeholder?: string; wide?: boolean; type?: string; multiline?: boolean; options?: string[] }
 
-const inputClass = "bg-form-input border-border";
-const selectClass = "h-10 w-full rounded-md border border-border bg-form-input px-3 text-sm text-foreground";
+const inputClass = "bg-form-input border-input";
+const selectClass = "h-10 w-full rounded-md border border-input bg-form-input px-3 text-sm text-foreground";
 
 const Field = ({ def, value, onChange, disabled }: { def: FieldDef; value: string; onChange: (v: string) => void; disabled?: boolean }) => {
   const id = useId();
@@ -135,14 +135,14 @@ const LISTS = {
 } satisfies Partial<Record<ListKey, { title: string; one: string; icon: LucideIcon; blank: object; fields: FieldDef[] }>>;
 
 const Section = ({ value, icon: Icon, title, count, children }: { value: string; icon: LucideIcon; title: string; count?: number; children: ReactNode }) => (
-  <AccordionItem value={value} className="rounded-lg border border-border bg-card px-4">
-    <AccordionTrigger className="hover:no-underline py-3.5">
-      <span className="flex items-center gap-2.5 font-semibold">
-        <Icon className="h-4 w-4 text-primary" /> {title}
-        {!!count && <span className="rounded-full bg-muted px-2 text-xs font-medium text-muted-foreground">{count}</span>}
+  <AccordionItem value={value} className="border-b border-border last:border-b-0 px-4 sm:px-5">
+    <AccordionTrigger className="hover:no-underline py-4">
+      <span className="flex items-center gap-3 text-[15px] font-semibold">
+        <Icon className="h-4 w-4 text-muted-foreground" /> {title}
+        {!!count && <span className="text-sm font-normal tabular-nums text-muted-foreground">{count}</span>}
       </span>
     </AccordionTrigger>
-    <AccordionContent className="pt-1 pb-4 px-0.5">{children}</AccordionContent>
+    <AccordionContent className="pt-1 pb-6 px-0.5">{children}</AccordionContent>
   </AccordionItem>
 );
 
@@ -169,9 +169,9 @@ export const ResumeEditor = ({ data, onChange }: Props) => {
   };
 
   const card = (list: ListKey, id: string, label: string, handle: ReactNode, body: ReactNode) => (
-    <div className="rounded-lg border border-border bg-form-section p-3 sm:p-4 mb-3">
+    <div className="rounded-md border border-border bg-form-section p-3 sm:p-4 mb-3">
       <div className="flex items-center justify-between mb-3 gap-2">
-        <div className="flex items-center gap-2 min-w-0">{handle}<span className="text-sm font-medium text-muted-foreground truncate">{label}</span></div>
+        <div className="flex items-center gap-2 min-w-0">{handle}<span className="text-sm font-semibold truncate">{label}</span></div>
         <Button type="button" variant="ghost" size="icon" onClick={() => remove(list, id)} aria-label={`Remove ${label}`} className="h-8 w-8 shrink-0 text-muted-foreground hover:text-destructive">
           <Trash2 className="h-4 w-4" />
         </Button>
@@ -210,7 +210,7 @@ export const ResumeEditor = ({ data, onChange }: Props) => {
   };
 
   return (
-    <Accordion type="multiple" value={open} onValueChange={setOpen} className="space-y-3">
+    <Accordion type="multiple" value={open} onValueChange={setOpen} className="rounded-lg border border-border bg-card">
       <Section value="personal" icon={User} title="Personal details">
         <div className="flex items-center gap-4 mb-4">
           <button
@@ -301,7 +301,7 @@ export const ResumeEditor = ({ data, onChange }: Props) => {
                 <select
                   value={skill.level} aria-label="Skill level"
                   onChange={(e) => setItem("skills", skill.id, { level: Number(e.target.value) })}
-                  className="h-10 rounded-md border border-border bg-form-input px-2 text-sm text-foreground"
+                  className="h-10 rounded-md border border-input bg-form-input px-2 text-sm text-foreground"
                 >
                   {["Basic", "Fair", "Good", "Strong", "Expert"].map((l, n) => <option key={l} value={n + 1}>{l}</option>)}
                 </select>

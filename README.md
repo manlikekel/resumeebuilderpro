@@ -1,6 +1,6 @@
 # Resumé, a free resume builder
 
-Fill in your details once, switch between 16 templates, and download a PDF with real, selectable text.
+Fill in your details once, switch between 20 templates, and download a PDF with real, selectable text.
 Resumes are saved in the browser. There are no accounts.
 
 ## Run it
@@ -15,7 +15,7 @@ npm run build
 ## How it fits together
 
 - `src/pages/Builder.tsx`: the builder, saving, and undo
-- `src/components/resume/templates/`: the 16 templates, with shared helpers in `shared.tsx`
+- `src/components/resume/templates/`: the 20 templates. The four newest are built from `kit.tsx`; shared helpers are in `shared.tsx`
 - `src/lib/paginate.ts`: splits a resume into A4 pages. The preview, print and PDF all use it.
 - `src/lib/pdf.ts`: draws those pages as a text-based PDF
 - `src/assets/fonts/`: the bundled fonts, so every device gives the same result

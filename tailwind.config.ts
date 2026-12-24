@@ -57,6 +57,7 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        pine: "hsl(var(--pine))",
         // Custom resume builder colors
         "preview-bg": "hsl(var(--preview-bg))",
         "form-section": "hsl(var(--form-section))",
@@ -64,15 +65,8 @@ export default {
       },
       fontFamily: {
         sans: "var(--font-sans)",
-        serif: ["'Instrument Serif'", "Georgia", "serif"],
-      },
-      backgroundImage: {
-        "gradient-primary": "var(--gradient-primary)",
-        "template-creative-gradient": "var(--template-creative-gradient)",
       },
       boxShadow: {
-        glow: "var(--shadow-glow)",
-        card: "var(--shadow-card)",
         paper: "var(--paper-shadow)",
       },
       borderRadius: {
