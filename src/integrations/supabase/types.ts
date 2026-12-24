@@ -14,13 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      ai_usage: {
+        Row: {
+          created_at: string
+          visitor: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          visitor: string
+        }
+        Update: {
+          created_at?: string
+          visitor?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      take_ai_quota: {
+        Args: {
+          p_daily: number
+          p_hourly: number
+          p_total_daily: number
+          p_visitor: string
+        }
+        Returns: string
+      }
     }
     Enums: {
       [_ in never]: never
